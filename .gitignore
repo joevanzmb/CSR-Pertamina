@@ -1,5 +1,24 @@
-/__pycache__/
+*.sqlite3
+db.sqlite3
+
+# Virtual Environment
+# Folder ini berisi library yang spesifik untuk mesin Anda
+venv/
+env/
+
+# Python cache files
+# Dibuat otomatis oleh Python, tidak perlu di-push
+__pycache__/
 *.pyc
-git 
-/migrations/
-venv
+
+# File-file spesifik OS/Editor
+.DS_Store
+.vscode/
+
+# File sensitif
+# Jangan push kunci rahasia atau password
+.env
+*.env
+
+# File log
+*.log
