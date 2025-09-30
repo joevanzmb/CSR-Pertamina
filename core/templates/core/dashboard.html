@@ -17,8 +17,8 @@
             </div>
             <nav class="menu">
                 <ul>
-                    <li><a href="#">Dashboard</a></li>
-                    <li><a href="#">Kegiatan CSR</a></li>
+                    <li><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
+                    <li><a href="{% url 'core:list_kegiatan' %}">Kegiatan CSR</a></li>
                     <li><a href="#">Tambah Kegiatan</a></li>
                     <li><a href="#">Document Manager</a></li>
                     <li><a href="#">Evaluasi Outcome</a></li>
@@ -26,7 +26,7 @@
             </nav>
             <div class="admin-panel">
                 <ul>
-                    <li><a href="#">Manajemen User</a></li>
+                    <li><a href="{% url 'core:login' %}">Manajemen User</a></li>
                     <li><a href="#">Laporan & Ekspor</a></li>
                 </ul>
             </div>
@@ -50,7 +50,7 @@
 
             <div class="dashboard">
                 <!-- Stats Cards -->
-                <div class="stats">
+                <div class="row stats">
                     <div class="card blue">
                         <h3>Total Kegiatan</h3>
                         <p>3</p>
@@ -70,14 +70,39 @@
                 </div>
 
                 <!-- Graphs -->
-                <div class="graphs">
+                <div class="row graphs">
                     <div class="graph-container">
                         <h3>Trend Kegiatan Bulanan</h3>
-                        <div class="graph" id="trendKegiatan"></div> <!-- Placeholder for the graph -->
+                        <div class="graph" id="trendKegiatan"></div>
                     </div>
                     <div class="graph-container">
                         <h3>Distribusi Program</h3>
-                        <div class="graph" id="distribusiProgram"></div> <!-- Placeholder for the graph -->
+                        <div class="graph" id="distribusiProgram"></div>
+                    </div>
+                </div>
+
+                <!-- New Activities Section -->
+                <div class="recent-activities">
+                    <h3>Kegiatan Terbaru</h3>
+                    <p>5 kegiatan CSR terbaru yang dininput</p>
+
+                    <div class="activity-item">
+                        <h4>Bantuan Bencana Alam</h4>
+                        <p>Jakarta - 2024-01-15</p>
+                        <p>Rp 50.000.000,00</p>
+                        <button class="status completed">Selesai</button>
+                    </div>
+                    <div class="activity-item">
+                        <h4>Program Beasiswa</h4>
+                        <p>Bandung - 2024-02-01</p>
+                        <p>Rp 100.000.000,00</p>
+                        <button class="status progress">Progress</button>
+                    </div>
+                    <div class="activity-item">
+                        <h4>Pelatihan UMKM</h4>
+                        <p>Surabaya - 2024-02-15</p>
+                        <p>Rp 25.000.000,00</p>
+                        <button class="status pending">Pending</button>
                     </div>
                 </div>
             </div>

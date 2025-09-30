@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - CSR Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/dashboard/styles.css' %}">
+</head>
+<body>
+    <div class="login-bg"></div>
+    <div class="login-container">
+        <h2>CSR Management System</h2>
+        <p>Masuk ke sistem manajemen CSR perusahaan</p>
+        <form class="login-form" method="post">
+            {% csrf_token %}
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+            <button type="submit">Masuk</button>
+        </form>
+    </div>
+    <script>
+    document.querySelector('.login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        window.location.href = "{% url 'core:dashboard' %}";
+    });
+    </script>
+</body>
+</html>
