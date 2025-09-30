@@ -1,50 +1,72 @@
-// scripts.js
+// Dummy data untuk grafik
 
-// Data untuk grafik
-const trendKegiatanData = {
-    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
-    datasets: [{
-        label: 'Jumlah Kegiatan CSR per Bulan',
-        data: [1, 2, 3, 4, 5],
-        borderColor: '#3498db',
-        backgroundColor: 'rgba(52, 152, 219, 0.2)',
-        fill: true,
-    }]
-};
-
-const distribusiProgramData = {
-    labels: ['Program 1', 'Program 2', 'Program 3'],
-    datasets: [{
-        label: 'Distribusi Program CSR',
-        data: [50, 30, 20],
-        backgroundColor: ['#3498db', '#2ecc71', '#f39c12'],
-    }]
-};
-
-// Konfigurasi grafik
-const trendKegiatanConfig = {
-    type: 'line',
-    data: trendKegiatanData,
+// Trend Kegiatan Bulanan
+new Chart(document.getElementById("trendKegiatan"), {
+    type: "line",
+    data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
+        datasets: [{
+            label: "Jumlah Kegiatan",
+            data: [1, 2, 3, 2, 4, 5],
+            borderColor: "#2563eb",
+            backgroundColor: "rgba(37, 99, 235, 0.2)",
+            fill: true,
+            tension: 0.4
+        }]
+    },
     options: {
         responsive: true,
-        plugins: {
-            legend: {
-                position: 'top',
-            },
-        },
+        maintainAspectRatio: false,
+        layout: {
+            padding: 50
+        }
     }
-};
 
-const distribusiProgramConfig = {
-    type: 'pie',
-    data: distribusiProgramData,
-};
+});
 
-// Inisialisasi grafik
-window.onload = () => {
-    const ctxTrendKegiatan = document.getElementById('trendKegiatan').getContext('2d');
-    const ctxDistribusiProgram = document.getElementById('distribusiProgram').getContext('2d');
+// Distribusi Program (Pie Chart)
+new Chart(document.getElementById("distribusiProgram"), {
+    type: "pie",
+    data: {
+        labels: ["Pendidikan", "Lingkungan", "Kesehatan", "Ekonomi"],
+        datasets: [{
+            data: [5, 3, 4, 2],
+            backgroundColor: ["#47c776ff", "#4269bdff", "#cc893bff", "#8762c7ff"]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: {
+            padding: 50
+        }
+    }
+});
 
-    new Chart(ctxTrendKegiatan, trendKegiatanConfig);
-    new Chart(ctxDistribusiProgram, distribusiProgramConfig);
-};
+// Trend Anggaran Bulanan
+const trendAnggaranCanvas = document.getElementById("trendAnggaran");
+const trendAnggaranCtx = trendAnggaranCanvas.getContext("2d");
+
+// Membuat gradient vertikal
+const gradient = trendAnggaranCtx.createLinearGradient(0, 0, 0, 400); // x0, y0, x1, y1
+gradient.addColorStop(0, 'rgba(134, 239, 172, 1)'); // Warna terang di atas (mulai)
+gradient.addColorStop(1, 'rgba(22, 163, 74, 1)');   // Warna gelap di bawah (selesai)
+
+new Chart(trendAnggaranCanvas, {
+    type: "bar",
+    data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
+        datasets: [{
+            label: "Anggaran (juta)",
+            data: [10, 20, 15, 25, 30, 35],
+            backgroundColor: gradient
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: {
+            padding: 50
+        }
+    }
+});

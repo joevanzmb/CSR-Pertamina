@@ -1,19 +1,29 @@
+<<<<<<< HEAD
 /* Global Styles */
+=======
+/* Layout */
+>>>>>>> 9062c2444f9e287b3cf69a8c8cca34aecdbf18ba
 body {
+    margin: 0;
     font-family: Arial, sans-serif;
+<<<<<<< HEAD
     background-color: #f4f4f4;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+=======
+    background: #f8f9fc;
+    color: #333;
+>>>>>>> 9062c2444f9e287b3cf69a8c8cca34aecdbf18ba
 }
 
 .wrapper {
     display: flex;
-    height: 100vh;
 }
 
 /* Sidebar Styles */
 .sidebar {
+<<<<<<< HEAD
     width: 250px;
     background-color: #2b3e50;
     color: white;
@@ -66,11 +76,154 @@ header .header-left h2 {
 header .header-left p {
     font-size: 16px;
     color: #888;
+=======
+    width: 200px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    display: flex;
+    /* Aktifkan flexbox */
+    flex-direction: column;
+    /* Atur arah flex menjadi kolom */
+    background: #ffffff;
+    color: #000000;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar .logo img {
+    width: 200px;
+    /* Atur lebar maksimal logo */
+    height: auto;
+}
+
+.sidebar h4 {
+    /* margin-top: 20px; */
+    font-size: 12px;
+    color: #000000;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    margin: 10px 0;
+}
+
+.sidebar li a {
+    color: #333;
+    text-decoration: none;
+    padding: 8px 10px;
+    display: block;
+    border-radius: 4px;
+}
+
+.sidebar li.active a,
+.sidebar li a:hover {
+    background: #2EA2EFff;
+    color: #fff;
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Definisikan 2 kolom secara eksplisit */
+    grid-template-areas:
+        "header   header"
+        "stats    stats"
+        "chart1   chart2"
+        "chart-full chart-full"
+        "recent   recent";
+    gap: 20px;
+    /* Jarak antar semua container */
+    margin-left: 240px;
+    /* Memberi ruang untuk sidebar yang fixed */
+    padding: 20px;
+    flex: 1;
+}
+
+header {
+    position: relative;
+    height: 100px;
+    /* tinggi header, bisa disesuaikan */
+    width: 100%;
+    grid-column: 1 / -1;
+    /* Membuat header membentang dari kolom pertama hingga terakhir */
+    overflow: hidden;
+    color: #fff;
+    /* biar teks kelihatan di atas gradient */
+}
+
+/* Layer background */
+.layer {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Layer 1: dasar abu */
+.layer1 {
+    width: 100%;
+    background: #f8f9fc;
+    z-index: 1;
+}
+
+/* Layer 2: hijau penuh */
+.layer2 {
+    background: #ABC337;
+    width: 100%;
+    transform: skew(-45deg);
+    left: -50px;
+    /* Geser ke kiri untuk kompensasi efek skew */
+    border-bottom-right-radius: 20px;
+    z-index: 2;
+}
+
+/* Layer 3: gradient biru → hijau terang di kiri */
+.layer3 {
+    background: linear-gradient(to right, #0072BC, #A3C33A);
+    width: 60%;
+    /* setengah kiri */
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    /* Potong bagian kanan miring */
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+    border-bottom-right-radius: 50px;
+}
+
+/* Konten header */
+.header-content {
+    position: relative;
+    z-index: 10;
+    /* di atas semua layer */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px;
+>>>>>>> 9062c2444f9e287b3cf69a8c8cca34aecdbf18ba
 }
 
 .search-filter {
     display: flex;
     align-items: center;
+<<<<<<< HEAD
     gap: 15px;
     background: #fff;
     border-radius: 10px;
@@ -515,3 +668,208 @@ body, html {
     max-width: 100vw;
     overflow-x: hidden;
 }
+=======
+    gap: 10px;
+    margin-right: 55px;
+}
+
+.user-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+.badge {
+    background: #dc2626;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* Cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* Membuat card responsif */
+    gap: 20px;
+    grid-area: stats;
+    /* Menempatkan stats di area 'stats' */
+}
+
+.card {
+    padding: 15px;
+    border-radius: 8px;
+    color: #fff;
+}
+
+.card h3 {
+    margin: 0 0 10px;
+}
+
+.card p {
+    font-size: 20px;
+    margin: 0;
+}
+
+.card small {
+    font-size: 12px;
+}
+
+/* Card Colors */
+.blue {
+    background: linear-gradient(to right bottom, #0072BC, #a7c8ff);
+}
+
+.green {
+    background: linear-gradient(to right bottom, #A3C33A, #a7ffc7);
+}
+
+.orange {
+    background: linear-gradient(to right bottom, #E51D2A, #f7893b);
+}
+
+.purple {
+    background: linear-gradient(to right bottom, #6d28d9, #a680ff);
+}
+
+
+.chart-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    position: relative;
+    height: 450px;
+    /* tinggi bisa disesuaikan */
+    /* overflow: hidden; */
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-box h3 {
+    margin-bottom: 10px;
+}
+
+.chart-box canvas {
+    flex: 1;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Penempatan spesifik untuk setiap chart-box */
+#chart-box-trend-kegiatan {
+    grid-area: chart1;
+
+}
+
+#chart-box-distribusi {
+    grid-area: chart2;
+
+}
+
+#chart-box-trend-anggaran {
+    grid-area: chart-full;
+}
+
+/* Recent Activities Table */
+.recent-activities {
+    grid-area: recent;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+    /* Tambahkan scroll horizontal jika tabel terlalu lebar */
+}
+
+.recent-activities table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.recent-activities th,
+.recent-activities td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.recent-activities th {
+    font-size: 14px;
+    color: #666;
+}
+
+.recent-activities td {
+    font-size: 14px;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-badge.completed {
+    background-color: #dcfce7;
+    /* Green light */
+    color: #166534;
+    /* Green dark */
+}
+
+.status-badge.progress {
+    background-color: #ffedd5;
+    /* Orange light */
+    color: #9a3412;
+    /* Orange dark */
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    margin-top: auto;
+    /* Mendorong elemen ini ke bagian bawah */
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.sidebar-footer .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.sidebar-footer .user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.sidebar-footer .user-profile p {
+    margin: 0;
+    font-weight: bold;
+    color: #333;
+}
+
+.sidebar-footer .user-profile span {
+    font-size: 12px;
+    color: #666;
+}
+
+.logout-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* CSS HEX */
+/* --celestial-blue: #2EA2EFff; */
+/* --apple-green: #A6B43Dff; */
+/* --azul: #146EB2ff; */
+/* --alice-blue: #E0EFFAff; */
+/* --old-rose: #C78878ff; */
+>>>>>>> 9062c2444f9e287b3cf69a8c8cca34aecdbf18ba

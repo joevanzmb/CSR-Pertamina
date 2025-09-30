@@ -6,16 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSR Manager Dashboard</title>
     <link rel="stylesheet" href="{% static 'css/dashboard/styles.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="wrapper">
         <!-- Sidebar -->
-        <div class="sidebar">
-            <div class="sidebar-header">
-                <h1>CSR</h1>
-                <p>Manager</p>
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="{% static 'asset/logo1.png' %}" alt="Pertamina">
             </div>
-            <nav class="menu">
+            <nav>
+                <h4>MAIN MENU</h4>
                 <ul>
                     <li><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
                     <li><a href="{% url 'core:list_kegiatan' %}">Kegiatan CSR</a></li>
@@ -23,93 +24,113 @@
                     <li><a href="#">Document Manager</a></li>
                     <li><a href="#">Evaluasi Outcome</a></li>
                 </ul>
-            </nav>
-            <div class="admin-panel">
+                <h4>ADMIN PANEL</h4>
                 <ul>
                     <li><a href="{% url 'core:login' %}">Manajemen User</a></li>
                     <li><a href="#">Laporan & Ekspor</a></li>
                 </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="{% static 'asset/pp.jpeg' %}" alt="John Doe">
+                    <div>
+                        <p>Go Yoon Jung</p>
+                        <span>Manager</span>
+                    </div>
+                </div>
+                <a href="#" class="logout-btn">Logout</a>
             </div>
-        </div>
+        </aside>
 
         <!-- Main Content -->
-        <div class="main-content">
+        <main class="main-content">
             <header>
-                <div class="header-left">
-                    <h2>Dashboard</h2>
-                    <p>Ringkasan aktivitas CSR dan statistik</p>
-                </div>
-                <div class="user-info">
-                    <div class="user">
-                        <img src="{% static 'images/user-profile.jpg' %}" alt="John Doe">
-                        <p>John Doe</p>
+                <!-- Layer background -->
+                <div class="layer layer1"></div>
+                <div class="layer layer2"></div>
+                <div class="layer layer3"></div>
+
+                <!-- Konten header -->
+                <div class="header-content">
+                    <div>
+                        <h2>Dashboard</h2>
+                        <p>Ringkasan aktivitas CSR dan statistik</p>
                     </div>
-                    <p class="role">Admin</p>
                 </div>
             </header>
 
-            <div class="dashboard">
-                <!-- Stats Cards -->
-                <div class="row stats">
-                    <div class="card blue">
-                        <h3>Total Kegiatan</h3>
-                        <p>3</p>
-                    </div>
-                    <div class="card green">
-                        <h3>Kegiatan Selesai</h3>
-                        <p>1</p>
-                    </div>
-                    <div class="card orange">
-                        <h3>Dalam Progress</h3>
-                        <p>1</p>
-                    </div>
-                    <div class="card purple">
-                        <h3>Total Anggaran</h3>
-                        <p>Rp 175.000.000,00</p>
-                    </div>
-                </div>
 
-                <!-- Graphs -->
-                <div class="row graphs">
-                    <div class="graph-container">
-                        <h3>Trend Kegiatan Bulanan</h3>
-                        <div class="graph" id="trendKegiatan"></div>
-                    </div>
-                    <div class="graph-container">
-                        <h3>Distribusi Program</h3>
-                        <div class="graph" id="distribusiProgram"></div>
-                    </div>
+            <!-- Stats Cards -->
+            <section class="stats">
+                <div class="card blue">
+                    <h3>Total Kegiatan</h3>
+                    <p>3</p>
+                    <small>Kegiatan CSR terdaftar</small>
                 </div>
-
-                <!-- New Activities Section -->
-                <div class="recent-activities">
-                    <h3>Kegiatan Terbaru</h3>
-                    <p>5 kegiatan CSR terbaru yang dininput</p>
-
-                    <div class="activity-item">
-                        <h4>Bantuan Bencana Alam</h4>
-                        <p>Jakarta - 2024-01-15</p>
-                        <p>Rp 50.000.000,00</p>
-                        <button class="status completed">Selesai</button>
-                    </div>
-                    <div class="activity-item">
-                        <h4>Program Beasiswa</h4>
-                        <p>Bandung - 2024-02-01</p>
-                        <p>Rp 100.000.000,00</p>
-                        <button class="status progress">Progress</button>
-                    </div>
-                    <div class="activity-item">
-                        <h4>Pelatihan UMKM</h4>
-                        <p>Surabaya - 2024-02-15</p>
-                        <p>Rp 25.000.000,00</p>
-                        <button class="status pending">Pending</button>
-                    </div>
+                <div class="card green">
+                    <h3>Kegiatan Selesai</h3>
+                    <p>1</p>
+                    <small>Kegiatan terlaksana</small>
                 </div>
+                <div class="card orange">
+                    <h3>Dalam Progress</h3>
+                    <p>1</p>
+                    <small>Sedang berjalan</small>
+                </div>
+                <div class="card purple">
+                    <h3>Total Anggaran</h3>
+                    <p>Rp 175.000.000,00</p>
+                    <small>Total alokasi dana</small>
+                </div>
+            </section>
+
+            <!-- Charts -->
+            <div class="chart-box" id="chart-box-trend-kegiatan">
+                <h3>Trend Kegiatan</h3>
+                <canvas id="trendKegiatan"></canvas>
             </div>
-        </div>
-    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- For chart rendering -->
+            <div class="chart-box" id="chart-box-distribusi">
+                <h3>Distribusi Program</h3>
+                <canvas id="distribusiProgram"></canvas>
+            </div>
+
+            <div class="chart-box" id="chart-box-trend-anggaran">
+                <h3>Trend Anggaran</h3>
+                <canvas id="trendAnggaran"></canvas>
+            </div>
+
+            <!-- Recent Activities Table -->
+            <div class="recent-activities" id="recent-activities-box">
+                <h3>Aktivitas Kegiatan Terbaru</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Kegiatan</th>
+                            <th>Program</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bantuan Pendidikan Anak Yatim</td>
+                            <td>Pendidikan</td>
+                            <td><span class="status-badge completed">Selesai</span></td>
+                            <td>15 Jun 2024</td>
+                        </tr>
+                        <tr>
+                            <td>Penanaman 1000 Pohon Mangrove</td>
+                            <td>Lingkungan</td>
+                            <td><span class="status-badge progress">Berjalan</span></td>
+                            <td>28 Jun 2024</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
     <script src="{% static 'js/dashboard/scripts.js' %}"></script>
 </body>
 </html>
