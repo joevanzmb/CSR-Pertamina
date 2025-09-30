@@ -1,65 +1,23 @@
+{% extends 'core/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSR Manager Dashboard</title>
-    <link rel="stylesheet" href="{% static 'css/dashboard/styles.css' %}">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-    <div class="wrapper">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="logo">
-                <img src="{% static 'asset/logo1.png' %}" alt="Pertamina">
-            </div>
-            <nav>
-                <h4>MAIN MENU</h4>
-                <ul>
-                    <li><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
-                    <li><a href="{% url 'core:list_kegiatan' %}">Kegiatan CSR</a></li>
-                    <li><a href="#">Tambah Kegiatan</a></li>
-                    <li><a href="#">Document Manager</a></li>
-                    <li><a href="#">Evaluasi Outcome</a></li>
-                </ul>
-                <h4>ADMIN PANEL</h4>
-                <ul>
-                    <li><a href="{% url 'core:login' %}">Manajemen User</a></li>
-                    <li><a href="#">Laporan & Ekspor</a></li>
-                </ul>
-            </nav>
 
-            <div class="sidebar-footer">
-                <div class="user-profile">
-                    <img src="{% static 'asset/pp.jpeg' %}" alt="John Doe">
-                    <div>
-                        <p>Go Yoon Jung</p>
-                        <span>Manager</span>
-                    </div>
+{% block title %}Dashboard - CSR Manager{% endblock %}
+
+{% block content %}
+    <div class="dashboard-grid">
+        <header>
+            <!-- Layer background -->
+            <div class="layer layer1"></div>
+            <div class="layer layer2"></div>
+            <div class="layer layer3"></div>
+            <!-- Konten header -->
+            <div class="header-content">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Ringkasan aktivitas CSR dan statistik</p>
                 </div>
-                <a href="#" class="logout-btn">Logout</a>
             </div>
-        </aside>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <header>
-                <!-- Layer background -->
-                <div class="layer layer1"></div>
-                <div class="layer layer2"></div>
-                <div class="layer layer3"></div>
-
-                <!-- Konten header -->
-                <div class="header-content">
-                    <div>
-                        <h2>Dashboard</h2>
-                        <p>Ringkasan aktivitas CSR dan statistik</p>
-                    </div>
-                </div>
-            </header>
-
+        </header>
 
             <!-- Stats Cards -->
             <section class="stats">
@@ -129,8 +87,10 @@
                     </tbody>
                 </table>
             </div>
-        </main>
     </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="{% static 'js/dashboard/scripts.js' %}"></script>
-</body>
-</html>
+{% endblock %}

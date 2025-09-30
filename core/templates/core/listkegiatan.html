@@ -1,45 +1,30 @@
+{% extends 'core/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Kegiatan CSR</title>
-    <link rel="stylesheet" href="{% static 'css/dashboard/styles.css' %}">
-</head>
-<body>
-    <div class="wrapper">
-        <!-- Sidebar -->
-        <div class="sidebar">
-            <div class="sidebar-header">
-                <h1>CSR</h1>
-                <p>Manager</p>
-            </div>
-            <nav class="menu">
-                <ul>
-                    <li><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
-                    <li><a href="{% url 'core:list_kegiatan' %}">Kegiatan CSR</a></li>
-                    <li><a href="#">Tambah Kegiatan</a></li>
-                    <li><a href="#">Document Manager</a></li>
-                    <li><a href="#">Evaluasi Outcome</a></li>
-                </ul>
-            </nav>
-            <div class="admin-panel">
-                <ul>
-                    <li><a href="{% url 'core:login' %}">Manajemen User</a></li>
-                    <li><a href="#">Laporan & Ekspor</a></li>
-                </ul>
-            </div>
-        </div>
 
-        <!-- Main Content -->
-        <div class="main-content">
+{% block title %}Daftar Kegiatan CSR{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/kegiatan/styles.css' %}">
+{% endblock %}
+
+{% block content %}
+    {# Konten main-content dari file asli dimulai di sini #}
+    {# Saya menghapus div .main-content karena sudah ada di base.html #}
+    
             <header>
-                <div class="header-left">
-                    <h2>Daftar Kegiatan CSR</h2>
-                    <p>Kelola dan pantau semua kegiatan CSR</p>
+                <!-- Layer background -->
+                <div class="layer layer1"></div>
+                <div class="layer layer2"></div>
+                <div class="layer layer3"></div>
+                <!-- Konten header -->
+                <div class="header-content">
+                    <div>
+                        <h2>Kegiatan</h2>
+                        <p>Kelola dan pantau semua kegiatan CSR</p>
+                    </div>
                 </div>
             </header>
+
 
             <div class="search-filter separated">
                 <div class="search-group">
@@ -160,9 +145,9 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+{% endblock %}
 
-    <script src="{% static 'js/scripts.js' %}"></script>
-</body>
-</html>
+{% block extra_js %}
+    {# Jika ada JS spesifik untuk halaman ini, letakkan di sini #}
+    {# <script src="{% static 'js/kegiatan/scripts.js' %}"></script> #}
+{% endblock %}

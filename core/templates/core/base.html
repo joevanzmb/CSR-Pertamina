@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CSR Manager{% endblock %}</title>
+    {# CSS Global untuk layout dasar #}
+    <link rel="stylesheet" href="{% static 'css/dashboard/styles.css' %}">
+    {# Blok untuk CSS spesifik per halaman #}
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar Global -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="{% static 'asset/logo1.png' %}" alt="Pertamina">
+            </div>
+            <nav>
+                <h4>MAIN MENU</h4>
+                <ul>
+                    {# Contoh cara membuat link aktif secara dinamis #}
+                    <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
+                    <li class="{% if request.resolver_match.url_name == 'list_kegiatan' %}active{% endif %}"><a href="{% url 'core:list_kegiatan' %}">Kegiatan CSR</a></li>
+                    <li><a href="#">Tambah Kegiatan</a></li>
+                    <li><a href="#">Document Manager</a></li>
+                    <li><a href="#">Evaluasi Outcome</a></li>
+                </ul>
+                <h4>ADMIN PANEL</h4>
+                <ul>
+                    <li><a href="{% url 'core:login' %}">Manajemen User</a></li>
+                    <li><a href="#">Laporan & Ekspor</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="{% static 'asset/pp.jpeg' %}" alt="User Photo">
+                    <div>
+                        <p>Go Yoon Jung</p>
+                        <span>Manager</span>
+                    </div>
+                </div>
+                <a href="#" class="logout-btn">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content akan diisi oleh template anak -->
+        <main class="main-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    {# Blok untuk JavaScript spesifik per halaman #}
+    {% block extra_js %}
+    {% endblock %}
+</body>
+</html>
