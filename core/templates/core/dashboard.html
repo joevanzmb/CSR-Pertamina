@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSR Manager Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard/styles.css' %}">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>CSR</h1>
+                <p>Manager</p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Kegiatan CSR</a></li>
+                    <li><a href="#">Tambah Kegiatan</a></li>
+                    <li><a href="#">Document Manager</a></li>
+                    <li><a href="#">Evaluasi Outcome</a></li>
+                </ul>
+            </nav>
+            <div class="admin-panel">
+                <ul>
+                    <li><a href="#">Manajemen User</a></li>
+                    <li><a href="#">Laporan & Ekspor</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header>
+                <div class="header-left">
+                    <h2>Dashboard</h2>
+                    <p>Ringkasan aktivitas CSR dan statistik</p>
+                </div>
+                <div class="user-info">
+                    <div class="user">
+                        <img src="{% static 'images/user-profile.jpg' %}" alt="John Doe">
+                        <p>John Doe</p>
+                    </div>
+                    <p class="role">Admin</p>
+                </div>
+            </header>
+
+            <div class="dashboard">
+                <!-- Stats Cards -->
+                <div class="stats">
+                    <div class="card blue">
+                        <h3>Total Kegiatan</h3>
+                        <p>3</p>
+                    </div>
+                    <div class="card green">
+                        <h3>Kegiatan Selesai</h3>
+                        <p>1</p>
+                    </div>
+                    <div class="card orange">
+                        <h3>Dalam Progress</h3>
+                        <p>1</p>
+                    </div>
+                    <div class="card purple">
+                        <h3>Total Anggaran</h3>
+                        <p>Rp 175.000.000,00</p>
+                    </div>
+                </div>
+
+                <!-- Graphs -->
+                <div class="graphs">
+                    <div class="graph-container">
+                        <h3>Trend Kegiatan Bulanan</h3>
+                        <div class="graph" id="trendKegiatan"></div> <!-- Placeholder for the graph -->
+                    </div>
+                    <div class="graph-container">
+                        <h3>Distribusi Program</h3>
+                        <div class="graph" id="distribusiProgram"></div> <!-- Placeholder for the graph -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- For chart rendering -->
+    <script src="{% static 'js/dashboard/scripts.js' %}"></script>
+</body>
+</html>
