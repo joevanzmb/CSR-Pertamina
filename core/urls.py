@@ -1,11 +1,17 @@
-# d:\kuliah\Gawe\ProjekCSR\myproject\core\urls.py
 from django.urls import path
 from . import views
 
+# app_name digunakan untuk namespacing URL, sangat direkomendasikan.
 app_name = 'core'
 
+# Variabel ini yang dicari oleh Django.
 urlpatterns = [
-    path('', views.dashboard_view, name='dashboard'), # Mengarahkan halaman utama ke dashboard
+    # Contoh: /app/ -> dashboard_view
+    path('', views.dashboard_view, name='dashboard'),
+    # Contoh: /app/kegiatan/ -> list_kegiatan_view
     path('kegiatan/', views.list_kegiatan_view, name='list_kegiatan'),
-    path('login/', views.login_view, name='login'), # URL untuk halaman login
+    # Contoh: /app/login/ -> login_view
+    path('login/', views.login_view, name='login'),
+    # Contoh: /app/dokumen/ -> docmanager_view
+    path('dokumen/', views.docmanager_view, name='docmanager'),
 ]

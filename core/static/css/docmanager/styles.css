@@ -1,0 +1,296 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f9fc;
+    color: #333;
+}
+
+.container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    position: relative;
+    height: 100px;
+    /* tinggi header, bisa disesuaikan */
+    width: 100%;
+    grid-column: 1 / -1;
+    /* Membuat header membentang dari kolom pertama hingga terakhir */
+    overflow: hidden;
+    color: #fff;
+    /* biar teks kelihatan di atas gradient */
+}
+
+/* Layer background */
+.layer {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Layer 1: dasar abu */
+.layer1 {
+    width: 100%;
+    background: #f8f9fc;
+    z-index: 1;
+}
+
+/* Layer 2: hijau penuh */
+.layer2 {
+    background: #ABC337;
+    width: 100%;
+    transform: skew(-45deg);
+    left: -50px;
+    /* Geser ke kiri untuk kompensasi efek skew */
+    border-bottom-right-radius: 20px;
+    z-index: 2;
+}
+
+/* Layer 3: gradient biru → hijau terang di kiri */
+.layer3 {
+    background: linear-gradient(to right, #0072BC, #A3C33A);
+    width: 60%;
+    /* setengah kiri */
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    /* Potong bagian kanan miring */
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+    border-bottom-right-radius: 50px;
+}
+
+/* Konten header */
+.header-content {
+    position: relative;
+    z-index: 10;
+    /* di atas semua layer */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 55px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+p.subtitle {
+    margin: 4px 0 20px;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    /* Ubah agar switcher ke kanan */
+    /* Ubah dari space-between */
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 16px;
+    /* Tambahkan jarak antar elemen */
+}
+
+.search-box {
+    /* flex: 1; */
+    /* Hapus agar tidak memenuhi ruang */
+    margin-top: 48px;
+    width: 80%;
+    /* Beri lebar minimum */
+}
+
+.search-box input,
+.filter-box select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+}
+
+.filter-box {
+    min-width: 200px;
+    /* Beri lebar minimum untuk filter */
+}
+
+.filter-box select {
+    cursor: pointer;
+}
+
+/* Kontainer untuk kontrol di sisi kanan */
+.right-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Ratakan ke kanan */
+    gap: 8px;
+    /* Jarak antara view switcher dan filter */
+}
+
+/* Style untuk View Switcher */
+.view-switcher {
+    display: flex;
+    gap: 4px;
+    background-color: #f0f0f0;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.view-switcher .view-btn {
+    background: transparent;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 18px;
+    color: #666;
+}
+
+.view-switcher .view-btn.active {
+    background: white;
+    color: #0d6efd;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.document-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* Menampilkan 4 card per baris */
+    gap: 16px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    /* Transisi untuk hover */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    /* Mengangkat kartu saat di-hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    /* Bayangan lebih tebal saat di-hover */
+}
+
+.card .icon {
+    font-size: 32px;
+    color: #e63946;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.card p {
+    font-size: 13px;
+    margin: 2px 0;
+    color: #333;
+}
+
+.card .download-btn,
+.card .view-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    /* Hapus background */
+    border: none;
+    /* Hapus border */
+    border-radius: 6px;
+    padding: 6px;
+    cursor: pointer;
+    font-size: 20px;
+    /* Perbesar ikon emoji */
+    color: #333;
+    /* Ubah warna ikon menjadi hitam */
+    transition: background-color 0.2s ease;
+    /* Transisi untuk hover tombol */
+}
+
+.card img.thumb {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.card .download-btn:hover,
+.card .view-btn:hover {
+    background-color: #f0f0f0;
+    /* Beri background abu-abu saat di-hover */
+}
+
+/* --- Style untuk List View --- */
+.document-grid.list-view {
+    display: flex;
+    /* Ubah dari grid ke flex */
+    flex-direction: column;
+    /* Tumpuk item secara vertikal */
+    gap: 12px;
+}
+
+.document-grid.list-view .card {
+    flex-direction: row;
+    /* Atur item di dalam card secara horizontal */
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px;
+}
+
+.document-grid.list-view .card .icon,
+.document-grid.list-view .card img.thumb {
+    margin-bottom: 0;
+    margin-right: 16px;
+}
+
+.document-grid.list-view .card h3 {
+    margin: 0;
+    flex: 1;
+    /* Ambil sisa ruang agar teks tidak terpotong */
+    font-size: 15px;
+}
+
+.document-grid.list-view .card p {
+    display: none;
+    /* Sembunyikan detail p untuk tampilan list yang lebih ringkas */
+}
+
+/* Tampilkan hanya satu detail penting di list view */
+.document-grid.list-view .card p:nth-of-type(2) {
+    display: block;
+    flex: 1.5;
+    color: #666;
+}
+
+.document-grid.list-view .card .download-btn,
+.document-grid.list-view .card .view-btn {
+    position: static;
+    /* Kembalikan posisi tombol */
+}

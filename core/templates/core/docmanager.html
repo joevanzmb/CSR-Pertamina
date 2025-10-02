@@ -1,0 +1,107 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Document Manager{% endblock %}
+
+{% block extra_head %}
+  {# Memuat CSS spesifik untuk halaman ini #}
+  <link rel="stylesheet" href="{% static 'css/docmanager/styles.css' %}">
+{% endblock %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+{% block content %}
+<header>
+    <!-- Layer background -->
+    <div class="layer layer1"></div>
+    <div class="layer layer2"></div>
+    <div class="layer layer3"></div>
+    <!-- Konten header -->
+    <div class="header-content">
+        <div>
+            <h2>Document Manager</h2>
+            <p>Kelola semua dokumen kegiatan CSR</p>
+        </div>
+    </div>
+</header>        
+  <div class="container">
+    <div class="top-bar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari nama file dokumen...">
+      </div>
+      <div class="right-controls">
+        <!-- Tombol untuk mengubah view -->
+        <div class="view-switcher">
+          <button id="gridViewBtn" class="view-btn active" title="Grid View">▦</button>
+          <button id="listViewBtn" class="view-btn" title="List View">☰</button>
+        </div>
+        <div class="filter-box">
+          <select id="programFilter">
+            <option value="">Semua Program</option>
+            <option value="Pelatihan Keterampilan Masyarakat">Pelatihan Keterampilan Masyarakat</option>
+            <option value="Program Beasiswa Mahasiswa">Program Beasiswa Mahasiswa</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="document-grid">
+      <!-- PDF Document -->
+      <div class="card" data-program="Pelatihan Keterampilan Masyarakat">
+        <div class="icon">📄</div>
+        <h3>Sertifikat Pelatihan</h3>
+        <p>PDF • 2.3 MB</p>
+        <p>Dari: Pelatihan Keterampilan Masyarakat</p>
+        <p>Tanggal: 15 Jan 2024</p>
+        <button class="download-btn">⤓</button>
+
+
+      </div>
+
+      <div class="card" data-program="Pelatihan Keterampilan Masyarakat">
+        <div class="icon">📄</div>
+        <h3>Laporan Kegiatan</h3>
+        <p>PDF • 1.8 MB</p>
+        <p>Dari: Pelatihan Keterampilan Masyarakat</p>
+        <p>Tanggal: 15 Jan 2024</p>
+        <button class="download-btn">⤓</button>
+
+
+      </div>
+
+      <div class="card" data-program="Program Beasiswa Mahasiswa">
+        <div class="icon">📄</div>
+        <h3>Daftar Penerima Beasiswa</h3>
+        <p>PDF • 956 KB</p>
+        <p>Dari: Program Beasiswa Mahasiswa</p>
+        <p>Tanggal: 10 Feb 2024</p>
+        <button class="download-btn">⤓</button>
+
+
+      </div>
+
+      <!-- Image Document -->
+      <div class="card" data-program="Pelatihan Keterampilan Masyarakat">
+        <img src="https://via.placeholder.com/32" class="thumb" alt="thumb">
+        <h3>Foto Kegiatan Pelatihan</h3>
+        <p>JPG • 3.2 MB</p>
+        <p>Dari: Pelatihan Keterampilan Masyarakat</p>
+        <p>Tanggal: 15 Jan 2024</p>
+        <button class="view-btn">👁</button>
+      </div>
+
+      <div class="card" data-program="Program Beasiswa Mahasiswa">
+        <img src="https://via.placeholder.com/32" class="thumb" alt="thumb">
+        <h3>Upacara Penyerahan Beasiswa</h3>
+        <p>JPG • 2.7 MB</p>
+        <p>Dari: Program Beasiswa Mahasiswa</p>
+        <p>Tanggal: 10 Feb 2024</p>
+        <button class="view-btn">👁</button>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+
+{% endblock %}

@@ -23,8 +23,8 @@
                     {# Contoh cara membuat link aktif secara dinamis #}
                     <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
                     <li class="{% if request.resolver_match.url_name == 'list_kegiatan' %}active{% endif %}"><a href="{% url 'core:list_kegiatan' %}">Kegiatan CSR</a></li>
-                    <li><a href="#">Tambah Kegiatan</a></li>
-                    <li><a href="#">Document Manager</a></li>
+                    <li><a href="#">Tambah Kegiatan</a></li> {# Akan dibuat nanti #}
+                    <li class="{% if request.resolver_match.url_name == 'docmanager' %}active{% endif %}"><a href="{% url 'core:docmanager' %}">Document Manager</a></li>
                     <li><a href="#">Evaluasi Outcome</a></li>
                 </ul>
                 <h4>ADMIN PANEL</h4>
