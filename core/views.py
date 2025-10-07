@@ -24,6 +24,11 @@ def login_view(request):
     """
     return render(request, 'core/login.html')
 
+def docmanager_view(request):
+    """
+    View untuk menampilkan halaman document manager.
+    """
+    return render(request, 'core/docmanager.html')
 def eval_outcome_view(request):
     """
     View untuk menampilkan halaman evaluasi outcome.
