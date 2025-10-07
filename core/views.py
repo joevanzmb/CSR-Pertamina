@@ -1,5 +1,6 @@
 # d:\kuliah\Gawe\ProjekCSR\myproject\core\views.py
 from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
 
 def dashboard_view(request):
     """
@@ -23,3 +24,23 @@ def login_view(request):
     """
     return render(request, 'core/login.html')
 
+def eval_outcome_view(request):
+    """
+    View untuk menampilkan halaman evaluasi outcome.
+    """
+    return render(request, 'core/evaloutcome.html')
+
+def manage_user_view(request):
+    """
+    View untuk menampilkan halaman manajemen pengguna.
+    """
+    # Logika untuk mengambil data pengguna dari database bisa ditambahkan di sini.
+    context = {}
+    return render(request, 'core/manageuser.html', context)
+
+def export_data_view(request):
+    """
+    View untuk menampilkan halaman laporan dan ekspor data.
+    """
+    context = {}
+    return render(request, 'core/export.html', context)

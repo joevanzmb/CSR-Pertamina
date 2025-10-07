@@ -17,7 +17,7 @@ body.login-page {
     bottom: 0;
     width: 100vw;
     height: 100vh;
-    background: url('/static/img/pertam.png') center center/cover no-repeat;
+    background: url('/static/asset/pertam.png') center center/cover no-repeat;
     opacity: 0.45;
     z-index: 0;
 }

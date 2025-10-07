@@ -7,147 +7,220 @@
     <link rel="stylesheet" href="{% static 'css/kegiatan/styles.css' %}">
 {% endblock %}
 
-{% block content %}
-    {# Konten main-content dari file asli dimulai di sini #}
-    {# Saya menghapus div .main-content karena sudah ada di base.html #}
-    
-            <header>
-                <!-- Layer background -->
-                <div class="layer layer1"></div>
-                <div class="layer layer2"></div>
-                <div class="layer layer3"></div>
-                <!-- Konten header -->
-                <div class="header-content">
-                    <div>
-                        <h2>Kegiatan</h2>
-                        <p>Kelola dan pantau semua kegiatan CSR</p>
-                    </div>
-                </div>
-            </header>
+{% block content %}    
+    <header>
+        <!-- Layer background -->
+        <div class="layer layer1"></div>
+        <div class="layer layer2"></div>
+        <div class="layer layer3"></div>
+        <!-- Konten header -->
+        <div class="header-content">
+            <div>
+                <h2>Kegiatan</h2>
+                <p>Kelola dan pantau semua kegiatan CSR</p>
+            </div>
+        </div>
+    </header>
 
+    <!-- Search and Filter Section -->
+    <div class="search-filter separated">
+        <div class="left-controls">
+            <div class="search-group">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Cari kegiatan..." class="search-input">
+            </div>
+            <button id="addKegiatanBtn" class="btn-tambah-kegiatan">Tambah Kegiatan +</button>
+        </div>
 
-            <div class="search-filter separated">
-                <div class="search-group">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" placeholder="Cari kegiatan..." class="search-input">
-                </div>
-                <div class="filter-group">
-                    <select class="filter-status">
-                        <option value="">Filter Status</option>
-                        <option value="selesai">Selesai</option>
-                        <option value="progress">Progress</option>
-                        <option value="pending">Pending</option>
-                    </select>
-                    <select class="filter-program">
-                        <option value="">Jenis Program</option>
-                        <option value="Community Development">Community Development</option>
-                        <option value="Education">Education</option>
-                        <option value="Disaster Relief">Disaster Relief</option>
-                        <option value="Economic Development">Economic Development</option>
-                    </select>
+        <div class="filter-group">
+            <select class="filter-status">
+                <option value="">Filter Status</option>
+                <option value="selesai">Selesai</option>
+                <option value="progress">Progress</option>
+                <option value="pending">Pending</option>
+            </select>
+            <select class="filter-program">
+                <option value="">Jenis Program</option>
+                <option value="Community Development">Community Development</option>
+                <option value="Education">Education</option>
+                <option value="Disaster Relief">Disaster Relief</option>
+                <option value="Economic Development">Economic Development</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Kegiatan List -->
+    <div class="kegiatan-list">
+        <!-- Kegiatan 1 -->
+        <div class="kegiatan-item" data-status="selesai" data-program="Community Development">
+            <div class="kegiatan-header">
+                <h4 class="project-title">Pelatihan Keterampilan Masyarakat</h4>
+                <span class="status-badge selesai">Selesai</span>
+            </div>
+            <div class="kegiatan-meta">
+                <span>Tanggal: 2024-01-15</span>
+                <span>Lokasi: Jakarta Utara</span>
+                <span>Program: Community Development</span>
+                <span>Anggaran: Rp 5.000.000</span>
+            </div>
+            <p class="project-desc">Pelatihan keterampilan menjahit untuk ibu-ibu PKK</p>
+            <div class="hasil-kegiatan">
+                <div class="hasil-label">Hasil Kegiatan:</div>
+                <div class="hasil-value">Berhasil melatih 30 peserta dengan tingkat kelulusan 90%</div>
+            </div>
+            <div class="evaluasi-csr">
+                <div class="evaluasi-label">Evaluasi Head CSR:</div>
+                <div class="evaluasi-value">
+                    <span class="star-rating">★☆☆☆☆</span> (4/5)<br>
+                    Program sangat efektif
                 </div>
             </div>
-
-            <div class="kegiatan-list">
-                <!-- Kegiatan 1 -->
-                <div class="kegiatan-item" data-status="selesai" data-program="Community Development">
-                    <div class="kegiatan-header">
-                        <h4 class="project-title">Pelatihan Keterampilan Masyarakat</h4>
-                        <span class="status-badge selesai">Selesai</span>
-                    </div>
-                    <div class="kegiatan-meta">
-                        <span>Tanggal: 2024-01-15</span>
-                        <span>Lokasi: Jakarta Utara</span>
-                        <span>Program: Community Development</span>
-                        <span>Anggaran: Rp 5.000.000</span>
-                    </div>
-                    <p class="project-desc">Pelatihan keterampilan menjahit untuk ibu-ibu PKK</p>
-                    <div class="hasil-kegiatan">
-                        <div class="hasil-label">Hasil Kegiatan:</div>
-                        <div class="hasil-value">Berhasil melatih 30 peserta dengan tingkat kelulusan 90%</div>
-                    </div>
-                    <div class="evaluasi-csr">
-                        <div class="evaluasi-label">Evaluasi Head CSR:</div>
-                        <div class="evaluasi-value">
-                            <span class="star-rating">★☆☆☆☆</span> (4/5)<br>
-                            Program sangat efektif
-                        </div>
-                    </div>
-                    <div class="kegiatan-files">
-                        <span>📄 2 dokumen</span>
-                        <span>🖼 2 foto</span>
-                    </div>
-                </div>
-                <!-- Kegiatan 2 -->
-                <div class="kegiatan-item" data-status="selesai" data-program="Education">
-                    <div class="kegiatan-header">
-                        <h4 class="project-title">Program Beasiswa Mahasiswa</h4>
-                        <span class="status-badge selesai">Selesai</span>
-                    </div>
-                    <div class="kegiatan-meta">
-                        <span>Tanggal: 2024-02-10</span>
-                        <span>Lokasi: Bandung</span>
-                        <span>Program: Education</span>
-                        <span>Anggaran: Rp 10.000.000</span>
-                    </div>
-                    <p class="project-desc">Pemberian beasiswa untuk 20 mahasiswa kurang mampu</p>
-                    <div class="hasil-kegiatan">
-                        <div class="hasil-label">Hasil Kegiatan:</div>
-                        <div class="hasil-value">Beasiswa diberikan kepada 20 mahasiswa dari 5 universitas</div>
-                    </div>
-                    <div class="kegiatan-files">
-                        <span>📄 1 dokumen</span>
-                        <span>🖼 1 foto</span>
-                    </div>
-                </div>
-                <!-- Kegiatan 3 (Progress) -->
-                <div class="kegiatan-item" data-status="progress" data-program="Disaster Relief">
-                    <div class="kegiatan-header">
-                        <h4 class="project-title">Pembangunan Sumur Bersih</h4>
-                        <span class="status-badge progress">Progress</span>
-                    </div>
-                    <div class="kegiatan-meta">
-                        <span>Tanggal: 2024-03-05</span>
-                        <span>Lokasi: Semarang</span>
-                        <span>Program: Disaster Relief</span>
-                        <span>Anggaran: Rp 8.000.000</span>
-                    </div>
-                    <p class="project-desc">Pembangunan sumur bersih untuk warga terdampak kekeringan</p>
-                    <div class="hasil-kegiatan">
-                        <div class="hasil-label">Hasil Kegiatan:</div>
-                        <div class="hasil-value">Sumur sedang dalam tahap pengeboran</div>
-                    </div>
-                    <div class="kegiatan-files">
-                        <span>📄 1 dokumen</span>
-                        <span>🖼 3 foto</span>
-                    </div>
-                </div>
-                <!-- Kegiatan 4 (Pending) -->
-                <div class="kegiatan-item" data-status="pending" data-program="Economic Development">
-                    <div class="kegiatan-header">
-                        <h4 class="project-title">Pelatihan Digital Marketing UMKM</h4>
-                        <span class="status-badge pending">Pending</span>
-                    </div>
-                    <div class="kegiatan-meta">
-                        <span>Tanggal: 2024-04-12</span>
-                        <span>Lokasi: Surabaya</span>
-                        <span>Program: Economic Development</span>
-                        <span>Anggaran: Rp 12.000.000</span>
-                    </div>
-                    <p class="project-desc">Pelatihan digital marketing untuk pelaku UMKM lokal</p>
-                    <div class="hasil-kegiatan">
-                        <div class="hasil-label">Hasil Kegiatan:</div>
-                        <div class="hasil-value">Menunggu konfirmasi peserta dan narasumber</div>
-                    </div>
-                    <div class="kegiatan-files">
-                        <span>📄 0 dokumen</span>
-                        <span>🖼 0 foto</span>
-                    </div>
-                </div>
+            <div class="kegiatan-files">
+                <span>📄 2 dokumen</span>
+                <span>🖼 2 foto</span>
             </div>
+        </div>
+        <!-- Kegiatan 2 -->
+        <div class="kegiatan-item" data-status="selesai" data-program="Education">
+            <div class="kegiatan-header">
+                <h4 class="project-title">Program Beasiswa Mahasiswa</h4>
+                <span class="status-badge selesai">Selesai</span>
+            </div>
+            <div class="kegiatan-meta">
+                <span>Tanggal: 2024-02-10</span>
+                <span>Lokasi: Bandung</span>
+                <span>Program: Education</span>
+                <span>Anggaran: Rp 10.000.000</span>
+            </div>
+            <p class="project-desc">Pemberian beasiswa untuk 20 mahasiswa kurang mampu</p>
+            <div class="hasil-kegiatan">
+                <div class="hasil-label">Hasil Kegiatan:</div>
+                <div class="hasil-value">Beasiswa diberikan kepada 20 mahasiswa dari 5 universitas</div>
+            </div>
+            <div class="kegiatan-files">
+                <span>📄 1 dokumen</span>
+                <span>🖼 1 foto</span>
+            </div>
+        </div>
+        <!-- Kegiatan 3 (Progress) -->
+        <div class="kegiatan-item" data-status="progress" data-program="Disaster Relief">
+            <div class="kegiatan-header">
+                <h4 class="project-title">Pembangunan Sumur Bersih</h4>
+                <span class="status-badge progress">Progress</span>
+            </div>
+            <div class="kegiatan-meta">
+                <span>Tanggal: 2024-03-05</span>
+                <span>Lokasi: Semarang</span>
+                <span>Program: Disaster Relief</span>
+                <span>Anggaran: Rp 8.000.000</span>
+            </div>
+            <p class="project-desc">Pembangunan sumur bersih untuk warga terdampak kekeringan</p>
+            <div class="hasil-kegiatan">
+                <div class="hasil-label">Hasil Kegiatan:</div>
+                <div class="hasil-value">Sumur sedang dalam tahap pengeboran</div>
+            </div>
+            <div class="kegiatan-files">
+                <span>📄 1 dokumen</span>
+                <span>🖼 3 foto</span>
+            </div>
+        </div>
+        <!-- Kegiatan 4 (Pending) -->
+        <div class="kegiatan-item" data-status="pending" data-program="Economic Development">
+            <div class="kegiatan-header">
+                <h4 class="project-title">Pelatihan Digital Marketing UMKM</h4>
+                <span class="status-badge pending">Pending</span>
+            </div>
+            <div class="kegiatan-meta">
+                <span>Tanggal: 2024-04-12</span>
+                <span>Lokasi: Surabaya</span>
+                <span>Program: Economic Development</span>
+                <span>Anggaran: Rp 12.000.000</span>
+            </div>
+            <p class="project-desc">Pelatihan digital marketing untuk pelaku UMKM lokal</p>
+            <div class="hasil-kegiatan">
+                <div class="hasil-label">Hasil Kegiatan:</div>
+                <div class="hasil-value">Menunggu konfirmasi peserta dan narasumber</div>
+            </div>
+            <div class="kegiatan-files">
+                <span>📄 0 dokumen</span>
+                <span>🖼 0 foto</span>
+            </div>
+        </div>
+    </div>
+
+       <!-- Modal Form for Adding New Kegiatan -->
+    <div id="addKegiatanModal" class="modal">
+        <div class="modal-content">
+            <span id="closeModal" class="close-btn">&times;</span>
+            <h3>Tambah Kegiatan CSR</h3>
+            <form action="#" method="POST" class="modal-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="judul-kegiatan">Judul Kegiatan</label>
+                        <input type="text" id="judul-kegiatan" name="judul-kegiatan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal</label>
+                        <input type="date" id="tanggal" name="tanggal" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lokasi">Lokasi</label>
+                        <input type="text" id="lokasi" name="lokasi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jenis-program">Jenis Program</label>
+                        <select id="jenis-program" name="jenis-program" required>
+                            <option value="Community Development">Community Development</option>
+                            <option value="Education">Education</option>
+                            <option value="Disaster Relief">Disaster Relief</option>
+                            <option value="Economic Development">Economic Development</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="deskripsi">Deskripsi</label>
+                    <textarea id="deskripsi" name="deskripsi" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="anggaran">Anggaran (Rp)</label>
+                    <input type="number" id="anggaran" name="anggaran" required>
+                </div>
+                <div class="form-group">
+                    <label for="hasil-kegiatan">Hasil Kegiatan</label>
+                    <input type="text" id="hasil-kegiatan" name="hasil-kegiatan" required>
+                </div>
+                <div class="form-group">
+                    <label for="dokumen">Upload Dokumen</label>
+                    <input type="file" id="dokumen" name="dokumen">
+                </div>
+                <button type="submit" class="save-btn">Simpan Kegiatan</button>
+            </form>
+        </div>
+    </div>
 {% endblock %}
 
 {% block extra_js %}
-    {# Jika ada JS spesifik untuk halaman ini, letakkan di sini #}
-    {# <script src="{% static 'js/kegiatan/scripts.js' %}"></script> #}
+    <script>
+        // Modal handling
+        const addKegiatanBtn = document.getElementById('addKegiatanBtn');
+        const addKegiatanModal = document.getElementById('addKegiatanModal');
+        const closeModal = document.getElementById('closeModal');
+
+        // Open the modal when the button is clicked
+        addKegiatanBtn.onclick = function() {
+            addKegiatanModal.style.display = "block";
+        }
+
+        // Close the modal when the close button is clicked
+        closeModal.onclick = function() {
+            addKegiatanModal.style.display = "none";
+        }
+
+        // Close the modal if the user clicks anywhere outside of the modal content
+        window.onclick = function(event) {
+            if (event.target == addKegiatanModal) {
+                addKegiatanModal.style.display = "none";
+            }
+        }
+    </script>
 {% endblock %}
