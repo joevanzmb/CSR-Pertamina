@@ -3,29 +3,44 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login - CSR Management System</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/login/styles.css' %}">
+    <title>Login - CSR Management System</title>
+    <link rel="icon" href="{% static 'asset/logo1.png' %}" type="image/png">
+    <link rel="stylesheet" href="{% static 'css/login/login.css' %}">
 </head>
 <body>
-    <div class="login-bg"></div>
     <div class="login-container">
-        <h2>CSR Management System</h2>
-        <p>Masuk ke sistem manajemen CSR perusahaan</p>
-        <form class="login-form" method="post">
-            {% csrf_token %}
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="Masukkan password" required>
-            <button type="submit">Masuk</button>
-        </form>
+        <!-- Sisi Kiri: Konten Informasi -->
+        <div class="login-info">
+            <img src="{% static 'asset/logo-pertamina.png' %}" alt="Logo" class="brand-logo">
+            <h2>Welcome to CSR User Area</h2>
+            <p>Untuk request akun, hubungi kami:</p>
+            <p class="contact">+62 812 3456 7890</p>
+            <p class="contact">+62 812 9876 5432</p>
+            <div class="social-links">
+                <a href="#"><span>Facebook</span></a>
+                <a href="#"><span>Twitter</span></a>
+                <a href="#"><span>LinkedIn</span></a>
+            </div>
+        </div>
+        <!-- Sisi Kanan: Form Login -->
+        <div class="login-form-wrapper">
+            <h3>Masuk ke Sistem</h3>
+            <p>Silakan masukkan kredensial Anda.</p>
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+            <form class="login-form" method="post">
+                {% csrf_token %}
+                <input type="text" id="email" name="email" placeholder="Email" required value="admin">
+                <input type="password" id="password" name="password" placeholder="Password" required value="admin">
+                <button type="submit">Masuk</button>
+            </form>
+            <div class="login-footer">
+                <a href="#" class="forgot-password">Lupa password?</a>
+                <span>Gunakan: <b>admin</b> / <b>admin</b></span>
+            </div>
+        </div>
     </div>
-    <script>
-    document.querySelector('.login-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        window.location.href = "{% url 'core:dashboard' %}";
-    });
-    </script>
 </body>
 </html>

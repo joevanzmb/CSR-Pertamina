@@ -1,6 +1,6 @@
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: 'Inter', sans-serif;
     background: #f8f9fc;
     color: #333;
 }
@@ -160,14 +160,21 @@ p.subtitle {
     padding: 4px 8px;
     cursor: pointer;
     border-radius: 4px;
-    font-size: 18px;
     color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .view-switcher .view-btn.active {
     background: white;
     color: #0d6efd;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.view-switcher .view-btn svg {
+    width: 20px;
+    height: 20px;
 }
 
 .document-grid {
@@ -198,9 +205,15 @@ p.subtitle {
 }
 
 .card .icon {
-    font-size: 32px;
     color: #e63946;
     margin-bottom: 10px;
+}
+
+.card .icon svg {
+    width: 36px;
+    height: 36px;
+    color: #005BAC;
+    /* Menggunakan warna biru Pertamina */
 }
 
 .card h3 {
@@ -224,21 +237,18 @@ p.subtitle {
     border: none;
     /* Hapus border */
     border-radius: 6px;
-    padding: 6px;
+    padding: 4px;
     cursor: pointer;
-    font-size: 20px;
-    /* Perbesar ikon emoji */
     color: #333;
     /* Ubah warna ikon menjadi hitam */
     transition: background-color 0.2s ease;
     /* Transisi untuk hover tombol */
 }
 
-.card img.thumb {
-    width: 32px;
-    height: 32px;
-    border-radius: 4px;
-    margin-bottom: 8px;
+.card .download-btn svg,
+.card .view-btn svg {
+    width: 20px;
+    height: 20px;
 }
 
 .card .download-btn:hover,
@@ -264,33 +274,50 @@ p.subtitle {
     padding: 12px;
 }
 
-.document-grid.list-view .card .icon,
-.document-grid.list-view .card img.thumb {
-    margin-bottom: 0;
+.document-grid.list-view .card .icon {
     margin-right: 16px;
+    margin-bottom: 0;
 }
 
 .document-grid.list-view .card h3 {
     margin: 0;
-    flex: 1;
+    flex: 2;
+    /* Beri ruang lebih untuk nama file */
     /* Ambil sisa ruang agar teks tidak terpotong */
     font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 16px;
 }
 
 .document-grid.list-view .card p {
     display: none;
     /* Sembunyikan detail p untuk tampilan list yang lebih ringkas */
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+    white-space: nowrap;
 }
 
-/* Tampilkan hanya satu detail penting di list view */
-.document-grid.list-view .card p:nth-of-type(2) {
+/* Tampilkan elemen dengan class spesifik */
+.document-grid.list-view .card .doc-program,
+.document-grid.list-view .card .doc-date {
     display: block;
     flex: 1.5;
-    color: #666;
+    /* Beri ruang untuk program dan tanggal */
+    margin-right: 16px;
 }
 
 .document-grid.list-view .card .download-btn,
 .document-grid.list-view .card .view-btn {
     position: static;
     /* Kembalikan posisi tombol */
+    margin-left: auto;
+    /* Dorong tombol ke paling kanan */
+}
+
+/* Sembunyikan tombol download di list view jika ada tombol view */
+.document-grid.list-view .card .view-btn~.download-btn {
+    display: none;
 }

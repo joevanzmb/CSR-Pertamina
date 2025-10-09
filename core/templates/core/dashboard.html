@@ -16,30 +16,65 @@
                     <h2>Dashboard</h2>
                     <p>Ringkasan aktivitas CSR dan statistik</p>
                 </div>
+                <div class="user-profile">
+                    <img src="{% static 'asset/pp.jpeg' %}" alt="User Photo">
+                    <div>
+                        <p>Go Yoon Jung</p>
+                        <span>Manager</span>
+                    </div>
+                </div>
             </div>
         </header>
 
             <!-- Stats Cards -->
             <section class="stats">
                 <div class="card blue">
-                    <h3>Total Kegiatan</h3>
-                    <p>3</p>
-                    <small>Kegiatan CSR terdaftar</small>
+                    <div class="card-content">
+                        <div>
+                            <h3>Total Kegiatan</h3>
+                            <p>3</p>
+                            <small>Kegiatan CSR terdaftar</small>
+                        </div>
+                    </div>
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg>
+                    </div>
                 </div>
                 <div class="card green">
-                    <h3>Kegiatan Selesai</h3>
-                    <p>1</p>
-                    <small>Kegiatan terlaksana</small>
+                    <div class="card-content">
+                        <div>
+                            <h3>Kegiatan Selesai</h3>
+                            <p>1</p>
+                            <small>Kegiatan terlaksana</small>
+                        </div>
+                    </div>
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                    </div>
                 </div>
-                <div class="card orange">
-                    <h3>Dalam Progress</h3>
-                    <p>1</p>
-                    <small>Sedang berjalan</small>
+                <div class="card red">
+                    <div class="card-content">
+                        <div>
+                            <h3>Dalam Progress</h3>
+                            <p>1</p>
+                            <small>Sedang berjalan</small>
+                        </div>
+                    </div>
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 11.667 0l3.181-3.183m-4.991-2.691v-4.992a2.25 2.25 0 0 0-2.25-2.25h-4.5a2.25 2.25 0 0 0-2.25 2.25v4.992m11.667 0-3.181 3.183a8.25 8.25 0 0 1-11.667 0l-3.181-3.183" /></svg>
+                    </div>
                 </div>
-                <div class="card purple">
-                    <h3>Total Anggaran</h3>
-                    <p>Rp 175.000.000,00</p>
-                    <small>Total alokasi dana</small>
+                <div class="card yellow">
+                    <div class="card-content">
+                        <div>
+                            <h3>Total Anggaran</h3>
+                            <p>Rp 175jt</p>
+                            <small>Total alokasi dana</small>
+                        </div>    
+                    </div>
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-15c-.621 0-1.125-.504-1.125-1.125V8.25m16.5 0H3.75" /></svg>
+                    </div>    
                 </div>
             </section>
 

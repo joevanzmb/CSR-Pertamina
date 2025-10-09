@@ -6,5 +6,5 @@ from django.views.generic.base import RedirectView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('app/', include('core.urls')), # Ubah ini agar tidak konflik
-    path('', RedirectView.as_view(url='/app/', permanent=False)), # Tambahkan redirect
+    path('', RedirectView.as_view(url='/app/login/', permanent=False)), # Arahkan ke halaman login
 ]

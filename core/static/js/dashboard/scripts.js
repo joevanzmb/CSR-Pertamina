@@ -31,17 +31,37 @@ new Chart(document.getElementById("distribusiProgram"), {
         labels: ["Pendidikan", "Lingkungan", "Kesehatan", "Ekonomi"],
         datasets: [{
             data: [5, 3, 4, 2],
-            backgroundColor: ["#47c776ff", "#4269bdff", "#cc893bff", "#8762c7ff"]
+            backgroundColor: ["#47c776", "#4269bd", "#cc893b", "#8762c7"],
+            borderColor: "#fff",
+            borderWidth: 2,
+            hoverOffset: 8
         }]
     },
     options: {
         responsive: true,
         maintainAspectRatio: false,
         layout: {
-            padding: 50
+            padding: 10
+        },
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: {
+                    color: "#444",
+                    font: { size: 12 }
+                }
+            },
+            tooltip: {
+                backgroundColor: "#fff",
+                titleColor: "#333",
+                bodyColor: "#333",
+                borderColor: "#ddd",
+                borderWidth: 1
+            }
         }
     }
 });
+
 
 // Trend Anggaran Bulanan
 const trendAnggaranCanvas = document.getElementById("trendAnggaran");
@@ -49,8 +69,8 @@ const trendAnggaranCtx = trendAnggaranCanvas.getContext("2d");
 
 // Membuat gradient vertikal
 const gradient = trendAnggaranCtx.createLinearGradient(0, 0, 0, 400); // x0, y0, x1, y1
-gradient.addColorStop(0, 'rgba(134, 239, 172, 1)'); // Warna terang di atas (mulai)
-gradient.addColorStop(1, 'rgba(22, 163, 74, 1)');   // Warna gelap di bawah (selesai)
+gradient.addColorStop(0, '#A3C33A'); // Warna terang di atas (mulai)
+gradient.addColorStop(1, '#0072BC');   // Warna gelap di bawah (selesai)
 
 new Chart(trendAnggaranCanvas, {
     type: "bar",

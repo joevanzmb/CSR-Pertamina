@@ -89,6 +89,7 @@ header {
 .search-filter {
     display: flex;
     align-items: center;
+    min-width: 200px;
     gap: 15px;
     background: #fff;
     border-radius: 10px;
@@ -231,9 +232,17 @@ header {
     border-radius: 0 6px 6px 0;
 }
 
+/* Kontainer Utama untuk List dan Detail */
+.kegiatan-container {
+    display: flex;
+    gap: 24px;
+    margin-top: 30px;
+}
+
 /* Kegiatan List Styles */
 .kegiatan-list {
-    margin-top: 30px;
+    flex: 1;
+    transition: flex 0.4s ease-in-out;
 }
 
 .kegiatan-item {
@@ -241,9 +250,12 @@ header {
     border: 1px solid #ececec;
     border-radius: 12px;
     margin-bottom: 24px;
-    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    overflow: hidden;
+    /* Agar gambar tidak keluar dari border-radius */
+    cursor: pointer;
 }
 
 .kegiatan-item:hover {
@@ -253,6 +265,33 @@ header {
     z-index: 2;
     position: relative;
     background: #f8fff9;
+}
+
+.kegiatan-item.active-item {
+    border-color: #000000;
+    /* Biru yang kontras */
+    box-shadow: 0 6px 24px rgba(0, 114, 188, 0.2);
+    transform: translateY(-2px) scale(1.01);
+    background: #f0f7ff;
+    /* Background biru sangat muda */
+}
+
+.kegiatan-content {
+    padding: 22px 24px;
+    flex: 1;
+}
+
+.kegiatan-image {
+    flex: 0 0 200px;
+    /* Lebar gambar tetap */
+    min-height: 100%;
+}
+
+.kegiatan-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
 }
 
 .kegiatan-header {
@@ -312,7 +351,6 @@ header {
 }
 
 .hasil-kegiatan {
-    background: #f5fcf8;
     border-radius: 8px;
     padding: 12px 16px;
     margin-bottom: 12px;
@@ -320,12 +358,42 @@ header {
 
 .hasil-label {
     font-weight: bold;
-    color: #27ae60;
     margin-bottom: 4px;
 }
 
 .hasil-value {
     color: #222;
+}
+
+/* Warna Hasil Kegiatan berdasarkan Status */
+.kegiatan-item[data-status="selesai"] .hasil-kegiatan {
+    background: #eafaf1;
+    /* Light green */
+}
+
+.kegiatan-item[data-status="selesai"] .hasil-label {
+    color: #27ae60;
+    /* Green */
+}
+
+.kegiatan-item[data-status="progress"] .hasil-kegiatan {
+    background: #fff6e0;
+    /* Light orange */
+}
+
+.kegiatan-item[data-status="progress"] .hasil-label {
+    color: #f39c12;
+    /* Orange */
+}
+
+.kegiatan-item[data-status="pending"] .hasil-kegiatan {
+    background: #ffeaea;
+    /* Light red */
+}
+
+.kegiatan-item[data-status="pending"] .hasil-label {
+    color: #e74c3c;
+    /* Red */
 }
 
 .evaluasi-csr {
@@ -358,6 +426,133 @@ header {
     font-size: 15px;
     color: #888;
     margin-top: 8px;
+}
+
+.kegiatan-files span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    /* Jarak antara ikon dan teks */
+}
+
+.kegiatan-files svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* --- Panel Detail Split View --- */
+.kegiatan-detail-panel {
+    flex: 0 0 0;
+    /* Awalnya lebar 0 */
+    opacity: 0;
+    visibility: hidden;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #ececec;
+    padding: 24px;
+    position: sticky;
+    top: 20px;
+    /* Jarak dari atas viewport */
+    height: calc(100vh - 140px);
+    /* Tinggi panel, bisa disesuaikan */
+    overflow-y: auto;
+    transition: all 0.4s ease-in-out;
+}
+
+.kegiatan-container.split-view-active .kegiatan-list {
+    flex: 0 0 60%;
+    /* Lebar list saat panel aktif */
+}
+
+.kegiatan-container.split-view-active .kegiatan-detail-panel {
+    flex: 1;
+    /* Panel mengambil sisa ruang */
+    opacity: 1;
+    visibility: visible;
+}
+
+.close-panel-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #888;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.detail-content h2 {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.detail-content .status-badge {
+    margin-bottom: 16px;
+}
+
+.detail-content .detail-section {
+    margin-bottom: 20px;
+}
+
+.detail-content .detail-section h4 {
+    font-size: 14px;
+    color: #555;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+}
+
+.detail-content .detail-section p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.detail-content .hasil-kegiatan,
+.detail-content .evaluasi-csr {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0;
+    /* Hapus margin default jika ada */
+}
+
+.detail-content .hasil-label,
+.detail-content .evaluasi-label {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+/* Warna untuk Hasil Kegiatan di Panel Detail */
+.detail-content .hasil-kegiatan.status-selesai {
+    background: #eafaf1;
+}
+
+.detail-content .hasil-kegiatan.status-selesai .hasil-label {
+    color: #27ae60;
+}
+
+.detail-content .hasil-kegiatan.status-progress {
+    background: #fff6e0;
+}
+
+.detail-content .hasil-kegiatan.status-progress .hasil-label {
+    color: #f39c12;
+}
+
+.detail-content .hasil-kegiatan.status-pending {
+    background: #ffeaea;
+}
+
+.detail-content .hasil-kegiatan.status-pending .hasil-label {
+    color: #e74c3c;
+}
+
+.detail-placeholder {
+    text-align: center;
+    color: #aaa;
+    margin-top: 40%;
 }
 
 /* Responsive Layout */

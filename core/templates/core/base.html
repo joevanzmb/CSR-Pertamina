@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}CSR Manager{% endblock %}</title>
+    {# Import Google Font: Inter #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     {# CSS Global untuk layout dasar #}
     <link rel="stylesheet" href="{% static 'css/dashboard/styles.css' %}">
     {# Blok untuk CSS spesifik per halaman #}
@@ -15,7 +20,7 @@
         <!-- Sidebar Global -->
         <aside class="sidebar">
             <div class="logo">
-                <img src="{% static 'asset/logo1.png' %}" alt="Pertamina">
+                <img src="{% static 'asset/logo-pertamina.png' %}" alt="Pertamina">
             </div>
             <nav>
                 <h4>MAIN MENU</h4>
@@ -35,13 +40,6 @@
             </nav>
 
             <div class="sidebar-footer">
-                <div class="user-profile">
-                    <img src="{% static 'asset/pp.jpeg' %}" alt="User Photo">
-                    <div>
-                        <p>Go Yoon Jung</p>
-                        <span>Manager</span>
-                    </div>
-                </div>
                 <a href="#" class="logout-btn">Logout</a>
             </div>
         </aside>
