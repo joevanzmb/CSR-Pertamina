@@ -122,7 +122,7 @@ import os # Pastikan ini ada di atas file
 STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'),
+    os.path.join(BASE_DIR, 'core', 'static'),
 ]
 
 

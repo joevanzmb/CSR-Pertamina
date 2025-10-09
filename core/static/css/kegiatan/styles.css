@@ -180,6 +180,12 @@ header {
     margin-bottom: 30px;
 }
 
+.left-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .search-filter.separated .search-group {
     display: flex;
     align-items: center;
@@ -601,6 +607,144 @@ header {
     .hasil-kegiatan,
     .evaluasi-csr {
         padding: 8px 8px;
+    }
+}
+
+/* Button styling for 'Tambah Kegiatan +' */
+.btn-tambah-kegiatan {
+    background: linear-gradient(to right, #2EA2EF, #146EB2);
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-tambah-kegiatan:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+}
+
+/* Modal styling */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fff;
+    /* Gradasi futuristik yang dominan putih */
+    background: radial-gradient(circle at top left, #eaf2f8 0%, #ffffff 30%);
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Close button styling */
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Form di dalam modal */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Jarak antar form-group */
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 kolom */
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form and inputs in modal */
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 10px 12px; /* Padding seragam */
+    margin: 0; /* Margin diatur oleh form-group */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box; /* Penting agar padding tidak menambah lebar */
+    height: 40px; /* Tinggi seragam */
+}
+
+form textarea {
+    height: 100px; /* Area deskripsi lebih besar */
+    resize: vertical;
+}
+
+form button {
+    background: linear-gradient(to right, #2EA2EF, #146EB2);
+    color: #fff;
+    border: none;
+    padding: 12px 0; /* Padding vertikal */
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+}
+
+/* Adjusting the label positioning */
+form label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px; /* Jarak antara label dan input */
+}
+
+/* Responsive modal */
+@media (max-width: 600px) {
+    .modal-content {
+        padding: 15px;
+    }
+
+    form input, form select, form textarea {
+        font-size: 12px;
+    }
+
+    form button {
+        padding: 10px 15px;
     }
 }
 

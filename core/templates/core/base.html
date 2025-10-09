@@ -15,7 +15,7 @@
     {# Blok untuk CSS spesifik per halaman #}
     {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
     <div class="wrapper">
         <!-- Sidebar Global -->
         <aside class="sidebar">
@@ -28,14 +28,13 @@
                     {# Contoh cara membuat link aktif secara dinamis #}
                     <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
                     <li class="{% if request.resolver_match.url_name == 'list_kegiatan' %}active{% endif %}"><a href="{% url 'core:list_kegiatan' %}">Kegiatan CSR</a></li>
-                    <li><a href="#">Tambah Kegiatan</a></li> {# Akan dibuat nanti #}
+                    <li class="{% if request.resolver_match.url_name == 'eval_outcome' %}active{% endif %}"><a href="{% url 'core:eval_outcome' %}">Evaluasi Outcome</a></li>
                     <li class="{% if request.resolver_match.url_name == 'docmanager' %}active{% endif %}"><a href="{% url 'core:docmanager' %}">Document Manager</a></li>
-                    <li><a href="#">Evaluasi Outcome</a></li>
                 </ul>
                 <h4>ADMIN PANEL</h4>
                 <ul>
-                    <li><a href="{% url 'core:login' %}">Manajemen User</a></li>
-                    <li><a href="#">Laporan & Ekspor</a></li>
+                    <li class="{% if request.resolver_match.url_name == 'manage_user' %}active{% endif %}"><a href="{% url 'core:manage_user' %}">Manajemen User</a></li>
+                    <li class="{% if request.resolver_match.url_name == 'export_data' %}active{% endif %}"><a href="{% url 'core:export_data' %}">Laporan & Ekspor</a></li>
                 </ul>
             </nav>
 

@@ -1,0 +1,197 @@
+.manage-user-page .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px; /* Memberi jarak antara header dan konten */
+    /* padding: 20px; Dihapus karena padding sudah ada di .main-content */
+}
+
+.manage-user-page header {
+    position: relative;
+    height: 100px;
+    width: 100%;
+    grid-column: 1 / -1;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Layer background */
+.layer {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Layer 1: dasar abu */
+.layer1 {
+    width: 100%;
+    background: #f8f9fc;
+    z-index: 1;
+}
+
+/* Layer 2: hijau penuh */
+.layer2 {
+    background: #ABC337;
+    width: 100%;
+    transform: skew(-45deg);
+    left: -50px;
+    border-bottom-right-radius: 20px;
+    z-index: 2;
+}
+
+/* Layer 3: gradient biru → hijau terang di kiri */
+.layer3 {
+    background: linear-gradient(to right, #0072BC, #A3C33A);
+    width: 60%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+    border-bottom-right-radius: 50px;
+}
+
+/* Konten header */
+.header-content {
+    position: relative;
+    z-index: 10;
+    padding: 0 20px;
+}
+
+/* Wrapper untuk form dan list */
+.manage-user-page .user-management-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Mengurangi jarak antara form dan list */
+}
+
+.manage-user-page .add-user-form,
+.manage-user-page .user-list {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.manage-user-page .add-user-form h3,
+.manage-user-page .user-list h3 {
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.manage-user-page .horizontal-form {
+    display: flex;
+    align-items: flex-end; /* Menyejajarkan item di bagian bawah */
+    gap: 15px;
+}
+
+.manage-user-page .form-row {
+    display: flex;
+    flex: 1; /* Membuat baris form mengambil sisa ruang */
+    gap: 15px;
+}
+
+.manage-user-page .form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Setiap grup form akan memiliki lebar yang sama */
+}
+
+.manage-user-page .add-user-form label {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    display: block; /* Pastikan label adalah block-level element */
+}
+
+.manage-user-page .add-user-form input, .manage-user-page .add-user-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Penting agar padding tidak menambah lebar */
+    height: 40px; /* Menyamakan tinggi input dan select */
+}
+
+.manage-user-page .add-user-form button {
+    background: linear-gradient(to right, #2EA2EF, #146EB2); /* Gradasi biru */
+    color: white;
+    border: none;
+    padding: 0 20px; /* Padding horizontal */
+    border-radius: 6px;
+    cursor: pointer;
+    height: 40px; /* Menyamakan tinggi dengan input */
+    flex-shrink: 0; /* Mencegah tombol menyusut */
+    transition: all 0.3s ease;
+}
+
+.manage-user-page .add-user-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+}
+
+/* --- User List Styling --- */
+.user-card {
+    display: grid;
+    grid-template-columns: 2fr 3fr 1fr 1fr; /* Kolom untuk Nama, Email, Role, Aksi */
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.user-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    border-color: #2EA2EF;
+}
+
+.user-card p {
+    margin: 0;
+    color: #333;
+}
+
+.user-name {
+    font-weight: 500;
+}
+
+.user-email {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.role {
+    font-weight: bold;
+    padding: 3px 12px; /* Padding disesuaikan */
+    border-radius: 15px; /* Membuat lebih bulat */
+    font-size: 0.75rem; /* Ukuran font lebih kecil */
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Warna dengan transparansi menggunakan RGBA */
+.admin { background-color: rgba(244, 67, 54, 0.8); color: white; }
+.head-csr { background-color: rgba(33, 150, 243, 0.8); color: white; }
+.supervisor { background-color: rgba(156, 39, 176, 0.8); color: white; }
+.csr { background-color: rgba(76, 175, 80, 0.8); color: white; }
+
+.user-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.edit,
+.delete {
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #888;
+    transition: color 0.2s ease;
+}
+
+.edit:hover { color: #007BFF; }
+.delete:hover { color: #dc3545; }

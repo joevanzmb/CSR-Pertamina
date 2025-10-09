@@ -1,0 +1,124 @@
+/* Mengembalikan grid utama ke default agar header tidak terpengaruh */
+.dashboard-grid {
+    grid-template-columns: 1fr; /* Hanya satu kolom untuk header dan wrapper kartu */
+    gap: 30px; /* Jarak antara header dan wrapper kartu */
+}
+
+/* Wrapper untuk menata kartu evaluasi */
+.eval-card-list {
+    display: grid;
+    grid-template-columns: 1fr; /* Setiap kartu mengambil lebar penuh */
+    gap: 24px; /* Jarak antar kartu */
+}
+
+/* Gaya untuk setiap kartu evaluasi */
+.eval-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    min-height: 150px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efek hover yang lebih menarik */
+.eval-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(44, 62, 80, 0.15);
+    border-color: #2ecc71;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px; /* Mengurangi jarak bawah header kartu */
+}
+
+.card-location {
+    color: #6c757d;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    margin-left: 16px;
+}
+
+.eval-card-title {
+    font-size: 1.8rem; /* Membuat judul sedikit lebih besar */
+    font-weight: 600; /* Dibuat lebih tebal (semi-bold) */
+    color: #343a40;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* Gaya untuk label outcome */
+.outcome-label {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-top: 6px;
+    text-transform: uppercase;
+}
+.outcome-label.tercapai {
+    background-color: #e6f4ea; /* Hijau lembut */
+    color: #2f855a; /* Hijau gelap */
+}
+.eval-card-button {
+    background: linear-gradient(to right, #2EA2EF, #146EB2); /* Gradasi biru */
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px 90px; /* Padding disesuaikan agar tombol lebih kecil */
+    border-radius: 8px;
+    font-size: 0.95rem; /* Ukuran font sedikit lebih kecil */
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 16px; /* Jarak dari atasnya */
+    display: block; /* Agar bisa di-center dengan margin */
+    width: fit-content; /* Lebar tombol menyesuaikan kontennya */
+    margin-left: auto; /* Trik untuk centering horizontal */
+    margin-right: auto; /* Trik untuk centering horizontal */
+    border: none; /* Menghapus border default dari elemen button */
+    transition: all 0.3s ease; /* Transisi untuk semua properti */
+}
+
+.eval-card-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+}
+
+.details {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+.details p {
+    margin: 4px 0;
+}
+
+.evaluation {
+    margin-top: auto; /* Mendorong bagian evaluasi ke bawah */
+    padding-top: 16px;
+    border-top: 1px solid #f1f3f5;
+}
+
+.eval-label {
+    font-weight: 500;
+    color: #343a40;
+    margin: 0 0 8px 0;
+}
+
+.eval-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    resize: vertical;
+}
