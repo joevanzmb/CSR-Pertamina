@@ -4,15 +4,7 @@
 {% block title %}Manajemen Pengguna{% endblock %}
 
 {% block extra_head %}
-    <script>
-        // Konfigurasi untuk menonaktifkan Preflight (CSS Reset) dari Tailwind agar tidak bentrok dengan style lama
-        tailwind.config = {
-          corePlugins: { preflight: false }
-        }
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="{% static 'css/manageuser/styles.css' %}">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 {% endblock %}
 
 {% block body_class %}manage-user-page{% endblock %}
@@ -27,103 +19,83 @@
             <div class="layer layer2"></div>
             <div class="layer layer3"></div>
             <!-- Konten header -->
-            <div class="header-content flex items-center h-full">
+            <div class="header-content">
                 <div>
-                    <h2 class="text-3xl font-bold text-white tracking-tight">Manajemen Pengguna</h2>
-                    <p class="text-white/80 mt-1">Kelola akun pengguna dan atur hak akses.</p>
+                    <h2>Manajemen Pengguna</h2>
+                    <p>Kelola akun pengguna dan atur hak akses.</p>
                 </div>
             </div>
         </header>
 
-        <!-- Konten Manajemen User dengan Tailwind CSS -->
-        <div class="space-y-6 font-sans" style="font-family: 'Inter', sans-serif;">
-            <!-- Form Tambah User dengan style Tailwind -->
-            <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
-                <h3 class="text-xl font-bold text-gray-800 mb-4">Tambah User Baru</h3>
-                <form action="#" method="post" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+        <!-- Konten Manajemen User -->
+        <div class="user-management-content">
+            <!-- Form Tambah User -->
+            <div class="add-user-form">
+                <h3>Tambah User Baru</h3>
+                <form action="#" method="post" class="horizontal-form">
                     {% csrf_token %}
-                    <div class="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                        <div>
-                            <label for="name" class="block text-sm font-medium text-gray-600 mb-1">Nama Lengkap</label>
-                            <input type="text" id="name" name="name" placeholder="Nama lengkap" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" placeholder="Nama lengkap" required>
                         </div>
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-gray-600 mb-1">Email</label>
-                            <input type="email" id="email" name="email" placeholder="email@company.com" required class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="email@company.com" required>
                         </div>
-                        <div class="relative">
-                            <label for="role" class="block text-sm font-medium text-gray-600 mb-1">Role</label>
-                            <select id="role" name="role" class="w-full appearance-none bg-white px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 transition pr-8">
+                        <div class="form-group">
+                            <label for="role">Role</label>
+                            <select id="role" name="role">
                                 <option>CSR Staff</option>
                                 <option>Head CSR</option>
                                 <option>Supervisor</option>
                                 <option>Admin</option>
                             </select>
-                            <div class="pointer-events-none absolute inset-y-0 right-0 top-6 flex items-center px-2 text-gray-700">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
-                            </div>
                         </div>
-                        <div class="relative">
-                            <label for="team" class="block text-sm font-medium text-gray-600 mb-1">Tim (Opsional)</label>
-                            <select id="team" name="team" class="w-full appearance-none bg-white px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400 transition pr-8">
+                        <div class="form-group">
+                            <label for="team">Tim (Opsional)</label>
+                            <select id="team" name="team">
                                 <option>Team A</option>
                                 <option>Team B</option>
                             </select>
-                            <div class="pointer-events-none absolute inset-y-0 right-0 top-6 flex items-center px-2 text-gray-700">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
-                            </div>
                         </div>
                     </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-[#2EA2EF] to-[#146EB2] text-white font-semibold py-2 px-4 rounded-md hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition ease-in-out duration-150">
-                        Tambah User
-                    </button>
+                    <button type="submit">Tambah User</button>
                 </form>
             </div>
     
-            <!-- Daftar Pengguna dengan style Tailwind -->
-            <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
-                <h3 class="text-xl font-bold text-gray-800 mb-4">Daftar Pengguna</h3>
-                <div class="space-y-3">
+            <!-- Daftar Pengguna -->
+            <div class="user-list">
+                <h3>Daftar Pengguna</h3>
+                <div>
                     <!-- User Card 1 -->
-                    <div class="grid grid-cols-12 items-center gap-4 p-4 rounded-lg border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all duration-200">
-                        <p class="col-span-4 font-semibold text-gray-800">John Doe</p>
-                        <p class="col-span-4 text-gray-500">john@company.com</p>
-                        <div class="col-span-2"><span class="role admin">ADMIN</span></div>
-                        <div class="col-span-2 flex justify-end gap-4 text-gray-500" data-user-id="1">
-                            <a href="#" class="edit-btn hover:text-blue-600 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
-                            </a>
-                            <a href="#" class="delete-btn hover:text-red-600 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg>
-                            </a>
+                    <div class="user-card">
+                        <p class="user-name">John Doe</p>
+                        <p class="user-email">john@company.com</p>
+                        <p><span class="role admin">ADMIN</span></p>
+                        <div class="user-actions">
+                            <span class="edit">✏️</span>
+                            <span class="delete">🗑️</span>
                         </div>
                     </div>
                     <!-- User Card 2 -->
-                    <div class="grid grid-cols-12 items-center gap-4 p-4 rounded-lg border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all duration-200">
-                        <p class="col-span-4 font-semibold text-gray-800">Muhamad Sumbul</p>
-                        <p class="col-span-4 text-gray-500">sumbul@company.com</p>
-                        <div class="col-span-2"><span class="role head-csr">HEAD CSR</span></div>
-                        <div class="col-span-2 flex justify-end gap-4 text-gray-500" data-user-id="2">
-                            <a href="#" class="edit-btn hover:text-blue-600 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
-                            </a>
-                            <a href="#" class="delete-btn hover:text-red-600 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg>
-                            </a>
+                    <div class="user-card">
+                        <p class="user-name">Muhamad Sumbul</p>
+                        <p class="user-email">sumbul@company.com</p>
+                        <p><span class="role head-csr">HEAD CSR</span></p>
+                        <div class="user-actions">
+                            <span class="edit">✏️</span>
+                            <span class="delete">🗑️</span>
                         </div>
                     </div>
                     <!-- User Card 3 -->
-                    <div class="grid grid-cols-12 items-center gap-4 p-4 rounded-lg border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all duration-200">
-                        <p class="col-span-4 font-semibold text-gray-800">Zilong freestyle</p>
-                        <p class="col-span-4 text-gray-500">zilong@company.com</p>
-                        <div class="col-span-2"><span class="role supervisor">SUPERVISOR</span></div>
-                        <div class="col-span-2 flex justify-end gap-4 text-gray-500" data-user-id="3">
-                            <a href="#" class="edit-btn hover:text-blue-600 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
-                            </a>
-                            <a href="#" class="delete-btn hover:text-red-600 transition">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg>
-                            </a>
+                    <div class="user-card">
+                        <p class="user-name">Zilong freestyle</p>
+                        <p class="user-email">zilong@company.com</p>
+                        <p><span class="role supervisor">SUPERVISOR</span></p>
+                        <div class="user-actions">
+                            <span class="edit">✏️</span>
+                            <span class="delete">🗑️</span>
                         </div>
                     </div>
                 </div>
