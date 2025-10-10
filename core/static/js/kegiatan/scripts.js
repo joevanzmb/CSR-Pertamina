@@ -10,6 +10,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const detailContent = document.getElementById('detailContent');
     const closePanelBtn = document.getElementById('closePanelBtn');
 
+    // Elemen untuk Modal Tambah Kegiatan
+    const addKegiatanBtn = document.getElementById('addKegiatanBtn');
+    const addKegiatanModal = document.getElementById('addKegiatanModal');
+    const closeModal = document.getElementById('closeModal');
+
+
     searchInput.addEventListener('input', filterList);
     filterStatus.addEventListener('change', filterList);
     filterProgram.addEventListener('change', filterList);
@@ -115,4 +121,25 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
+    // --- Logika untuk Modal Tambah Kegiatan ---
+    if (addKegiatanBtn && addKegiatanModal && closeModal) {
+        // Buka modal saat tombol 'Tambah Kegiatan' diklik
+        addKegiatanBtn.onclick = function() {
+            addKegiatanModal.style.display = "block";
+        }
+
+        // Tutup modal saat tombol 'x' diklik
+        closeModal.onclick = function() {
+            addKegiatanModal.style.display = "none";
+        }
+
+        // Tutup modal jika pengguna mengklik di luar area modal
+        window.onclick = function(event) {
+            if (event.target == addKegiatanModal) {
+                addKegiatanModal.style.display = "none";
+            }
+        }
+    }
+
 });

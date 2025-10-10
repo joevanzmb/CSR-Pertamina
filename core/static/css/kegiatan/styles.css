@@ -612,7 +612,7 @@ header {
 
 /* Button styling for 'Tambah Kegiatan +' */
 .btn-tambah-kegiatan {
-    background: linear-gradient(to right, #2EA2EF, #146EB2);
+    background: linear-gradient(to right, #005BAC, #003C5B);
     color: #fff;
     border: none;
     padding: 8px 18px;
@@ -624,7 +624,7 @@ header {
 
 .btn-tambah-kegiatan:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 91, 172, 0.4);
 }
 
 /* Modal styling */
@@ -708,7 +708,7 @@ form textarea {
 }
 
 form button {
-    background: linear-gradient(to right, #2EA2EF, #146EB2);
+    background: linear-gradient(to right, #005BAC, #003C5B);
     color: #fff;
     border: none;
     padding: 12px 0; /* Padding vertikal */
@@ -722,7 +722,7 @@ form button {
 
 form button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 91, 172, 0.4);
 }
 
 /* Adjusting the label positioning */
