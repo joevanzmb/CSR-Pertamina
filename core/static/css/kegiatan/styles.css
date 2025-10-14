@@ -323,22 +323,22 @@ header {
     display: inline-block;
 }
 
-.status-badge.selesai {
-    background: #eafaf1;
-    color: #27ae60;
-    border: 1px solid #b7e4c7;
+.status-badge.completed {
+    background-color: #dcfce7; /* Green light */
+    color: #166534; /* Green dark */
+    border: none;
 }
 
-.status-badge.progress {
-    background: #fff6e0;
-    color: #f39c12;
-    border: 1px solid #f9e5b7;
+.status-badge.in-progress {
+    background-color: #ffedd5; /* Orange light */
+    color: #9a3412; /* Orange dark */
+    border: none;
 }
 
 .status-badge.pending {
-    background: #ffeaea;
-    color: #e74c3c;
-    border: 1px solid #f5b7b7;
+    background-color: #fee2e2; /* Red light */
+    color: #991b1b; /* Red dark */
+    border: none;
 }
 
 .kegiatan-meta {
@@ -372,22 +372,22 @@ header {
 }
 
 /* Warna Hasil Kegiatan berdasarkan Status */
-.kegiatan-item[data-status="selesai"] .hasil-kegiatan {
+.kegiatan-item[data-status="completed"] .hasil-kegiatan {
     background: #eafaf1;
     /* Light green */
 }
 
-.kegiatan-item[data-status="selesai"] .hasil-label {
+.kegiatan-item[data-status="completed"] .hasil-label {
     color: #27ae60;
     /* Green */
 }
 
-.kegiatan-item[data-status="progress"] .hasil-kegiatan {
+.kegiatan-item[data-status="in-progress"] .hasil-kegiatan {
     background: #fff6e0;
     /* Light orange */
 }
 
-.kegiatan-item[data-status="progress"] .hasil-label {
+.kegiatan-item[data-status="in-progress"] .hasil-label {
     color: #f39c12;
     /* Orange */
 }
@@ -491,29 +491,62 @@ header {
 
 .detail-content h2 {
     font-size: 22px;
-    margin-top: 10px;
+    margin-top: 15px; /* Sedikit ruang di atas judul */
+    margin-bottom: 12px; /* Jarak antara judul dan status badge */
 }
 
 .detail-content .status-badge {
-    margin-bottom: 16px;
+    margin-bottom: 24px; /* Jarak lebih besar setelah status badge */
 }
 
 .detail-content .detail-section {
-    margin-bottom: 20px;
+    margin-bottom: 24px; /* Menyeragamkan jarak antar seksi */
 }
 
 .detail-content .detail-section h4 {
     font-size: 14px;
     color: #555;
+    font-weight: 600; /* Membuat sub-judul sedikit lebih tebal */
     border-bottom: 1px solid #eee;
     padding-bottom: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 12px; /* Jarak lebih besar setelah sub-judul */
 }
 
 .detail-content .detail-section p {
     font-size: 15px;
     line-height: 1.6;
     margin: 0;
+}
+
+.detail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.detail-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.detail-list li:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-size: 14px;
+    color: #6c757d; /* Abu-abu */
+}
+
+.detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #343a40; /* Hitam lembut */
 }
 
 .detail-content .hasil-kegiatan,
@@ -531,19 +564,19 @@ header {
 }
 
 /* Warna untuk Hasil Kegiatan di Panel Detail */
-.detail-content .hasil-kegiatan.status-selesai {
+.detail-content .hasil-kegiatan.status-completed {
     background: #eafaf1;
 }
 
-.detail-content .hasil-kegiatan.status-selesai .hasil-label {
+.detail-content .hasil-kegiatan.status-completed .hasil-label {
     color: #27ae60;
 }
 
-.detail-content .hasil-kegiatan.status-progress {
+.detail-content .hasil-kegiatan.status-in-progress {
     background: #fff6e0;
 }
 
-.detail-content .hasil-kegiatan.status-progress .hasil-label {
+.detail-content .hasil-kegiatan.status-in-progress .hasil-label {
     color: #f39c12;
 }
 
@@ -746,11 +779,4 @@ form label {
     form button {
         padding: 10px 15px;
     }
-}
-
-/* Prevent horizontal scroll */
-body,
-html {
-    max-width: 100vw;
-    overflow-x: hidden;
 }

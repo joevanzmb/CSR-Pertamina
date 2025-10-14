@@ -114,6 +114,11 @@
     height: 40px; /* Menyamakan tinggi input dan select */
 }
 
+.manage-user-page .form-group .custom-select-wrapper .custom-select-trigger {
+    height: 40px; /* Menyamakan tinggi custom select */
+    background-color: #fff; /* Menyamakan background */
+}
+
 .manage-user-page .add-user-form button {
     background: linear-gradient(to right, #005BAC, #003C5B); /* Gradasi biru tua */
     color: white;

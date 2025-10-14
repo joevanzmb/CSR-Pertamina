@@ -4,13 +4,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const filterProgram = document.querySelector('.filter-program');
     const kegiatanItems = document.querySelectorAll('.kegiatan-item');
 
-    // Elemen untuk Split View Detail
+    // Elemen untuk Split View Detail (pastikan ID ini ada di HTML Anda)
     const kegiatanContainer = document.querySelector('.kegiatan-container');
     const detailPanel = document.getElementById('detailPanel');
     const detailContent = document.getElementById('detailContent');
     const closePanelBtn = document.getElementById('closePanelBtn');
 
-    // Elemen untuk Modal Tambah Kegiatan
+    // Elemen untuk Modal Tambah Kegiatan (pastikan ID ini ada di HTML Anda)
     const addKegiatanBtn = document.getElementById('addKegiatanBtn');
     const addKegiatanModal = document.getElementById('addKegiatanModal');
     const closeModal = document.getElementById('closeModal');
@@ -20,15 +20,15 @@ document.addEventListener("DOMContentLoaded", function () {
     filterStatus.addEventListener('change', filterList);
     filterProgram.addEventListener('change', filterList);
 
-    // Logika untuk mengubah warna hover berdasarkan status
     kegiatanItems.forEach(item => {
         const status = item.getAttribute('data-status');
 
+        // Logika untuk mengubah warna hover berdasarkan status
         item.addEventListener('mouseenter', () => {
-            if (status === 'selesai') {
+            if (status === 'completed') {
                 item.style.borderColor = '#b7e4c7'; // Greenish border
                 item.style.backgroundColor = '#f8fff9'; // Light green background
-            } else if (status === 'progress') {
+            } else if (status === 'in-progress') {
                 item.style.borderColor = '#f9e5b7'; // Yellowish border
                 item.style.backgroundColor = '#fffaf0'; // Light yellow background
             } else if (status === 'pending') {
@@ -57,11 +57,21 @@ document.addEventListener("DOMContentLoaded", function () {
             const status = item.dataset.status;
             const statusBadgeHTML = item.querySelector('.status-badge')?.outerHTML || '';
             const metaHTML = item.querySelector('.kegiatan-meta')?.innerHTML || '';
+            const metaSpans = item.querySelectorAll('.kegiatan-meta span');
             const desc = item.querySelector('.project-desc')?.textContent || 'Deskripsi tidak tersedia.';
-
-            // Ambil konten dari elemen yang akan dipindahkan (hasil dan evaluasi)
             const hasilKegiatanEl = item.querySelector('.hasil-kegiatan');
             const evaluasiCsrEl = item.querySelector('.evaluasi-csr');
+
+            // Buat daftar detail kegiatan yang baru
+            let detailListHTML = '<ul class="detail-list">';
+            metaSpans.forEach(span => {
+                const text = span.textContent;
+                const parts = text.split(': ');
+                if (parts.length === 2) {
+                    detailListHTML += `<li><span class="detail-label">${parts[0]}</span><span class="detail-value">${parts[1]}</span></li>`;
+                }
+            });
+            detailListHTML += '</ul>';
 
             // Buat konten HTML untuk panel detail
             let detailHTML = `
@@ -73,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
                 <div class="detail-section">
                     <h4>Detail Kegiatan</h4>
-                    <p>${metaHTML.replace(/<span>/g, '<div>').replace(/<\/span>/g, '</div>')}</p>
+                    ${detailListHTML}
                 </div>
             `;
 
@@ -110,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Logika untuk menutup panel detail
+    // Logika untuk menutup panel detail (pastikan tombol close ada di HTML)
     if (closePanelBtn) {
         closePanelBtn.addEventListener('click', () => {
             kegiatanContainer.classList.remove('split-view-active');
@@ -122,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // --- Logika untuk Modal Tambah Kegiatan ---
+    // --- Logika untuk Modal Tambah Kegiatan --- (pastikan elemen modal ada di HTML)
     if (addKegiatanBtn && addKegiatanModal && closeModal) {
         // Buka modal saat tombol 'Tambah Kegiatan' diklik
         addKegiatanBtn.onclick = function() {
@@ -133,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
         closeModal.onclick = function() {
             addKegiatanModal.style.display = "none";
         }
-
+a
         // Tutup modal jika pengguna mengklik di luar area modal
         window.onclick = function(event) {
             if (event.target == addKegiatanModal) {

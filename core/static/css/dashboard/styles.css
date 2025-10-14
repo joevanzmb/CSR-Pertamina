@@ -89,35 +89,74 @@ body {
 
 .sidebar li a:hover,
 .sidebar li.active a {
-    background: var(--pertamina-red, #003C5B);
+    background: var(--pertamina-red, #001d2c);
     color: #fff;
 }
 
 /* Footer selalu di bawah */
 .sidebar-footer {
-    margin-top: auto;
-    padding: 50px;
-    padding-left: 30px;
+    margin-top: auto; 
+    padding-top: 20px;
+    padding-bottom: 30px; 
     border-top: 1px solid #ddd;
-    text-align: center;
+}
+
+.user-profile-sidebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    margin-bottom: 20px;
+}
+
+.user-profile-sidebar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-profile-sidebar .user-details p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--gray-900);
+}
+
+.user-profile-sidebar .user-details span {
+    font-size: 12px;
+    color: var(--pertamina-red);
+    font-weight: 500;
 }
 
 .logout-btn {
     display: block;
     width: 100%;
-    /* Tombol mengisi lebar footer */
     padding: 12px 10px;
     background: linear-gradient(to right, #005BAC, #003C5B);
     color: white;
     text-decoration: none;
     border-radius: 8px;
     transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+
+.logout-btn svg {
+    width: 18px;
+    height: 18px;
 }
 
 .logout-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(0, 91, 172, 0.4);
 }
+
+
 
 /* Main Content */
 .main-content {
@@ -473,22 +512,23 @@ header {
 .status-badge {
     padding: 4px 8px;
     border-radius: 12px;
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 0.75rem; /* 12px */
+    font-weight: 500;
 }
 
 .status-badge.completed {
-    background-color: #dcfce7;
-    /* Green light */
-    color: #166534;
-    /* Green dark */
+    background-color: #dcfce7; /* green-100 */
+    color: #166534; /* green-800 */
 }
 
-.status-badge.progress {
-    background-color: #ffedd5;
-    /* Orange light */
-    color: #9a3412;
-    /* Orange dark */
+.status-badge.in-progress {
+    background-color: #ffedd5; /* Orange light */
+    color: #9a3412; /* Orange dark */
+}
+
+.status-badge.pending {
+    background-color: #fee2e2; /* red-100 */
+    color: #991b1b; /* red-800 */
 }
 
 

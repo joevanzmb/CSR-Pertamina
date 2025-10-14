@@ -12,6 +12,8 @@
 
     {# CSS Global untuk layout dasar #}
     <link rel="stylesheet" href="{% static 'css/dashboard/styles.css' %}">
+    {# CSS untuk komponen kustom #}
+    <link rel="stylesheet" href="{% static 'css/components/custom-select.css' %}">
     {# Blok untuk CSS spesifik per halaman #}
     {% block extra_head %}{% endblock %}
 </head>
@@ -39,7 +41,17 @@
             </nav>
 
             <div class="sidebar-footer">
-                <a href="#" class="logout-btn">Logout</a>
+                <div class="user-profile-sidebar">
+                    <img src="{% static 'asset/pp.jpeg' %}" alt="User Photo">
+                    <div class="user-details">
+                        <p>Go Yoon Jung</p>
+                        <span>Head CSR</span>
+                    </div>
+                </div>
+                <a href="#" class="logout-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0-3-3m0 0-3 3m3-3V12" /></svg>
+                    Logout
+                </a>
             </div>
         </aside>
 
@@ -50,6 +62,8 @@
         </main>
     </div>
 
+    {# JS untuk komponen kustom #}
+    <script src="{% static 'js/components/custom-select.js' %}"></script>
     {# Blok untuk JavaScript spesifik per halaman #}
     {% block extra_js %}
     {% endblock %}
