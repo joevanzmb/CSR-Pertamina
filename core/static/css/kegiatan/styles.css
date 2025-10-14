@@ -248,9 +248,9 @@
 }
 
 .status-badge.pending {
-    background: #ffeaea;
-    color: #e74c3c;
-    border: 1px solid #f5b7b7;
+    background-color: #fee2e2; /* Red light */
+    color: #991b1b; /* Red dark */
+    border: none;
 }
 
 .kegiatan-meta {
@@ -284,11 +284,13 @@
 }
 
 /* Warna Hasil Kegiatan berdasarkan Status */
+/* .kegiatan-item[data-status="completed"] .hasil-kegiatan { */
 .kegiatan-item[data-status="completed"] .hasil-kegiatan {
     background: #eafaf1;
     /* Light green */
 }
 
+/* .kegiatan-item[data-status="completed"] .hasil-label { */
 .kegiatan-item[data-status="completed"] .hasil-label {
     color: #27ae60;
     /* Green */
@@ -403,29 +405,62 @@
 
 .detail-content h2 {
     font-size: 22px;
-    margin-top: 10px;
+    margin-top: 15px; /* Sedikit ruang di atas judul */
+    margin-bottom: 12px; /* Jarak antara judul dan status badge */
 }
 
 .detail-content .status-badge {
-    margin-bottom: 16px;
+    margin-bottom: 24px; /* Jarak lebih besar setelah status badge */
 }
 
 .detail-content .detail-section {
-    margin-bottom: 20px;
+    margin-bottom: 24px; /* Menyeragamkan jarak antar seksi */
 }
 
 .detail-content .detail-section h4 {
     font-size: 14px;
     color: #555;
+    font-weight: 600; /* Membuat sub-judul sedikit lebih tebal */
     border-bottom: 1px solid #eee;
     padding-bottom: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 12px; /* Jarak lebih besar setelah sub-judul */
 }
 
 .detail-content .detail-section p {
     font-size: 15px;
     line-height: 1.6;
     margin: 0;
+}
+
+.detail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.detail-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.detail-list li:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-size: 14px;
+    color: #6c757d; /* Abu-abu */
+}
+
+.detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #343a40; /* Hitam lembut */
 }
 
 .detail-content .hasil-kegiatan,
@@ -443,18 +478,22 @@
 }
 
 /* Warna untuk Hasil Kegiatan di Panel Detail */
+/* .detail-content .hasil-kegiatan.status-completed { */
 .detail-content .hasil-kegiatan.status-completed {
     background: #eafaf1;
 }
 
+/* .detail-content .hasil-kegiatan.status-completed .hasil-label { */
 .detail-content .hasil-kegiatan.status-completed .hasil-label {
     color: #27ae60;
 }
 
+/* .detail-content .hasil-kegiatan.status-in-progress { */
 .detail-content .hasil-kegiatan.status-in-progress {
     background: #fff6e0;
 }
 
+/* .detail-content .hasil-kegiatan.status-in-progress .hasil-label { */
 .detail-content .hasil-kegiatan.status-in-progress .hasil-label {
     color: #f39c12;
 }
@@ -504,7 +543,7 @@
 
 /* Button styling for 'Tambah Kegiatan +' */
 .btn-tambah-kegiatan {
-    background: linear-gradient(to right, #2EA2EF, #146EB2);
+    background: linear-gradient(to right, #005BAC, #003C5B);
     color: #fff;
     border: none;
     padding: 8px 18px;
@@ -516,7 +555,7 @@
 
 .btn-tambah-kegiatan:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 91, 172, 0.4);
 }
 
 /* Modal styling */
@@ -608,7 +647,7 @@ form textarea {
 }
 
 form button {
-    background: linear-gradient(to right, #2EA2EF, #146EB2);
+    background: linear-gradient(to right, #005BAC, #003C5B);
     color: #fff;
     border: none;
     padding: 12px 0;
@@ -623,7 +662,7 @@ form button {
 
 form button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 91, 172, 0.4);
 }
 
 /* Adjusting the label positioning */

@@ -57,6 +57,10 @@ p.subtitle {
     cursor: pointer;
 }
 
+.filter-box .custom-select-wrapper .custom-select-trigger {
+    background-color: #fff; /* Menyamakan background dengan input search */
+}
+
 /* Kontainer untuk kontrol di sisi kanan */
 .right-controls {
     display: flex;
