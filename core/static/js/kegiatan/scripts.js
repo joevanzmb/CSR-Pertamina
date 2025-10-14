@@ -19,10 +19,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const status = item.getAttribute('data-status');
 
         item.addEventListener('mouseenter', () => {
-            if (status === 'selesai') {
+            if (status === 'completed') {
                 item.style.borderColor = '#b7e4c7'; // Greenish border
                 item.style.backgroundColor = '#f8fff9'; // Light green background
-            } else if (status === 'progress') {
+            } else if (status === 'in_progress') {
                 item.style.borderColor = '#f9e5b7'; // Yellowish border
                 item.style.backgroundColor = '#fffaf0'; // Light yellow background
             } else if (status === 'pending') {
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Tambahkan bagian 'Hasil Kegiatan' jika ada
             if (hasilKegiatanEl) {
-                detailHTML += `<div class="detail-section"><div class="hasil-kegiatan status-${status}">${hasilKegiatanEl.innerHTML}</div></div>`;
+                detailHTML += `<div class="detail-section"><div class="hasil-kegiatan status-${status.replace('_', '-')}">${hasilKegiatanEl.innerHTML}</div></div>`;
             }
             // Tambahkan bagian 'Evaluasi' jika ada
             if (evaluasiCsrEl) {

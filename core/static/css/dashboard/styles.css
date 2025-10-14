@@ -216,6 +216,14 @@ header {
     padding: 0 20px;
 }
 
+.header-content h2,
+.header-content p {
+    font-family: 'Inter', sans-serif;
+    /* Menyeragamkan font header */
+    margin: 0;
+}
+
+
 .user-profile {
     display: flex;
     align-items: center;
@@ -371,23 +379,96 @@ header {
     color: var(--yellow-500);
 }
 
+/* Tombol Hamburger (hanya tampil di mobile) */
+.hamburger-btn {
+    display: none;
+    /* Sembunyikan di desktop */
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #333;
+    margin: 4px 0;
+    transition: all 0.3s;
+}
+
 /* --- Responsiveness --- */
 @media (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+    }
+
+    .hamburger-btn {
+        display: block;
+        /* Tampilkan tombol di mobile */
+    }
+
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        /* Sembunyikan di luar layar */
+        width: 240px;
+        height: 100%;
+        z-index: 999;
+        transition: left 0.3s ease-in-out;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar.open {
+        left: 0;
+        /* Tampilkan sidebar saat class 'open' ditambahkan */
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding-top: 70px;
+        /* Beri ruang untuk header/konten di bawah tombol hamburger */
+    }
+
+    .header-content {
+        padding-left: 50px;
+        /* Agar tidak tertutup tombol hamburger */
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "stats"
+            "chart1"
+            "chart2"
+            "chart-full"
+            "recent";
+    }
+
     .stats {
         grid-template-columns: 1fr 1fr;
     }
-}
 
-@media (max-width: 480px) {
     .stats {
         grid-template-columns: 1fr;
     }
 }
 
 
+
 .chart-box {
     background: #fff;
-    padding: 20px;
+    padding-bottom: 55px;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     position: relative;
@@ -471,30 +552,43 @@ header {
 
 .status-badge {
     padding: 4px 8px;
-    border-radius: 12px;
+    border-radius: 16px;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 500;
+    border: 1px solid transparent;
+    /* Menambahkan border dasar */
 }
 
+/* Status: Selesai */
+.status-badge.completed,
 .status-badge.completed {
-    background-color: #dcfce7;
-    /* Green light */
-    color: #166534;
-    /* Green dark */
+    /* Duplikat untuk kompatibilitas, bisa dihapus jika tidak perlu */
+    background-color: #f8fff9;
+    /* Light green background */
+    color: #27ae60;
+    /* Green text */
+    border-color: #b7e4c7;
+    /* Greenish border */
 }
 
+/* Status: Sedang Berjalan */
+.status-badge.in_progress,
 .status-badge.progress {
-    background-color: #ffedd5;
-    /* Orange light */
-    color: #9a3412;
-    /* Orange dark */
+    /* Menggunakan 'in_progress' sesuai data & 'progress' untuk jaga-jaga */
+    background-color: #fffaf0;
+    /* Light yellow background */
+    color: #f39c12;
+    /* Orange text */
+    border-color: #f9e5b7;
+    /* Yellowish border */
 }
 
-
-
-/* CSS HEX */
-/* --celestial-blue: #2EA2EFff; */
-/* --apple-green: #A6B43Dff; */
-/* --azul: #146EB2ff; */
-/* --alice-blue: #E0EFFAff; */
-/* --old-rose: #C78878ff; */
+/* Status: Menunggu/Tertunda */
+.status-badge.pending {
+    background-color: #fff5f5;
+    /* Light red background */
+    color: #e74c3c;
+    /* Red text */
+    border-color: #f5b7b7;
+    /* Reddish border */
+}

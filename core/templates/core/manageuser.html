@@ -1,110 +1,88 @@
-{% extends 'core/base.html' %}
+{% extends "core/base.html" %}
 {% load static %}
 
-{% block title %}Manajemen Pengguna{% endblock %}
+{% block title %}Manajemen User - CSR Manager{% endblock %}
 
 {% block extra_head %}
     <link rel="stylesheet" href="{% static 'css/manageuser/styles.css' %}">
+    {# Icon library untuk tombol edit/delete #}
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 {% endblock %}
 
 {% block body_class %}manage-user-page{% endblock %}
 
-
 {% block content %}
-    <div class="dashboard-grid">
-        <!-- Header Section (Tetap menggunakan style dari CSS lama) -->
-        <header>
-            <!-- Layer background -->
-            <div class="layer layer1"></div>
-            <div class="layer layer2"></div>
-            <div class="layer layer3"></div>
-            <!-- Konten header -->
-            <div class="header-content">
-                <div>
-                    <h2>Manajemen Pengguna</h2>
-                    <p>Kelola akun pengguna dan atur hak akses.</p>
-                </div>
+<div class="dashboard-grid">
+    <header>
+        <div class="layer layer1"></div>
+        <div class="layer layer2"></div>
+        <div class="layer layer3"></div>
+        <div class="header-content">
+            <div>
+                <h2>Manajemen Pengguna</h2>
+                <p class="subtitle">Tambah, ubah, dan kelola akun pengguna sistem.</p>
             </div>
-        </header>
+            <div class="user-profile">
+                <div class="user-details">
+                    <p>John Doe</p>
+                    <span>Administrator</span>
+                </div>
+                <img src="https://i.pravatar.cc/150?u=johndoe" alt="User Avatar">
+            </div>
+        </div>
+    </header>
 
-        <!-- Konten Manajemen User -->
-        <div class="user-management-content">
-            <!-- Form Tambah User -->
-            <div class="add-user-form">
-                <h3>Tambah User Baru</h3>
-                <form action="#" method="post" class="horizontal-form">
-                    {% csrf_token %}
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="name">Nama Lengkap</label>
-                            <input type="text" id="name" name="name" placeholder="Nama lengkap" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" placeholder="email@company.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="role">Role</label>
-                            <select id="role" name="role">
-                                <option>CSR Staff</option>
-                                <option>Head CSR</option>
-                                <option>Supervisor</option>
-                                <option>Admin</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="team">Tim (Opsional)</label>
-                            <select id="team" name="team">
-                                <option>Team A</option>
-                                <option>Team B</option>
-                            </select>
-                        </div>
+    <div class="user-management-content">
+        <!-- Form Tambah User -->
+        <div class="add-user-form">
+            <h3>Tambah Pengguna Baru</h3>
+            <form class="horizontal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" required>
                     </div>
-                    <button type="submit">Tambah User</button>
-                </form>
-            </div>
-    
-            <!-- Daftar Pengguna -->
-            <div class="user-list">
-                <h3>Daftar Pengguna</h3>
-                <div>
-                    <!-- User Card 1 -->
-                    <div class="user-card">
-                        <p class="user-name">John Doe</p>
-                        <p class="user-email">john@company.com</p>
-                        <p><span class="role admin">ADMIN</span></p>
-                        <div class="user-actions">
-                            <span class="edit">✏️</span>
-                            <span class="delete">🗑️</span>
-                        </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="contoh@pertamina.com" required>
                     </div>
-                    <!-- User Card 2 -->
-                    <div class="user-card">
-                        <p class="user-name">Muhamad Sumbul</p>
-                        <p class="user-email">sumbul@company.com</p>
-                        <p><span class="role head-csr">HEAD CSR</span></p>
-                        <div class="user-actions">
-                            <span class="edit">✏️</span>
-                            <span class="delete">🗑️</span>
-                        </div>
-                    </div>
-                    <!-- User Card 3 -->
-                    <div class="user-card">
-                        <p class="user-name">Zilong freestyle</p>
-                        <p class="user-email">zilong@company.com</p>
-                        <p><span class="role supervisor">SUPERVISOR</span></p>
-                        <div class="user-actions">
-                            <span class="edit">✏️</span>
-                            <span class="delete">🗑️</span>
-                        </div>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role" name="role" required>
+                            <option value="">Pilih Role</option>
+                            <option value="CSR">CSR Staff</option>
+                            <option value="SUP">Supervisor</option>
+                            <option value="HEAD">Head CSR</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
                     </div>
                 </div>
+                <button type="submit">Tambah User</button>
+            </form>
+        </div>
+
+        <!-- Daftar User -->
+        <div class="user-list">
+            <h3>Daftar Pengguna Aktif</h3>
+            <div class="user-list-container">
+                {% if users %}
+                    {% for user in users %}
+                    <div class="user-card">
+                        <p class="user-name">{{ user.nama }}</p>
+                        <p class="user-email">{{ user.email }}</p>
+                        <p class="role {{ user.role_code }}">{{ user.role }}</p>
+                        <div class="user-actions">
+                            <span class="edit" title="Edit User"><ion-icon name="create-outline"></ion-icon></span>
+                            <span class="delete" title="Hapus User"><ion-icon name="trash-outline"></ion-icon></span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>Tidak ada pengguna untuk ditampilkan.</p>
+                {% endif %}
             </div>
         </div>
     </div>
-
-{% endblock %}
-
-{% block extra_js %}
-    <script src="{% static 'js/user/scripts.js' %}"></script>
+</div>
 {% endblock %}

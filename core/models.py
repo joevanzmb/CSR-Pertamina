@@ -27,9 +27,9 @@ class User(AbstractUser):
 
 class ProgramCSR(models.Model):
     STATUS_CHOICES = [
+        ('completed', 'Completed'),
+        ('in_progress', 'In Progress'),
         ('pending', 'Pending'),
-        ('terpenuhi', 'Terpenuhi'),
-        ('belum', 'Belum Terpenuhi'),
     ]
 
     KATEGORI_CHOICES = [
@@ -39,6 +39,7 @@ class ProgramCSR(models.Model):
         ('ekonomi', 'Ekonomi'),
     ]
 
+    nama_kegiatan = models.CharField(max_length=255, default="Kegiatan CSR")
     karyawan = models.ManyToManyField(User, related_name="programs", limit_choices_to={'role': 'CSR'})
     tanggal = models.DateField()
     lokasi = models.CharField(max_length=200)
@@ -50,7 +51,7 @@ class ProgramCSR(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.jenis_program} - {self.karyawan.username}"
+        return self.nama_kegiatan
 
 
 class DokumenCSR(models.Model):

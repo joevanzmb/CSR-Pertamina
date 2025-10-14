@@ -17,7 +17,7 @@
 </head>
 <body class="{% block body_class %}{% endblock %}">
     <div class="wrapper">
-        <!-- Sidebar Global -->
+        <!-- Sidebar Global (akan disembunyikan di mobile) -->
         <aside class="sidebar">
             <div class="logo">
                 <img src="{% static 'asset/logo-pertamina.png' %}" alt="Pertamina">
@@ -45,12 +45,24 @@
 
         <!-- Main Content akan diisi oleh template anak -->
         <main class="main-content">
+            <!-- Tombol Hamburger untuk Mobile -->
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
             {% block content %}
             {% endblock %}
         </main>
     </div>
 
     {# Blok untuk JavaScript spesifik per halaman #}
+    <script>
+        document.getElementById('hamburger-btn').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('open');
+        });
+    </script>
     {% block extra_js %}
     {% endblock %}
 </body>

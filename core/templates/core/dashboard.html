@@ -1,131 +1,119 @@
-{% extends 'core/base.html' %}
+{% extends "core/base.html" %}
 {% load static %}
 
 {% block title %}Dashboard - CSR Manager{% endblock %}
 
 {% block content %}
-    <div class="dashboard-grid">
-        <header>
-            <!-- Layer background -->
-            <div class="layer layer1"></div>
-            <div class="layer layer2"></div>
-            <div class="layer layer3"></div>
-            <!-- Konten header -->
-            <div class="header-content">
-                <div>
-                    <h2>Dashboard</h2>
-                    <p>Ringkasan aktivitas CSR dan statistik</p>
-                </div>
-                <div class="user-profile">
-                    <img src="{% static 'asset/pp.jpeg' %}" alt="User Photo">
-                    <div>
-                        <p>Go Yoon Jung</p>
-                        <span>Manager</span>
-                    </div>
-                </div>
+<div class="dashboard-grid">
+    <header>
+        <div class="layer layer1"></div>
+        <div class="layer layer2"></div>
+        <div class="layer layer3"></div>
+        <div class="header-content">
+            <div>
+                <h2>Selamat Datang, Admin!</h2>
+                <p>Berikut adalah ringkasan aktivitas CSR terbaru.</p>
             </div>
-        </header>
-
-            <!-- Stats Cards -->
-            <section class="stats">
-                <div class="card blue">
-                    <div class="card-content">
-                        <div>
-                            <h3>Total Kegiatan</h3>
-                            <p>3</p>
-                            <small>Kegiatan CSR terdaftar</small>
-                        </div>
-                    </div>
-                    <div class="card-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg>
-                    </div>
+            <div class="user-profile">
+                <div class="user-details">
+                    <p>John Doe</p>
+                    <span>Administrator</span>
                 </div>
-                <div class="card green">
-                    <div class="card-content">
-                        <div>
-                            <h3>Kegiatan Selesai</h3>
-                            <p>1</p>
-                            <small>Kegiatan terlaksana</small>
-                        </div>
-                    </div>
-                    <div class="card-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
-                    </div>
-                </div>
-                <div class="card red">
-                    <div class="card-content">
-                        <div>
-                            <h3>Dalam Progress</h3>
-                            <p>1</p>
-                            <small>Sedang berjalan</small>
-                        </div>
-                    </div>
-                    <div class="card-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
-                    </div>
-                </div>
-                <div class="card yellow">
-                    <div class="card-content">
-                        <div>
-                            <h3>Total Anggaran</h3>
-                            <p>Rp 175jt</p>
-                            <small>Total alokasi dana</small>
-                        </div>    
-                    </div>
-                    <div class="card-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-15c-.621 0-1.125-.504-1.125-1.125V8.25m16.5 0H3.75" /></svg>
-                    </div>    
-                </div>
-            </section>
-
-            <!-- Charts -->
-            <div class="chart-box" id="chart-box-trend-kegiatan">
-                <h3>Trend Kegiatan</h3>
-                <canvas id="trendKegiatan"></canvas>
+                <img src="https://i.pravatar.cc/150?u=johndoe" alt="User Avatar">
             </div>
+        </div>
+    </header>
 
-            <div class="chart-box" id="chart-box-distribusi">
-                <h3>Distribusi Program</h3>
-                <canvas id="distribusiProgram"></canvas>
+    <!-- Stats Cards -->
+    <section class="stats">
+        <div class="card blue">
+            <div class="card-content">
+                <h3>Total Kegiatan</h3>
+                <p>{{ total_kegiatan }}</p>
+                <small>Tahun ini</small>
             </div>
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            </div>
+        </div>
+        <div class="card green">
+            <div class="card-content">
+                <h3>Kegiatan Selesai</h3>
+                <p>{{ kegiatan_selesai }}</p>
+                <small>Tingkat penyelesaian: {{ tingkat_penyelesaian|floatformat:0 }}%</small>
+            </div>
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            </div>
+        </div>
+        <div class="card yellow">
+            <div class="card-content">
+                <h3>Total Anggaran</h3>
+                <p>{{ total_anggaran }}</p>
+                <small>Tahun Anggaran 2024</small>
+            </div>
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c2.15-.45 3.5-1.68 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            </div>
+        </div>
+        <div class="card red">
+            <div class="card-content">
+                <h3>Karyawan Aktif</h3>
+                <p>{{ karyawan_aktif }}</p>
+                <small>Terlibat dalam kegiatan</small>
+            </div>
+            <div class="card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+        </div>
+    </section>
 
-            <div class="chart-box" id="chart-box-trend-anggaran">
-                <h3>Trend Anggaran</h3>
-                <canvas id="trendAnggaran"></canvas>
-            </div>
-
-            <!-- Recent Activities Table -->
-            <div class="recent-activities" id="recent-activities-box">
-                <h3>Aktivitas Kegiatan Terbaru</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Nama Kegiatan</th>
-                            <th>Program</th>
-                            <th>Status</th>
-                            <th>Tanggal</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Bantuan Pendidikan Anak Yatim</td>
-                            <td>Pendidikan</td>
-                            <td><span class="status-badge completed">Selesai</span></td>
-                            <td>15 Jun 2024</td>
-                        </tr>
-                        <tr>
-                            <td>Penanaman 1000 Pohon Mangrove</td>
-                            <td>Lingkungan</td>
-                            <td><span class="status-badge progress">Berjalan</span></td>
-                            <td>28 Jun 2024</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+    <!-- Charts -->
+    <div id="chart-box-trend-kegiatan" class="chart-box">
+        <h3>Trend Jumlah Kegiatan</h3>
+        <canvas id="trendKegiatanChart" data-chart-data='{{ chart_trend_kegiatan_json|safe }}'></canvas>
     </div>
+    <div id="chart-box-distribusi" class="chart-box">
+        <h3>Distribusi Kategori CSR</h3>
+        <canvas id="distribusiKategoriChart" data-chart-data='{{ chart_distribusi_kategori_json|safe }}'></canvas>
+    </div>
+    <div id="chart-box-trend-anggaran" class="chart-box">
+        <h3>Trend Penggunaan Anggaran (dalam Juta Rupiah)</h3>
+        <canvas id="trendAnggaranChart" data-chart-data='{{ chart_trend_anggaran_json|safe }}'></canvas>
+    </div>
+
+    <!-- Recent Activities -->
+    <section class="recent-activities">
+        <h3>Aktivitas Terbaru</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Kegiatan</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in recent_activities %}
+                <tr>
+                    <td>{{ activity.nama }}</td>
+                    <td>{{ activity.tanggal|date:"d M Y" }}</td>
+                    <td><span class="status-badge {{ activity.status }}">{{ activity.status_display }}</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Tidak ada aktivitas terbaru.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</div>
 {% endblock %}
 
 {% block extra_js %}
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="{% static 'js/dashboard/scripts.js' %}"></script>
+{# Library Chart.js #}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{# Memanggil file script khusus dashboard #}
+<script src="{% static 'js/dashboard/scripts.js' %}"></script>
 {% endblock %}

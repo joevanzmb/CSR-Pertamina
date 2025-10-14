@@ -1,23 +1,26 @@
 /* Gaya untuk teks laporan (ul, li) */
-.report-card ul, 
+.report-card ul,
 .report-card li {
-    font-family: 'Inter', sans-serif; /* Menggunakan font Inter */
+    font-family: 'Inter', sans-serif;
+    /* Menggunakan font Inter */
 }
 
 /* Gaya untuk ringkasan data */
 .data-summary h3 {
-    font-family: 'Inter', sans-serif; /* Menggunakan font Inter */
+    font-family: 'Inter', sans-serif;
+    /* Menggunakan font Inter */
     font-weight: 300;
     margin-bottom: 0px;
     margin-top: 0px;
- /* Memberikan ketebalan untuk h3 */
+    /* Memberikan ketebalan untuk h3 */
 }
 
 /* Layout utama untuk halaman ekspor */
 .export-page-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 24px; /* Mengurangi jarak vertikal antar bagian utama */
+    gap: 24px;
+    /* Mengurangi jarak vertikal antar bagian utama */
 }
 
 /* Kontainer untuk kartu-kartu laporan (Baris pertama) */
@@ -50,7 +53,9 @@
     margin-top: 0;
     margin-bottom: 8px;
     display: flex;
-    align-items: center;    font-weight: 600; /* Membuat judul kartu lebih tebal */
+    align-items: center;
+    font-weight: 600;
+    /* Membuat judul kartu lebih tebal */
     gap: 8px;
 }
 
@@ -98,7 +103,8 @@
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
-    flex-grow: 1; /* Membuat kedua tombol mengisi ruang secara merata */
+    flex-grow: 1;
+    /* Membuat kedua tombol mengisi ruang secara merata */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -135,7 +141,8 @@
 
 .data-summary h3 {
     grid-column: 1 / -1;
-    margin-bottom: 0; /* Menghapus margin bawah dari judul */
+    margin-bottom: 0;
+    /* Menghapus margin bawah dari judul */
     font-size: 1.5rem;
     color: #333;
     font-weight: 600;
@@ -143,10 +150,12 @@
 }
 
 .data-summary .summary-subtitle {
-    grid-column: 1 / -1; /* Memastikan subjudul membentang penuh */
+    grid-column: 1 / -1;
+    /* Memastikan subjudul membentang penuh */
     text-align: left;
     margin-top: 0;
-    margin-bottom: 2px; /* Mengurangi jarak di bawah subjudul */
+    margin-bottom: 2px;
+    /* Mengurangi jarak di bawah subjudul */
     color: #6c757d;
 }
 
@@ -189,33 +198,114 @@
 
 /* Warna untuk kartu kegiatan selesai */
 .completed-activity {
-    background-color: rgba(39, 174, 96, 0.1); /* Hijau lembut */
+    background-color: rgba(39, 174, 96, 0.1);
+    /* Hijau lembut */
 }
+
 .completed-activity strong {
     color: #216e39;
 }
+
 .completed-activity:hover {
     border-color: rgba(39, 174, 96, 0.4);
 }
 
 /* Warna untuk kartu total anggaran */
 .total-budget {
-    background-color: rgba(245, 158, 11, 0.1); /* Kuning/Oranye lembut */
+    background-color: rgba(245, 158, 11, 0.1);
+    /* Kuning/Oranye lembut */
 }
+
 .total-budget strong {
     color: #9a3412;
 }
+
 .total-budget:hover {
     border-color: rgba(245, 158, 11, 0.4);
 }
 
 /* Warna untuk kartu tim aktif */
 .active-teams {
-    background-color: rgba(139, 92, 246, 0.1); /* Ungu lembut */
+    background-color: rgba(139, 92, 246, 0.1);
+    /* Ungu lembut */
 }
+
 .active-teams strong {
     color: #5b21b6;
 }
+
 .active-teams:hover {
     border-color: rgba(139, 92, 246, 0.4);
+}
+
+/* --- Responsive Design --- */
+
+@media (max-width: 992px) {
+    .report-cards {
+        grid-template-columns: 1fr;
+        /* 1 kolom untuk tablet dan mobile */
+    }
+
+    .data-summary {
+        grid-template-columns: 1fr 1fr;
+        /* 2 kolom untuk tablet */
+    }
+}
+
+@media (max-width: 576px) {
+    .data-summary {
+        grid-template-columns: 1fr;
+        /* 1 kolom untuk mobile */
+        gap: 16px;
+    }
+}
+
+/* Konten header */
+.header-content {
+    position: relative;
+    z-index: 10;
+    /* di atas semua layer */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px;
+}
+
+.header-content h2,
+.header-content p {
+    font-family: 'Inter', sans-serif;
+    /* Menyeragamkan font header */
+    margin: 0;
+}
+
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 55px;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-profile .user-details {
+    text-align: right;
+    color: #fff;
+}
+
+.user-profile .user-details p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-profile .user-details span {
+    font-size: 12px;
+    opacity: 0.8;
 }

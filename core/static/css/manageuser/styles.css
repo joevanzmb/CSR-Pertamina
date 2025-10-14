@@ -1,70 +1,17 @@
 .manage-user-page .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px; /* Memberi jarak antara header dan konten */
+    gap: 20px;
+    /* Memberi jarak antara header dan konten */
     /* padding: 20px; Dihapus karena padding sudah ada di .main-content */
-}
-
-.manage-user-page header {
-    position: relative;
-    height: 100px;
-    width: 100%;
-    grid-column: 1 / -1;
-    overflow: hidden;
-    color: #fff;
-}
-
-/* Layer background */
-.layer {
-    position: absolute;
-    height: 100%;
-    width: 100%;
-    top: 0;
-    left: 0;
-}
-
-/* Layer 1: dasar abu */
-.layer1 {
-    width: 100%;
-    background: #f8f9fc;
-    z-index: 1;
-}
-
-/* Layer 2: hijau penuh */
-.layer2 {
-    background: #ABC337;
-    width: 100%;
-    transform: skew(-45deg);
-    left: -50px;
-    border-bottom-right-radius: 20px;
-    z-index: 2;
-}
-
-/* Layer 3: gradient biru → hijau terang di kiri */
-.layer3 {
-    background: linear-gradient(to right, #0072BC, #A3C33A);
-    width: 60%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 2;
-    clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
-    border-bottom-right-radius: 50px;
-}
-
-/* Konten header */
-.header-content {
-    position: relative;
-    z-index: 10;
-    padding: 0 20px;
 }
 
 /* Wrapper untuk form dan list */
 .manage-user-page .user-management-content {
     display: flex;
     flex-direction: column;
-    gap: 24px; /* Mengurangi jarak antara form dan list */
+    gap: 24px;
+    /* Mengurangi jarak antara form dan list */
 }
 
 .manage-user-page .add-user-form,
@@ -83,46 +30,57 @@
 
 .manage-user-page .horizontal-form {
     display: flex;
-    align-items: flex-end; /* Menyejajarkan item di bagian bawah */
+    align-items: flex-end;
+    /* Menyejajarkan item di bagian bawah */
     gap: 15px;
 }
 
 .manage-user-page .form-row {
     display: flex;
-    flex: 1; /* Membuat baris form mengambil sisa ruang */
+    flex: 1;
+    /* Membuat baris form mengambil sisa ruang */
     gap: 15px;
 }
 
 .manage-user-page .form-group {
     display: flex;
     flex-direction: column;
-    flex: 1; /* Setiap grup form akan memiliki lebar yang sama */
+    flex: 1;
+    /* Setiap grup form akan memiliki lebar yang sama */
 }
 
 .manage-user-page .add-user-form label {
     font-size: 1rem;
     margin-bottom: 5px;
-    display: block; /* Pastikan label adalah block-level element */
+    display: block;
+    /* Pastikan label adalah block-level element */
 }
 
-.manage-user-page .add-user-form input, .manage-user-page .add-user-form select {
+.manage-user-page .add-user-form input,
+.manage-user-page .add-user-form select {
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
-    box-sizing: border-box; /* Penting agar padding tidak menambah lebar */
-    height: 40px; /* Menyamakan tinggi input dan select */
+    box-sizing: border-box;
+    /* Penting agar padding tidak menambah lebar */
+    height: 40px;
+    /* Menyamakan tinggi input dan select */
 }
 
 .manage-user-page .add-user-form button {
-    background: linear-gradient(to right, #2EA2EF, #146EB2); /* Gradasi biru */
+    background: linear-gradient(to right, #2EA2EF, #146EB2);
+    /* Gradasi biru */
     color: white;
     border: none;
-    padding: 0 20px; /* Padding horizontal */
+    padding: 0 20px;
+    /* Padding horizontal */
     border-radius: 6px;
     cursor: pointer;
-    height: 40px; /* Menyamakan tinggi dengan input */
-    flex-shrink: 0; /* Mencegah tombol menyusut */
+    height: 40px;
+    /* Menyamakan tinggi dengan input */
+    flex-shrink: 0;
+    /* Mencegah tombol menyusut */
     transition: all 0.3s ease;
 }
 
@@ -134,7 +92,8 @@
 /* --- User List Styling --- */
 .user-card {
     display: grid;
-    grid-template-columns: 2fr 3fr 1fr 1fr; /* Kolom untuk Nama, Email, Role, Aksi */
+    grid-template-columns: 2fr 3fr 1fr 1fr;
+    /* Kolom untuk Nama, Email, Role, Aksi */
     align-items: center;
     gap: 15px;
     padding: 15px;
@@ -166,18 +125,36 @@
 
 .role {
     font-weight: bold;
-    padding: 3px 12px; /* Padding disesuaikan */
-    border-radius: 15px; /* Membuat lebih bulat */
-    font-size: 0.75rem; /* Ukuran font lebih kecil */
+    padding: 3px 12px;
+    /* Padding disesuaikan */
+    border-radius: 15px;
+    /* Membuat lebih bulat */
+    font-size: 0.75rem;
+    /* Ukuran font lebih kecil */
     text-align: center;
     text-transform: uppercase;
 }
 
 /* Warna dengan transparansi menggunakan RGBA */
-.admin { background-color: rgba(244, 67, 54, 0.8); color: white; }
-.head-csr { background-color: rgba(33, 150, 243, 0.8); color: white; }
-.supervisor { background-color: rgba(156, 39, 176, 0.8); color: white; }
-.csr { background-color: rgba(76, 175, 80, 0.8); color: white; }
+.admin {
+    background-color: rgba(244, 67, 54, 0.8);
+    color: white;
+}
+
+.head-csr {
+    background-color: rgba(33, 150, 243, 0.8);
+    color: white;
+}
+
+.supervisor {
+    background-color: rgba(156, 39, 176, 0.8);
+    color: white;
+}
+
+.csr {
+    background-color: rgba(76, 175, 80, 0.8);
+    color: white;
+}
 
 .user-actions {
     display: flex;
@@ -193,5 +170,115 @@
     transition: color 0.2s ease;
 }
 
-.edit:hover { color: #007BFF; }
-.delete:hover { color: #dc3545; }
+.edit:hover {
+    color: #007BFF;
+}
+
+.delete:hover {
+    color: #dc3545;
+}
+
+/* --- Responsive Design --- */
+
+@media (max-width: 992px) {
+
+    .manage-user-page .horizontal-form,
+    .manage-user-page .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .manage-user-page .add-user-form button {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .user-card {
+        grid-template-columns: 1fr 1fr;
+        /* 2 kolom: info dan aksi */
+        grid-template-areas:
+            "info role"
+            "info actions";
+        gap: 10px;
+    }
+
+    .user-info-group {
+        grid-area: info;
+    }
+
+    .role {
+        grid-area: role;
+        justify-self: end;
+    }
+
+    .user-actions {
+        grid-area: actions;
+    }
+}
+
+@media (max-width: 576px) {
+    .user-card {
+        grid-template-columns: 1fr;
+        /* 1 kolom penuh */
+        grid-template-areas:
+            "info"
+            "role"
+            "actions";
+        text-align: center;
+    }
+
+    .role,
+    .user-actions {
+        justify-self: center;
+    }
+}
+
+/* Konten header */
+.header-content {
+    position: relative;
+    z-index: 10;
+    /* di atas semua layer */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px;
+}
+
+.header-content h2,
+.header-content p {
+    font-family: 'Inter', sans-serif;
+    /* Menyeragamkan font header */
+    margin: 0;
+}
+
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 55px;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-profile .user-details {
+    text-align: right;
+    color: #fff;
+}
+
+.user-profile .user-details p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-profile .user-details span {
+    font-size: 12px;
+    opacity: 0.8;
+}

@@ -6,14 +6,16 @@ body {
 /* Pengaturan Grid untuk Header dan Konten */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 1fr; /* Hanya satu kolom untuk header dan konten */
+    grid-template-columns: 1fr;
+    /* Hanya satu kolom untuk header dan konten */
     gap: 20px;
 }
 
 /* Wrapper untuk daftar kartu */
 .eval-card-list {
     display: grid;
-    grid-template-columns: 1fr; /* Satu kartu per baris */
+    grid-template-columns: 1fr;
+    /* Satu kartu per baris */
     gap: 24px;
 }
 
@@ -33,18 +35,22 @@ body {
 /* Gaya utama untuk setiap kartu, meniru desain Dribbble */
 .eval-card {
     padding: 20px;
-    display: grid; /* Menggunakan Grid untuk layout 2 kolom */
-    grid-template-columns: 220px 1fr; /* Kolom kiri lebih ramping */
+    display: grid;
+    /* Menggunakan Grid untuk layout 2 kolom */
+    grid-template-columns: 220px 1fr;
+    /* Kolom kiri lebih ramping */
     gap: 24px;
     align-items: center;
 }
 
 /* Kolom Kiri: Meta Info */
 .card-meta {
-    background-color: #f1f3f5; /* Warna abu-abu sedikit lebih gelap */
+    background-color: #f1f3f5;
+    /* Warna abu-abu sedikit lebih gelap */
     border-radius: 8px;
     padding: 16px;
-    box-sizing: border-box; /* Pastikan padding tidak menambah ukuran */
+    box-sizing: border-box;
+    /* Pastikan padding tidak menambah ukuran */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -68,15 +74,19 @@ body {
 /* Kolom Kanan: Konten Utama */
 .card-main-content {
     display: flex;
-    align-items: center; 
+    align-items: center;
     gap: 24px;
 }
 
 .project-info {
-    flex: 1 1 35%; /* Memberi ruang lebih untuk judul */
-    min-width: 250px; /* Lebar minimum agar tidak terlalu kecil */
-    margin-right: auto; /* Mendorong elemen lain ke kanan */
-    max-width: 400px; /* Batas lebar maksimal untuk judul */
+    flex: 1 1 35%;
+    /* Memberi ruang lebih untuk judul */
+    min-width: 250px;
+    /* Lebar minimum agar tidak terlalu kecil */
+    margin-right: auto;
+    /* Mendorong elemen lain ke kanan */
+    max-width: 400px;
+    /* Batas lebar maksimal untuk judul */
 }
 
 .card-date {
@@ -86,7 +96,8 @@ body {
 }
 
 .eval-card-title {
-    font-size: 1.125rem; /* 18px */
+    font-size: 1.125rem;
+    /* 18px */
     font-weight: 600;
     color: #343a40;
     margin: 0;
@@ -110,27 +121,34 @@ body {
 /* Label status (Completed, In Progress) */
 .outcome-label {
     display: inline-block;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 500;
     padding: 2px 10px;
-    border-radius: 9999px; /* Pill shape */
+    border-radius: 9999px;
+    /* Pill shape */
     margin-top: 4px;
 }
 
 .outcome-label.completed {
-    background-color: #dcfce7; /* green-100 */
-    color: #166534; /* green-800 */
+    background-color: #dcfce7;
+    /* green-100 */
+    color: #166534;
+    /* green-800 */
 }
 
 .outcome-label.in-progress {
-    background-color: #fef3c7; /* yellow-100 */
-    color: #92400e; /* yellow-800 */
+    background-color: #fef3c7;
+    /* yellow-100 */
+    color: #92400e;
+    /* yellow-800 */
 }
 
 /* Detail Proyek dengan Ikon */
 .project-details {
     display: flex;
-    flex-shrink: 0; /* Mencegah kotak detail menyusut */
+    flex-shrink: 0;
+    /* Mencegah kotak detail menyusut */
     gap: 24px;
 }
 
@@ -157,14 +175,16 @@ body {
 
 .detail-item p {
     margin: 0;
-    font-size: 1rem; /* Teks lebih besar */
+    font-size: 1rem;
+    /* Teks lebih besar */
     font-weight: 500;
     color: #212529;
 }
 
 /* Outcome Rating (Bintang) */
 .outcome-rating {
-    margin-top: auto; /* Mendorong ke bawah */
+    margin-top: auto;
+    /* Mendorong ke bawah */
 }
 
 .rating-label {
@@ -176,7 +196,8 @@ body {
 
 .star-rating {
     font-size: 1.2rem;
-    color: #f59e0b; /* Warna bintang kuning */
+    color: #f59e0b;
+    /* Warna bintang kuning */
     letter-spacing: 2px;
 }
 
@@ -198,14 +219,71 @@ body {
     font-size: 0.9rem;
     cursor: pointer;
     border: none;
-    margin-left: auto; /* Mendorong tombol ke paling kanan */
-    flex-shrink: 0; /* Mencegah tombol menyusut */
+    margin-left: auto;
+    /* Mendorong tombol ke paling kanan */
+    flex-shrink: 0;
+    /* Mencegah tombol menyusut */
     transition: all 0.3s ease;
 }
 
 .eval-card-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+}
+
+/* --- Responsive Design --- */
+
+@media (max-width: 992px) {
+    .eval-card {
+        grid-template-columns: 1fr;
+        /* Tumpuk meta dan konten utama */
+    }
+
+    .card-meta {
+        height: auto;
+        flex-direction: row;
+        /* Buat meta info jadi horizontal */
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    .outcome-rating {
+        margin-top: 0;
+        /* Hapus margin atas di tablet */
+    }
+
+    .card-main-content {
+        flex-direction: column;
+        align-items: flex-start;
+        /* Ratakan kiri konten */
+    }
+
+    .eval-card-button {
+        margin-left: 0;
+        margin-top: 16px;
+        width: 100%;
+    }
+
+    .evaluation-drawer {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-details {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .detail-item {
+        min-width: 0;
+    }
+
+    .card-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
 .evaluation-drawer {
@@ -223,7 +301,8 @@ body {
 }
 
 .evaluation-drawer.active {
-    max-height: 300px; /* Tinggi maksimal saat terbuka */
+    max-height: 300px;
+    /* Tinggi maksimal saat terbuka */
     padding: 20px;
 }
 
@@ -238,26 +317,30 @@ body {
 /* Bagian Rating Bintang */
 .star-input {
     display: flex;
-    flex-direction: row-reverse; /* Bintang dari kanan ke kiri */
+    flex-direction: row-reverse;
+    /* Bintang dari kanan ke kiri */
     justify-content: flex-end;
 }
 
 .star-input input[type="radio"] {
-    display: none; /* Sembunyikan radio button asli */
+    display: none;
+    /* Sembunyikan radio button asli */
 }
 
 .star-input label {
     font-size: 2rem;
-    color: #d1d5db; /* Warna bintang non-aktif */
+    color: #d1d5db;
+    /* Warna bintang non-aktif */
     cursor: pointer;
     transition: color 0.2s ease;
 }
 
 /* Efek hover dan checked */
-.star-input input[type="radio"]:checked ~ label,
+.star-input input[type="radio"]:checked~label,
 .star-input label:hover,
-.star-input label:hover ~ label {
-    color: #f59e0b; /* Warna bintang aktif/hover */
+.star-input label:hover~label {
+    color: #f59e0b;
+    /* Warna bintang aktif/hover */
 }
 
 /* Bagian Komentar */
@@ -279,7 +362,8 @@ body {
 }
 
 .submit-evaluation-btn {
-    background: linear-gradient(to right, #2EA2EF, #146EB2); /* Gradasi biru */
+    background: linear-gradient(to right, #2EA2EF, #146EB2);
+    /* Gradasi biru */
     color: #fff;
     border: none;
     padding: 10px 20px;
@@ -287,11 +371,62 @@ body {
     cursor: pointer;
     margin-top: 12px;
     font-weight: 500;
-    align-self: flex-end; /* Tombol di kanan */
+    align-self: flex-end;
+    /* Tombol di kanan */
     transition: all 0.3s ease;
 }
 
 .submit-evaluation-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(46, 162, 239, 0.4);
+}
+
+/* Konten header */
+.header-content {
+    position: relative;
+    z-index: 10;
+    /* di atas semua layer */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    padding: 0 20px;
+}
+
+.header-content h2,
+.header-content p {
+    font-family: 'Inter', sans-serif;
+    /* Menyeragamkan font header */
+    margin: 0;
+}
+
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 55px;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-profile .user-details {
+    text-align: right;
+    color: #fff;
+}
+
+.user-profile .user-details p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-profile .user-details span {
+    font-size: 12px;
+    opacity: 0.8;
 }

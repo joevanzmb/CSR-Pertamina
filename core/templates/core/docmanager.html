@@ -1,131 +1,97 @@
-{% extends 'core/base.html' %}
+{% extends "core/base.html" %}
 {% load static %}
 
-{% block title %}Document Manager{% endblock %}
+{% block title %}Document Manager - CSR Manager{% endblock %}
 
 {% block extra_head %}
-  {# Memuat CSS spesifik untuk halaman ini #}
-  <link rel="stylesheet" href="{% static 'css/docmanager/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/docmanager/styles.css' %}">
 {% endblock %}
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
 {% block content %}
+
 <header>
-    <!-- Layer background -->
     <div class="layer layer1"></div>
     <div class="layer layer2"></div>
     <div class="layer layer3"></div>
-    <!-- Konten header -->
     <div class="header-content">
         <div>
             <h2>Document Manager</h2>
-            <p>Kelola semua dokumen kegiatan CSR</p>
+            <p class="subtitle">Kelola semua dokumen terkait kegiatan CSR.</p>
+        </div>
+        <div class="user-profile">
+            <div class="user-details">
+                <p>John Doe</p>
+                <span>Administrator</span>
+            </div>
+            <img src="https://i.pravatar.cc/150?u=johndoe" alt="User Avatar">
         </div>
     </div>
-</header>        
-  <div class="container">
+</header>
+
+
+<div class="container">
+
     <div class="top-bar">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Cari nama file dokumen...">
-      </div>
-      <div class="right-controls">
-        <!-- Tombol untuk mengubah view -->
-        <div class="view-switcher">
-          <button id="gridViewBtn" class="view-btn active" title="Grid View">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 8.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25v2.25A2.25 2.25 0 0 1 8.25 21H6a2.25 2.25 0 0 1-2.25-2.25v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25v2.25a2.25 2.25 0 0 1-2.25 2.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z" /></svg>
-          </button>
-          <button id="listViewBtn" class="view-btn" title="List View">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
-          </button>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari dokumen berdasarkan nama atau program...">
         </div>
-        <div class="filter-box">
-          <select id="programFilter">
-            <option value="">Semua Program</option>
-            <option value="Pelatihan Keterampilan Masyarakat">Pelatihan Keterampilan Masyarakat</option>
-            <option value="Program Beasiswa Mahasiswa">Program Beasiswa Mahasiswa</option>
-          </select>
+        <div class="right-controls">
+            <div class="view-switcher">
+                <button id="gridViewBtn" class="view-btn active" title="Grid View">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zM13 3h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
+                </button>
+                <button id="listViewBtn" class="view-btn" title="List View">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"/></svg>
+                </button>
+            </div>
+            <div class="filter-box">
+                <select id="programFilter">
+                    <option value="">Semua Program</option>
+                    <option value="Beasiswa Cerdas Nusantara">Beasiswa Cerdas Nusantara</option>
+                    <option value="Hijaukan Pesisir">Hijaukan Pesisir</option>
+                    <option value="Klinik Sehat Warga">Klinik Sehat Warga</option>
+                    <option value="Ekonomi Kreatif Lokal">Ekonomi Kreatif Lokal</option>
+                </select>
+            </div>
         </div>
-      </div>
     </div>
 
     <div class="document-grid">
-      <!-- PDF Document -->
-      <div class="card" data-program="Pelatihan Keterampilan Masyarakat">
-        <div class="icon">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
+        {% for doc in documents %}
+        <div class="card" data-program="{{ doc.program }}">
+            <div class="icon">
+                {% if doc.tipe == 'pdf' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="color: #e53e3e;">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM9.5 18H8v-5h1.5v5zm2.5-2h-1.5v-3H12v3zm2.5 2h-1.5v-5h1.5v5z"/>
+                    </svg>                
+                {% elif doc.tipe == 'word' %}
+                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="color: #2b579a;">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM9.5 18H8v-5h1.5v5zm2.5 0h-1.5v-5H12v5zm2.5 0h-1.5v-5h1.5v5z"/>
+                    </svg>
+                {% elif doc.tipe == 'excel' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="color: #1d6f42;">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM9.5 18H8v-5h1.5v5zm2.5-2h-1.5v-3H12v3zm2.5 2h-1.5v-5h1.5v5z"/>
+                    </svg>
+                {% else %}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13z"/>
+                    </svg>
+                {% endif %}
+            </div>
+            <div class="doc-info">
+                <h3>{{ doc.nama_file }}</h3>
+                <p class="doc-program">{{ doc.program }}</p>
+                <p class="doc-date">Diupload: {{ doc.tanggal_upload|date:"d M Y" }}</p>
+            </div>
+            <a href="{{ doc.url }}" download class="download-btn" title="Unduh Dokumen">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+            </a>
         </div>
-        <h3>Sertifikat Pelatihan</h3>
-        <p class="doc-meta">PDF • 2.3 MB</p>
-        <p class="doc-program">Dari: Pelatihan Keterampilan Masyarakat</p>
-        <p class="doc-date">Tanggal: 15 Jan 2024</p>
-        <button class="download-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-        </button>
-
-
-      </div>
-
-      <div class="card" data-program="Pelatihan Keterampilan Masyarakat">
-        <div class="icon">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
-        </div>
-        <h3>Laporan Kegiatan</h3>
-        <p class="doc-meta">PDF • 1.8 MB</p>
-        <p class="doc-program">Dari: Pelatihan Keterampilan Masyarakat</p>
-        <p class="doc-date">Tanggal: 15 Jan 2024</p>
-        <button class="download-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-        </button>
-
-
-      </div>
-
-      <div class="card" data-program="Program Beasiswa Mahasiswa">
-        <div class="icon">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
-        </div>
-        <h3>Daftar Penerima Beasiswa</h3>
-        <p class="doc-meta">PDF • 956 KB</p>
-        <p class="doc-program">Dari: Program Beasiswa Mahasiswa</p>
-        <p class="doc-date">Tanggal: 10 Feb 2024</p>
-        <button class="download-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-        </button>
-
-
-      </div>
-
-      <!-- Image Document -->
-      <div class="card" data-program="Pelatihan Keterampilan Masyarakat">
-        <div class="icon">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>
-        </div>
-        <h3>Foto Kegiatan Pelatihan</h3>
-        <p class="doc-meta">JPG • 3.2 MB</p>
-        <p class="doc-program">Dari: Pelatihan Keterampilan Masyarakat</p>
-        <p class="doc-date">Tanggal: 15 Jan 2024</p>
-        <button class="view-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639l4.433-7.447A1.012 1.012 0 0 1 7.447 4h9.106a1.012 1.012 0 0 1 .977.24l4.433 7.447a1.012 1.012 0 0 1 0 .639l-4.433 7.447a1.012 1.012 0 0 1-.977.24H7.447a1.012 1.012 0 0 1-.977-.24l-4.433-7.447Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
-        </button>
-      </div>
-
-      <div class="card" data-program="Program Beasiswa Mahasiswa">
-        <div class="icon">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" /></svg>
-        </div>
-        <h3>Upacara Penyerahan Beasiswa</h3>
-        <p class="doc-meta">JPG • 2.7 MB</p>
-        <p class="doc-program">Dari: Program Beasiswa Mahasiswa</p>
-        <p class="doc-date">Tanggal: 10 Feb 2024</p>
-        <button class="view-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639l4.433-7.447A1.012 1.012 0 0 1 7.447 4h9.106a1.012 1.012 0 0 1 .977.24l4.433 7.447a1.012 1.012 0 0 1 0 .639l-4.433 7.447a1.012 1.012 0 0 1-.977.24H7.447a1.012 1.012 0 0 1-.977-.24l-4.433-7.447Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
-        </button>
-      </div>
+        {% endfor %}
     </div>
-  </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
-  <script src="{% static 'js/docmanager/docmanager.js' %}"></script>
+    <script src="{% static 'js/docmanager/docmanager.js' %}"></script>
 {% endblock %}

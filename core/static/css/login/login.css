@@ -105,7 +105,7 @@ html {
     background-image: url('../../asset/bglogin.png');
     background-size: cover;
     background-position: center;
-    color: white;
+    color: #003C5B;
     overflow: hidden;
 }
 
@@ -114,7 +114,7 @@ html {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(151, 151, 151, 0.45);
+    background: rgba(228, 226, 226, 0.589);
     backdrop-filter: blur(1px);
 }
 
@@ -152,18 +152,18 @@ html {
     width: 100%;
     padding: 14px 16px;
     margin-bottom: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid #005BAC;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.425);
+    color: #353535;
     font-size: 1rem;
     box-sizing: border-box;
-    outline: none;
+    outline : none;
     transition: all 0.3s ease;
 }
 
 .login-form input::placeholder {
-    color: #ffffff;
+    color: #005BAC;
 }
 
 .login-form input:focus {
@@ -197,7 +197,7 @@ html {
     justify-content: space-between;
     align-items: center;
     font-size: 0.85rem;
-    color: #f0f0f0;
+    color: #005BAC;
     position: relative;
 }
 

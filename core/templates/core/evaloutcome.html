@@ -1,294 +1,137 @@
-{% extends 'core/base.html' %}
+{% extends "core/base.html" %}
 {% load static %}
+{% load humanize %}
 
-{% block title %}Evaluasi Outcome Kegiatan{% endblock %}
+{% block title %}Evaluasi Outcome - CSR Manager{% endblock %}
 
 {% block extra_head %}
     <link rel="stylesheet" href="{% static 'css/evaloutcome/styles.css' %}">
-    {# Menambahkan Heroicons untuk ikonografi #}
+    {# Icon library #}
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 {% endblock %}
 
 {% block content %}
-    <div class="dashboard-grid">
-        <!-- Header Section (menggunakan format yang sama dengan halaman lain) -->
-        <header>
-            <!-- Layer background -->
-            <div class="layer layer1"></div>
-            <div class="layer layer2"></div>
-            <div class="layer layer3"></div>
-            <!-- Konten header -->
-            <div class="header-content">
-                <div>
-                    <h2>Evaluasi Outcome</h2>
-                    <p>Berikan penilaian untuk kegiatan yang telah selesai.</p>
-                </div>
+<div class="dashboard-grid">
+    <header>
+        <div class="layer layer1"></div>
+        <div class="layer layer2"></div>
+        <div class="layer layer3"></div>
+        <div class="header-content">
+            <div>
+                <h2>Evaluasi Outcome Kegiatan</h2>
+                <p class="subtitle">Lihat dan berikan penilaian terhadap hasil akhir dari kegiatan CSR yang telah selesai.</p>
             </div>
-        </header>
-
-        <!-- Main Content: Daftar Kartu Evaluasi -->
-        <div class="eval-card-list">
-            <!-- Card 1: Contoh Proyek (Selesai) -->
-            <div class="card-wrapper">
-                <div class="eval-card">
-                    <!-- Kolom Kiri: Meta Info -->
-                    <div class="card-meta">
-                        <div class="meta-header">
-                            <div>
-                                <span class="meta-label">Created</span>
-                                <p class="card-date">Jan 11, 2023</p>
-                            </div>
-                            <span class="outcome-label completed">Completed</span>
-                        </div>
-                        <div class="outcome-rating">
-                            <span class="rating-label">Outcome Rating</span>
-                            <span class="star-rating">★★★★☆</span>
-                        </div>
-                    </div>
-                    <!-- Kolom Kanan: Konten Utama -->
-                    <div class="card-main-content">
-                        <div class="project-info">
-                            <h3 class="eval-card-title">Pelatihan Keterampilan untuk Masyarakat Desa Sukamaju</h3>
-                            <span class="project-category">Community Development</span>
-                        </div>
-                        <div class="project-details">
-                            <div class="detail-item">
-                                <div class="detail-header">
-                                    <ion-icon name="golf-outline"></ion-icon>
-                                    <span>Goals</span>
-                                </div>
-                                <p>Melatih 30 peserta</p>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-header">
-                                    <ion-icon name="wallet-outline"></ion-icon>
-                                    <span>Estimated Cost</span>
-                                </div>
-                                <p>Rp 5.000.000</p>
-                            </div>
-                        </div>
-                        <button class="eval-card-button toggle-evaluation-btn" data-target="#eval-1">Evaluasi</button>
-                    </div>
+            <div class="user-profile">
+                <div class="user-details">
+                    <p>John Doe</p>
+                    <span>Administrator</span>
                 </div>
-                <!-- Panel Evaluasi (Hidden by default) -->
-                <div class="evaluation-drawer" id="eval-1">
-                    <div class="rating-section">
-                        <h4>Beri Rating Outcome</h4>
-                        <div class="star-input">
-                            <input type="radio" id="star5-1" name="rating-1" value="5" /><label for="star5-1">★</label>
-                            <input type="radio" id="star4-1" name="rating-1" value="4" /><label for="star4-1">★</label>
-                            <input type="radio" id="star3-1" name="rating-1" value="3" /><label for="star3-1">★</label>
-                            <input type="radio" id="star2-1" name="rating-1" value="2" /><label for="star2-1">★</label>
-                            <input type="radio" id="star1-1" name="rating-1" value="1" /><label for="star1-1">★</label>
-                        </div>
-                    </div>
-                    <div class="comment-section">
-                        <h4>Tulis Komentar/Saran</h4>
-                        <textarea placeholder="Tuliskan saran atau masukan Anda di sini..."></textarea>
-                        <button class="submit-evaluation-btn">Kirim Evaluasi</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 2: Proyek Lain (In Progress) -->
-            <div class="card-wrapper">
-                <div class="eval-card">
-                    <!-- Kolom Kiri: Meta Info -->
-                    <div class="card-meta">
-                        <div class="meta-header">
-                            <div>
-                                <span class="meta-label">Created</span>
-                                <p class="card-date">Jan 11, 2023</p>
-                            </div>
-                            <span class="outcome-label in-progress">In Progress</span>
-                        </div>
-                        <div class="outcome-rating">
-                            <span class="rating-label">Outcome Rating</span>
-                            <span class="star-rating not-rated">Belum Dinilai</span>
-                        </div>
-                    </div>
-                    <!-- Kolom Kanan: Konten Utama -->
-                    <div class="card-main-content">
-                        <div class="project-info">
-                            <h3 class="eval-card-title">Program Beasiswa Mahasiswa Berprestasi</h3>
-                            <span class="project-category">Education</span>
-                        </div>
-                        <div class="project-details">
-                            <div class="detail-item">
-                                <div class="detail-header">
-                                    <ion-icon name="golf-outline"></ion-icon>
-                                    <span>Goals</span>
-                                </div>
-                                <p>20 mahasiswa</p>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-header">
-                                    <ion-icon name="wallet-outline"></ion-icon>
-                                    <span>Estimated Cost</span>
-                                </div>
-                                <p>Rp 10.000.000</p>
-                            </div>
-                        </div>
-                        <button class="eval-card-button toggle-evaluation-btn" data-target="#eval-2">Evaluasi</button>
-                    </div>
-                </div>
-                <!-- Panel Evaluasi (Hidden by default) -->
-                <div class="evaluation-drawer" id="eval-2">
-                    <div class="rating-section">
-                        <h4>Beri Rating Outcome</h4>
-                        <div class="star-input">
-                            <input type="radio" id="star5-2" name="rating-2" value="5" /><label for="star5-2">★</label>
-                            <input type="radio" id="star4-2" name="rating-2" value="4" /><label for="star4-2">★</label>
-                            <input type="radio" id="star3-2" name="rating-2" value="3" /><label for="star3-2">★</label>
-                            <input type="radio" id="star2-2" name="rating-2" value="2" /><label for="star2-2">★</label>
-                            <input type="radio" id="star1-2" name="rating-2" value="1" /><label for="star1-2">★</label>
-                        </div>
-                    </div>
-                    <div class="comment-section">
-                        <h4>Tulis Komentar/Saran</h4>
-                        <textarea placeholder="Tuliskan saran atau masukan Anda di sini..."></textarea>
-                        <button class="submit-evaluation-btn">Kirim Evaluasi</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 3: Proyek Baru (In Progress) -->
-            <div class="card-wrapper">
-                <div class="eval-card">
-                    <!-- Kolom Kiri: Meta Info -->
-                    <div class="card-meta">
-                        <div class="meta-header">
-                            <div>
-                                <span class="meta-label">Created</span>
-                                <p class="card-date">Mar 05, 2024</p>
-                            </div>
-                            <span class="outcome-label in-progress">In Progress</span>
-                        </div>
-                        <div class="outcome-rating">
-                            <span class="rating-label">Outcome Rating</span>
-                            <span class="star-rating not-rated">Belum Dinilai</span>
-                        </div>
-                    </div>
-                    <!-- Kolom Kanan: Konten Utama -->
-                    <div class="card-main-content">
-                        <div class="project-info">
-                            <h3 class="eval-card-title">Pembangunan Sumur Bersih untuk Warga desa Mlilir</h3>
-                            <span class="project-category">Disaster Relief</span>
-                        </div>
-                        <div class="project-details">
-                            <div class="detail-item">
-                                <div class="detail-header">
-                                    <ion-icon name="golf-outline"></ion-icon>
-                                    <span>Goals</span>
-                                </div>
-                                <p>1 sumur untuk warga</p>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-header">
-                                    <ion-icon name="wallet-outline"></ion-icon>
-                                    <span>Estimated Cost</span>
-                                </div>
-                                <p>Rp 8.000.000</p>
-                            </div>
-                        </div>
-                        <button class="eval-card-button toggle-evaluation-btn" data-target="#eval-3">Evaluasi</button>
-                    </div>
-                </div>
-                <!-- Panel Evaluasi (Hidden by default) -->
-                <div class="evaluation-drawer" id="eval-3">
-                    <div class="rating-section">
-                        <h4>Beri Rating Outcome</h4>
-                        <div class="star-input">
-                            <input type="radio" id="star5-3" name="rating-3" value="5" /><label for="star5-3">★</label>
-                            <input type="radio" id="star4-3" name="rating-3" value="4" /><label for="star4-3">★</label>
-                            <input type="radio" id="star3-3" name="rating-3" value="3" /><label for="star3-3">★</label>
-                            <input type="radio" id="star2-3" name="rating-3" value="2" /><label for="star2-3">★</label>
-                            <input type="radio" id="star1-3" name="rating-3" value="1" /><label for="star1-3">★</label>
-                        </div>
-                    </div>
-                    <div class="comment-section">
-                        <h4>Tulis Komentar/Saran</h4>
-                        <textarea placeholder="Tuliskan saran atau masukan Anda di sini..."></textarea>
-                        <button class="submit-evaluation-btn">Kirim Evaluasi</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 4: Proyek Baru (Completed) -->
-            <div class="card-wrapper">
-                <div class="eval-card">
-                    <!-- Kolom Kiri: Meta Info -->
-                    <div class="card-meta">
-                        <div class="meta-header">
-                            <div>
-                                <span class="meta-label">Created</span>
-                                <p class="card-date">Apr 12, 2024</p>
-                            </div>
-                            <span class="outcome-label completed">Completed</span>
-                        </div>
-                        <div class="outcome-rating">
-                            <span class="rating-label">Outcome Rating</span>
-                            <span class="star-rating">★★★★★</span>
-                        </div>
-                    </div>
-                    <!-- Kolom Kanan: Konten Utama -->
-                    <div class="card-main-content">
-                        <div class="project-info">
-                            <h3 class="eval-card-title">Pelatihan Digital Marketing untuk UMKM Lokal</h3>
-                            <span class="project-category">Economic Development</span>
-                        </div>
-                        <div class="project-details">
-                            <div class="detail-item">
-                                <div class="detail-header">
-                                    <ion-icon name="golf-outline"></ion-icon>
-                                    <span>Goals</span>
-                                </div>
-                                <p>50 UMKM lokal</p>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-header">
-                                    <ion-icon name="wallet-outline"></ion-icon>
-                                    <span>Estimated Cost</span>
-                                </div>
-                                <p>Rp 12.000.000</p>
-                            </div>
-                        </div>
-                        <button class="eval-card-button toggle-evaluation-btn" data-target="#eval-4">Evaluasi</button>
-                    </div>
-                </div>
-                <!-- Panel Evaluasi (Hidden by default) -->
-                <div class="evaluation-drawer" id="eval-4">
-                    <div class="rating-section">
-                        <h4>Beri Rating Outcome</h4>
-                        <div class="star-input">
-                            <input type="radio" id="star5-4" name="rating-4" value="5" /><label for="star5-4">★</label>
-                            <input type="radio" id="star4-4" name="rating-4" value="4" /><label for="star4-4">★</label>
-                            <input type="radio" id="star3-4" name="rating-4" value="3" /><label for="star3-4">★</label>
-                            <input type="radio" id="star2-4" name="rating-4" value="2" /><label for="star2-4">★</label>
-                            <input type="radio" id="star1-4" name="rating-4" value="1" /><label for="star1-4">★</label>
-                        </div>
-                    </div>
-                    <div class="comment-section">
-                        <h4>Tulis Komentar/Saran</h4>
-                        <textarea placeholder="Tuliskan saran atau masukan Anda di sini..."></textarea>
-                        <button class="submit-evaluation-btn">Kirim Evaluasi</button>
-                    </div>
-                </div>
+                <img src="https://i.pravatar.cc/150?u=johndoe" alt="User Avatar">
             </div>
         </div>
+    </header>
+
+    <div class="eval-card-list">
+        {% for eval in evaluations %}
+        <div class="card-wrapper">
+            <div class="eval-card">
+                <!-- Kolom Kiri: Meta Info -->
+                <div class="card-meta">
+                    <div>
+                        <div class="meta-header">
+                            <div>
+                                <span class="meta-label">Status</span>
+                                {% if eval.status == 'completed' %}
+                                    <span class="outcome-label completed">Completed</span>
+                                {% elif eval.status == 'in-progress' %}
+                                    <span class="outcome-label in-progress">In Progress</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div>
+                            <span class="meta-label">Kategori</span>
+                            <p class="project-category" style="margin-top: 0; color: #343a40; font-weight: 500;">{{ eval.kategori }}</p>
+                        </div>
+                    </div>
+                    <div class="outcome-rating">
+                        <span class="rating-label">Outcome Rating</span>
+                        {% if eval.skor %}
+                            <div class="star-rating">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= eval.skor %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="star-rating not-rated">Belum dinilai</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Konten Utama -->
+                <div class="card-main-content">
+                    <div class="project-info">
+                        <p class="card-date">{{ eval.tanggal|date:"d M Y" }}</p>
+                        <h3 class="eval-card-title">{{ eval.nama_kegiatan }}</h3>
+                    </div>
+                    <div class="project-details">
+                        <div class="detail-item">
+                            <div class="detail-header">
+                                <ion-icon name="location-outline"></ion-icon>
+                                Lokasi
+                            </div>
+                            <p>{{ eval.lokasi }}</p>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-header">
+                                <ion-icon name="cash-outline"></ion-icon>
+                                Anggaran
+                            </div>
+                            <p>Rp {{ eval.anggaran|floatformat:0|intcomma }}</p>
+                        </div>
+                    </div>
+                    <button class="eval-card-button" onclick="toggleDrawer(this)">
+                        {% if eval.skor %}Lihat Evaluasi{% else %}Beri Evaluasi{% endif %}
+                    </button>
+                </div>
+            </div>
+            <!-- Drawer Evaluasi (tersembunyi) -->
+            <div class="evaluation-drawer">
+                <div class="card-meta" style="background-color: transparent; padding: 0;">
+                    <h4>Catatan Evaluator</h4>
+                    <p style="font-size: 0.9rem; color: #495057;">{{ eval.catatan|default:"Belum ada catatan." }}</p>
+                </div>
+                <form>
+                    <h4>Berikan Penilaian Anda</h4>
+                    <div class="comment-section">
+                        <div class="star-input">
+                            <input type="radio" id="star5-{{eval.id}}" name="rating-{{eval.id}}" value="5" /><label for="star5-{{eval.id}}">★</label>
+                            <input type="radio" id="star4-{{eval.id}}" name="rating-{{eval.id}}" value="4" /><label for="star4-{{eval.id}}">★</label>
+                            <input type="radio" id="star3-{{eval.id}}" name="rating-{{eval.id}}" value="3" /><label for="star3-{{eval.id}}">★</label>
+                            <input type="radio" id="star2-{{eval.id}}" name="rating-{{eval.id}}" value="2" /><label for="star2-{{eval.id}}">★</label>
+                            <input type="radio" id="star1-{{eval.id}}" name="rating-{{eval.id}}" value="1" /><label for="star1-{{eval.id}}">★</label>
+                        </div>
+                        <textarea placeholder="Tambahkan komentar atau catatan evaluasi..."></textarea>
+                        <button type="submit" class="submit-evaluation-btn">Kirim Evaluasi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
     </div>
+</div>
+{% endblock %}
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const toggleButtons = document.querySelectorAll('.toggle-evaluation-btn');
-
-            toggleButtons.forEach(button => {
-                button.addEventListener('click', function () {
-                    const targetId = this.getAttribute('data-target');
-                    const targetDrawer = document.querySelector(targetId);
-                    targetDrawer.classList.toggle('active');
-                });
-            });
-        });
-    </script>
+{% block extra_js %}
+<script>
+function toggleDrawer(button) {
+    const wrapper = button.closest('.card-wrapper');
+    const drawer = wrapper.querySelector('.evaluation-drawer');
+    drawer.classList.toggle('active');
+}
+</script>
 {% endblock %}
