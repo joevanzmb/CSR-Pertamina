@@ -1,5 +1,6 @@
 {% extends "core/base.html" %}
 {% load static %}
+{% load humanize %}
 
 {% block title %}Dashboard - CSR Manager{% endblock %}
 
@@ -12,7 +13,7 @@
         <div class="header-content">
             <div>
                 <h2>Selamat Datang, Admin!</h2>
-                <p>Berikut adalah ringkasan aktivitas CSR terbaru.</p>
+                <p>Berikut adalah ringkasan aktivitas CSR terbaru. </p>
             </div>
         </div>
     </header>
@@ -42,7 +43,7 @@
         <div class="card yellow">
             <div class="card-content">
                 <h3>Total Anggaran</h3>
-                <p>{{ total_anggaran }}</p>
+                <p>Rp {{ total_anggaran|intcomma }}</p>
                 <small>Tahun Anggaran 2024</small>
             </div>
             <div class="card-icon">
@@ -82,20 +83,22 @@
             <thead>
                 <tr>
                     <th>Nama Kegiatan</th>
-                    <th>Tanggal</th>
                     <th>Status</th>
+                    <th>Evaluasi</th>
+                    <th>Tanggal</th>
                 </tr>
             </thead>
             <tbody>
                 {% for activity in recent_activities %}
                 <tr>
-                    <td>{{ activity.nama }}</td>
+                    <td>{{ activity.nama_kegiatan }}</td>
+                    <td><span class="status-badge {{ activity.status }}">{{ activity.get_status_display }}</span></td>
+                    <td><span class="eval-badge {{ activity.evaluation_status }}">{{ activity.get_evaluation_status_display }}</span></td>
                     <td>{{ activity.tanggal|date:"d M Y" }}</td>
-                    <td><span class="status-badge {{ activity.status }}">{{ activity.status_display }}</span></td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="3">Tidak ada aktivitas terbaru.</td>
+                    <td colspan="4" style="text-align: center;">Belum ada aktivitas terbaru.</td>
                 </tr>
                 {% endfor %}
             </tbody>

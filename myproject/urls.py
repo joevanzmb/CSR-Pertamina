@@ -12,4 +12,5 @@ urlpatterns = [
 ]
 
 if settings.DEBUG:
-    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
+    # Tambahkan baris ini untuk menyajikan file media yang diunggah pengguna
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -37,9 +37,15 @@ class ProgramCSR(models.Model):
         ('lingkungan', 'Lingkungan'),
         ('kesehatan', 'Kesehatan'),
         ('ekonomi', 'Ekonomi'),
+        ('sosial', 'Sosial'),
     ]
 
-    nama_kegiatan = models.CharField(max_length=255, default="Kegiatan CSR")
+    EVALUATION_CHOICES = [
+        ('marked', 'Marked'),
+        ('unmarked', 'Unmarked'),
+    ]
+
+    nama_kegiatan = models.CharField(max_length=255)
     karyawan = models.ManyToManyField(User, related_name="programs", limit_choices_to={'role': 'CSR'})
     tanggal = models.DateField()
     lokasi = models.CharField(max_length=200)
@@ -49,9 +55,23 @@ class ProgramCSR(models.Model):
     outcome = models.TextField(blank=True, null=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     created_at = models.DateTimeField(auto_now_add=True)
+    evaluation_status = models.CharField(max_length=10, choices=EVALUATION_CHOICES, default='unmarked')
 
     def __str__(self):
         return self.nama_kegiatan
+
+    @property
+    def jumlah_dokumen(self):
+        return self.dokumen.count()
+
+    @property
+    def jumlah_foto(self):
+        return self.foto.count()
+
+    @property
+    def gambar_utama(self):
+        # Mengambil gambar utama dari galeri foto terkait
+        return self.foto.filter(is_utama=True).first()
 
 
 class DokumenCSR(models.Model):
@@ -65,6 +85,7 @@ class DokumenCSR(models.Model):
 class FotoCSR(models.Model):
     program = models.ForeignKey(ProgramCSR, on_delete=models.CASCADE, related_name="foto")
     image = models.ImageField(upload_to="foto/")
+    is_utama = models.BooleanField(default=False)
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

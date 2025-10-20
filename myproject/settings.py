@@ -132,6 +132,13 @@ STATICFILES_DIRS = [
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# myproject/settings.py
+
+# ... (kode settings lainnya) ...
+
+# Konfigurasi untuk file media yang diunggah pengguna
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 AUTH_USER_MODEL = 'core.User'
 
 LOGIN_URL = 'login'

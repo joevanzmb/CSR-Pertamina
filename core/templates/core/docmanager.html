@@ -1,10 +1,13 @@
 {% extends "core/base.html" %}
 {% load static %}
+{% load humanize %}
 
 {% block title %}Document Manager - CSR Manager{% endblock %}
 
 {% block extra_head %}
     <link rel="stylesheet" href="{% static 'css/docmanager/styles.css' %}">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 {% endblock %}
 
 {% block content %}
@@ -18,13 +21,6 @@
             <h2>Document Manager</h2>
             <p class="subtitle">Kelola semua dokumen terkait kegiatan CSR.</p>
         </div>
-        <div class="user-profile">
-            <div class="user-details">
-                <p>John Doe</p>
-                <span>Administrator</span>
-            </div>
-            <img src="https://i.pravatar.cc/150?u=johndoe" alt="User Avatar">
-        </div>
     </div>
 </header>
 
@@ -32,66 +28,130 @@
 <div class="container">
 
     <div class="top-bar">
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Cari dokumen berdasarkan nama atau program...">
-        </div>
-        <div class="right-controls">
-            <div class="view-switcher">
-                <button id="gridViewBtn" class="view-btn active" title="Grid View">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zM13 3h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
-                </button>
-                <button id="listViewBtn" class="view-btn" title="List View">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"/></svg>
-                </button>
+        <div class="left-controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari dokumen berdasarkan nama atau program...">
             </div>
             <div class="filter-box">
-                <select id="programFilter">
+                <select id="programFilter" name="program_filter">
                     <option value="">Semua Program</option>
-                    <option value="Beasiswa Cerdas Nusantara">Beasiswa Cerdas Nusantara</option>
-                    <option value="Hijaukan Pesisir">Hijaukan Pesisir</option>
-                    <option value="Klinik Sehat Warga">Klinik Sehat Warga</option>
-                    <option value="Ekonomi Kreatif Lokal">Ekonomi Kreatif Lokal</option>
+                    {% for program_name in unique_programs %}
+                        <option value="{{ program_name }}">{{ program_name }}</option>
+                    {% endfor %}
                 </select>
             </div>
         </div>
+        <div class="view-switcher">
+            <button id="grid-view-btn" class="view-btn active" title="Grid View">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zM13 3h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
+            </button>
+            <button id="list-view-btn" class="view-btn" title="List View">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"/></svg>
+            </button>
+        </div>
     </div>
 
-    <div class="document-grid">
-        {% for doc in documents %}
-        <div class="card" data-program="{{ doc.program }}">
-            <div class="icon">
-                {% if doc.tipe == 'pdf' %}
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="color: #e53e3e;">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM9.5 18H8v-5h1.5v5zm2.5-2h-1.5v-3H12v3zm2.5 2h-1.5v-5h1.5v5z"/>
-                    </svg>                
-                {% elif doc.tipe == 'word' %}
-                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="color: #2b579a;">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM9.5 18H8v-5h1.5v5zm2.5 0h-1.5v-5H12v5zm2.5 0h-1.5v-5h1.5v5z"/>
-                    </svg>
-                {% elif doc.tipe == 'excel' %}
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="color: #1d6f42;">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM9.5 18H8v-5h1.5v5zm2.5-2h-1.5v-3H12v3zm2.5 2h-1.5v-5h1.5v5z"/>
-                    </svg>
-                {% else %}
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13z"/>
-                    </svg>
-                {% endif %}
-            </div>
-            <div class="doc-info">
-                <h3>{{ doc.nama_file }}</h3>
-                <p class="doc-program">{{ doc.program }}</p>
-                <p class="doc-date">Diupload: {{ doc.tanggal_upload|date:"d M Y" }}</p>
-            </div>
-            <a href="{{ doc.url }}" download class="download-btn" title="Unduh Dokumen">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-            </a>
-        </div>
+
+    <div class="document-grid" id="document-grid">
+        {% for item in all_documents %}
+            {% if item.type == 'document' %}
+                {% with doc=item.instance %}
+                <div class="card" data-program-name="{{ doc.program.nama_kegiatan }}">
+                    <div class="icon">
+                        {% if item.file_type == 'pdf' %}
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="color: #e53935;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
+                            </svg>
+                        {% elif item.file_type == 'word' %}
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="color: #2b579a;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                            </svg>
+                        {% elif item.file_type == 'excel' %}
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="color: #1d6f42;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0 1 12 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125M12 10.875v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 10.875c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125M13.125 12h7.5m-7.5 0c-.621 0-1.125.504-1.125 1.125M20.625 12c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125m-17.25 0h7.5M12 14.625v-1.5m0 1.5c0 .621-.504 1.125-1.125 1.125M12 14.625c0 .621.504 1.125 1.125 1.125m-2.25 0c.621 0 1.125.504 1.125 1.125m0 1.5v-1.5m0 0c0-.621.504-1.125 1.125-1.125m0 0h7.5" />
+                            </svg>
+                        {% else %}
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="color: #808080;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m7.875 14.25 1.214 1.942a2.25 2.25 0 0 0 1.908 1.058h2.006c.776 0 1.497-.4 1.908-1.058l1.214-1.942M2.41 9h4.636a2.25 2.25 0 0 1 1.872 1.002l.164.246a2.25 2.25 0 0 0 1.872 1.002h2.092a2.25 2.25 0 0 0 1.872-1.002l.164-.246A2.25 2.25 0 0 1 16.954 9h4.636M2.41 9a2.25 2.25 0 0 0-.16.832V12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 12V9.832c0-.287-.055-.57-.16-.832M2.41 9a2.25 2.25 0 0 1 .382-.632l3.285-3.832a2.25 2.25 0 0 1 1.708-.786h8.43c.657 0 1.281.287 1.709.786l3.284 3.832c.163.19.291.404.382.632M4.5 20.25h15A2.25 2.25 0 0 0 21.75 18v-2.625c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125V18a2.25 2.25 0 0 0 2.25 2.25Z" />
+                            </svg>
+                        {% endif %}
+                    </div>
+                    <h3 class="doc-name">{{ item.clean_name }}</h3>
+                    <p class="doc-type">{{ item.file_type|upper }} ({{ item.extension }})</p>
+                    <p class="doc-program">Dari kegiatan : {{ doc.program.nama_kegiatan }}</p>
+                    <a href="{{ doc.file.url }}" class="download-btn" download>
+                        <ion-icon name="download-outline"></ion-icon>
+                    </a>
+                </div>
+                {% endwith %}
+            {% elif item.type == 'image' %}
+                {% with program=item.instance %}
+                <div class="card" data-program-name="{{ program.nama_kegiatan }}">
+                    <div class="icon" style="color: #db58f8ff;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="color: #f58750ff;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                        </svg>
+                    </div>
+                    <h3 class="doc-name">{{ item.clean_name }}</h3>
+                    <p class="doc-type">IMAGE ({{ item.extension }})</p>
+                    <p class="doc-program">dari kegiatan : {{ program.nama_kegiatan }}</p>
+                    <a href="{{ program.gambar_utama.url }}" class="download-btn" download>
+                        <ion-icon name="download-outline"></ion-icon>
+                    </a>
+                </div>
+                {% endwith %}
+            {% endif %}
+        {% empty %}
+            <p>Belum ada dokumen atau gambar yang diunggah.</p>
         {% endfor %}
     </div>
 </div>
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'js/docmanager/docmanager.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const gridBtn = document.getElementById('grid-view-btn');
+    const listBtn = document.getElementById('list-view-btn');
+    const documentGrid = document.getElementById('document-grid');
+
+    const searchInput = document.getElementById('searchInput');
+    const programFilter = document.getElementById('programFilter');
+
+    gridBtn.addEventListener('click', function () {
+        documentGrid.classList.remove('list-view');
+        gridBtn.classList.add('active');
+        listBtn.classList.remove('active');
+    });
+
+    listBtn.addEventListener('click', function () {
+        documentGrid.classList.add('list-view');
+        listBtn.classList.add('active');
+        gridBtn.classList.remove('active');
+    });
+
+    // Fungsi untuk memfilter dokumen
+    function filterDocuments() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedProgram = programFilter.value;
+        const cards = document.querySelectorAll('.document-grid .card');
+
+        cards.forEach(card => {
+            const fileName = card.querySelector('h3').textContent.toLowerCase();
+            const programName = card.dataset.programName.toLowerCase();
+            const matchesSearch = fileName.includes(searchTerm) || programName.toLowerCase().includes(searchTerm);
+            const matchesProgram = selectedProgram ? programName === selectedProgram.toLowerCase() : true;
+
+            if (matchesSearch && matchesProgram) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    searchInput.addEventListener('input', filterDocuments);
+    programFilter.addEventListener('change', filterDocuments);
+});
+</script>
 {% endblock %}

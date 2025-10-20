@@ -630,5 +630,22 @@ header {
     color: #e74c3c;
     /* Red text */
     border-color: #f5b7b7;
-    /* Reddish border */
+}
+
+/* Gaya untuk label evaluasi */
+.eval-badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.eval-badge.marked {
+    background-color: #e0effa; /* Biru sangat terang */
+    color: #146eb2; /* Biru cerah */
+}
+
+.eval-badge.unmarked {
+    background-color: #f3f4f6; /* Abu-abu terang */
+    color: #4b5563; /* Abu-abu gelap (hitam) */
 }
