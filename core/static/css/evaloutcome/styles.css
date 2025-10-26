@@ -6,14 +6,16 @@ body {
 /* Pengaturan Grid untuk Header dan Konten */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 1fr; /* Hanya satu kolom untuk header dan konten */
+    grid-template-columns: 1fr;
+    /* Hanya satu kolom untuk header dan konten */
     gap: 20px;
 }
 
 /* Wrapper untuk daftar kartu */
 .eval-card-list {
     display: grid;
-    grid-template-columns: 1fr; /* Satu kartu per baris */
+    grid-template-columns: 1fr;
+    /* Satu kartu per baris */
     gap: 24px;
 }
 
@@ -33,22 +35,27 @@ body {
 /* Gaya utama untuk setiap kartu, meniru desain Dribbble */
 .eval-card {
     padding: 20px;
-    display: flex; /* Menggunakan Flexbox untuk layout 2 kolom */
+    display: flex;
+    /* Menggunakan Flexbox untuk layout 2 kolom */
     gap: 24px;
-    align-items: stretch; /* Memastikan kedua kolom memiliki tinggi yang sama */
+    align-items: stretch;
+    /* Memastikan kedua kolom memiliki tinggi yang sama */
 }
 
 /* Kolom Kiri: Meta Info */
 .card-meta {
-    background-color: #f1f3f5; /* Warna abu-abu sedikit lebih gelap */
+    background-color: #f1f3f5;
+    /* Warna abu-abu sedikit lebih gelap */
     border-radius: 8px;
     padding: 16px;
-    box-sizing: border-box; /* Pastikan padding tidak menambah ukuran */
+    box-sizing: border-box;
+    /* Pastikan padding tidak menambah ukuran */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     height: 100%;
-    flex: 0 0 220px; /* Lebar tetap untuk kolom meta */
+    flex: 0 0 220px;
+    /* Lebar tetap untuk kolom meta */
 }
 
 .program-label {
@@ -57,9 +64,12 @@ body {
     font-weight: 500;
     padding: 2px 10px;
     border-radius: 9999px;
-    margin-top: 4px; /* Menambahkan margin-top agar sejajar dengan outcome-label */
-    background-color: #edbef0; /* purple-100 */
-    color: #7b1a93; /* purple-600 */
+    margin-top: 4px;
+    /* Menambahkan margin-top agar sejajar dengan outcome-label */
+    background-color: #edbef0;
+    /* purple-100 */
+    color: #7b1a93;
+    /* purple-600 */
 }
 
 .meta-top-row {
@@ -98,23 +108,29 @@ body {
     font-size: 0.875rem;
     color: #6c757d;
     display: block;
-    font-weight: 600; /* Dibuat lebih tebal agar seragam */
+    font-weight: 600;
+    /* Dibuat lebih tebal agar seragam */
     margin-bottom: 2px;
 }
 
 /* Kolom Kanan: Konten Utama */
 .card-main-content {
-    flex: 1; /* Mengambil sisa ruang */
-    min-width: 0; /* Mencegah overflow pada flex item */
+    flex: 1;
+    /* Mengambil sisa ruang */
+    min-width: 0;
+    /* Mencegah overflow pada flex item */
     display: flex;
-    align-items: center; 
+    align-items: center;
     gap: 24px;
-    justify-content: space-between; /* Meratakan item dengan rapi */
+    justify-content: space-between;
+    /* Meratakan item dengan rapi */
 }
 
 .project-info {
-    flex: 1; /* Mengambil ruang yang tersedia untuk judul */
-    min-width: 0; /* Penting untuk text wrapping */
+    flex: 1;
+    /* Mengambil ruang yang tersedia untuk judul */
+    min-width: 0;
+    /* Penting untuk text wrapping */
 }
 
 .card-date {
@@ -124,13 +140,16 @@ body {
 }
 
 .eval-card-title {
-    font-size: 1.125rem; /* 18px */
+    font-size: 1.125rem;
+    /* 18px */
     font-weight: 600;
     color: #343a40;
     margin: 0;
     line-height: 1.4;
     /* Memastikan kata yang panjang akan patah dan turun ke baris baru */
     word-wrap: break-word;
+    overflow-wrap: break-word;
+    /* Alias modern untuk word-wrap */
 }
 
 .project-category {
@@ -144,37 +163,48 @@ body {
 /* Label status (Completed, In Progress) */
 .outcome-label {
     display: inline-block;
-    font-size: 0.75rem; /* 12px */
+    font-size: 0.75rem;
+    /* 12px */
     font-weight: 500;
     padding: 2px 10px;
-    border-radius: 9999px; /* Pill shape */
+    border-radius: 9999px;
+    /* Pill shape */
     margin-top: 4px;
 }
 
 .outcome-label.completed {
-    background-color: #dcfce7; /* green-100 */
-    color: #166534; /* green-800 */
+    background-color: #dcfce7;
+    /* green-100 */
+    color: #166534;
+    /* green-800 */
 }
 
 .outcome-label.in-progress {
-    background-color: #fef3c7; /* yellow-100 */
-    color: #92400e; /* yellow-800 */
+    background-color: #fef3c7;
+    /* yellow-100 */
+    color: #92400e;
+    /* yellow-800 */
 }
 
 .outcome-label.marked {
-    background-color: #dbeafe; /* blue-100 */
-    color: #1e40af; /* blue-800 */
+    background-color: #dbeafe;
+    /* blue-100 */
+    color: #1e40af;
+    /* blue-800 */
 }
 
 .outcome-label.unmarked {
-    background-color: #c8d2e2; /* gray-100 */
-    color: #4c5460; /* gray-600 */
+    background-color: #c8d2e2;
+    /* gray-100 */
+    color: #4c5460;
+    /* gray-600 */
 }
 
 /* Detail Proyek dengan Ikon */
 .project-details {
     display: flex;
-    flex-shrink: 0; /* Mencegah kotak detail menyusut */
+    flex-shrink: 0;
+    /* Mencegah kotak detail menyusut */
     gap: 24px;
 }
 
@@ -201,28 +231,32 @@ body {
 
 .detail-item p {
     margin: 0;
-    font-size: 1rem; /* Teks lebih besar */
+    font-size: 1rem;
+    /* Teks lebih besar */
     font-weight: 500;
     color: #212529;
 }
 
 /* Outcome Rating (Bintang) */
 .outcome-rating {
-    margin-top: auto; /* Mendorong ke bawah */
+    margin-top: auto;
+    /* Mendorong ke bawah */
 }
 
 .rating-label {
     font-size: 0.875rem;
     color: #6c757d;
     display: block;
-    font-weight: 600; /* Dibuat lebih tebal */
+    font-weight: 600;
+    /* Dibuat lebih tebal */
     margin-bottom: 4px;
 }
 
 .rating-display {
     display: flex;
     align-items: center;
-    flex-direction: column; /* Mengubah arah flex menjadi kolom */
+    flex-direction: column;
+    /* Mengubah arah flex menjadi kolom */
     justify-content: center;
     gap: 8px;
 }
@@ -231,34 +265,41 @@ body {
     font-size: 0.875rem;
     color: #6c757d;
     display: block;
-    font-weight: 600; /* Dibuat lebih tebal */
+    font-weight: 600;
+    /* Dibuat lebih tebal */
     margin-bottom: 4px;
 }
 
 .rating-display {
     display: flex;
     align-items: center;
-    flex-direction: column; /* Mengubah arah flex menjadi kolom */
+    flex-direction: column;
+    /* Mengubah arah flex menjadi kolom */
     justify-content: center;
     gap: 8px;
 }
 
 .star-rating {
-    font-size: 2.2rem; /* Ukuran bintang diperbesar lagi */
-    color: #f6b649; /* Warna bintang kuning */
+    font-size: 2.2rem;
+    /* Ukuran bintang diperbesar lagi */
+    color: #f6b649;
+    /* Warna bintang kuning */
     letter-spacing: 2px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.1); /* Efek bayangan halus */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    /* Efek bayangan halus */
 }
 
 .rating-text {
     font-size: 0.9rem;
-    font-weight: 500; /* Dibuat lebih tipis */
+    font-weight: 500;
+    /* Dibuat lebih tipis */
     color: #495057;
 }
 
 .rating-text {
     font-size: 0.9rem;
-    font-weight: 500; /* Dibuat lebih tipis */
+    font-weight: 500;
+    /* Dibuat lebih tipis */
     color: #495057;
 }
 
@@ -281,8 +322,10 @@ body {
     font-size: 0.9rem;
     cursor: pointer;
     border: none;
-    margin-left: auto; /* Mendorong tombol ke paling kanan */
-    flex-shrink: 0; /* Mencegah tombol menyusut */
+    margin-left: auto;
+    /* Mendorong tombol ke paling kanan */
+    flex-shrink: 0;
+    /* Mencegah tombol menyusut */
     transition: all 0.3s ease;
 }
 
@@ -295,7 +338,8 @@ body {
     /* Hapus style yang sudah dipindahkan ke wrapper */
     background-color: #fff;
     display: grid;
-    grid-template-columns: 1fr; /* Drawer sekarang hanya 1 kolom */
+    grid-template-columns: 1fr;
+    /* Drawer sekarang hanya 1 kolom */
     gap: 24px;
     align-items: start;
     /* Transisi untuk efek expand/collapse */
@@ -314,51 +358,64 @@ body {
 .evaluator-info {
     font-size: 0.8rem;
     color: #6c757d;
-    margin-top: 16px; /* Jarak dari catatan di atasnya */
+    margin-top: 16px;
+    /* Jarak dari catatan di atasnya */
     padding-top: 8px;
     border-top: 1px dashed #e9ecef;
-    text-align: right; /* Posisikan teks di kanan */
+    text-align: right;
+    /* Posisikan teks di kanan */
 }
 
 .evaluation-drawer.active {
-    max-height: 400px; /* Tinggi maksimal saat terbuka */
+    max-height: 400px;
+    /* Tinggi maksimal saat terbuka */
     padding: 20px;
 }
 
 .evaluation-drawer h4 {
-    font-size: 1.1rem; /* Sedikit diperbesar */
+    font-size: 1.1rem;
+    /* Sedikit diperbesar */
     font-weight: 600;
     color: #343a40;
     margin-top: 0;
     margin-bottom: 12px;
-    text-align: left; /* Kembalikan ke kiri */
+    text-align: left;
+    /* Kembalikan ke kiri */
 }
 
 /* Bagian Rating Bintang */
 .star-input {
     display: flex;
-    flex-direction: row-reverse; /* Bintang dari kanan ke kiri */
-    justify-content: center; /* Bintang di tengah */
-    margin-bottom: 24px; /* Jarak lebih besar di bawah bintang */
-    gap: 8px; /* Jarak antar bintang */
+    flex-direction: row-reverse;
+    /* Bintang dari kanan ke kiri */
+    justify-content: center;
+    /* Bintang di tengah */
+    margin-bottom: 24px;
+    /* Jarak lebih besar di bawah bintang */
+    gap: 8px;
+    /* Jarak antar bintang */
 }
 
 .star-input input[type="radio"] {
-    display: none; /* Sembunyikan radio button asli */
+    display: none;
+    /* Sembunyikan radio button asli */
 }
 
 .star-input label {
-    font-size: 2.5rem; /* Ukuran bintang diperbesar */
-    color: #d1d5db; /* Warna bintang non-aktif */
+    font-size: 2.5rem;
+    /* Ukuran bintang diperbesar */
+    color: #d1d5db;
+    /* Warna bintang non-aktif */
     cursor: pointer;
     transition: color 0.2s ease;
 }
 
 /* Efek hover dan checked */
-.star-input input[type="radio"]:checked ~ label,
+.star-input input[type="radio"]:checked~label,
 .star-input label:hover,
-.star-input label:hover ~ label {
-    color: #f59e0b; /* Warna bintang aktif/hover */
+.star-input label:hover~label {
+    color: #f59e0b;
+    /* Warna bintang aktif/hover */
 }
 
 /* Bagian Komentar */
@@ -388,9 +445,11 @@ body {
     cursor: pointer;
     margin-top: 12px;
     font-weight: 500;
-    align-self: flex-end; /* Tombol di kanan */
+    align-self: flex-end;
+    /* Tombol di kanan */
     transition: all 0.3s ease;
 }
+
 .submit-evaluation-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
@@ -421,7 +480,8 @@ body {
     cursor: pointer;
     font-weight: 500;
     font-family: 'Inter', sans-serif;
-    font-size: 14.4px; /* Menyamakan dengan tombol edit */
+    font-size: 14.4px;
+    /* Menyamakan dengan tombol edit */
     transition: all 0.3s ease;
 }
 
@@ -442,17 +502,21 @@ body {
 /* Tablet dan layar yang lebih kecil (di bawah 992px) */
 @media (max-width: 992px) {
     .card-main-content {
-        flex-wrap: wrap; /* Izinkan item untuk turun baris */
+        flex-wrap: wrap;
+        /* Izinkan item untuk turun baris */
         gap: 16px;
     }
 
     .project-info {
-        flex-basis: 100%; /* Ambil lebar penuh untuk info proyek */
+        flex-basis: 100%;
+        /* Ambil lebar penuh untuk info proyek */
     }
 
     .eval-card-button {
-        margin-left: 0; /* Hapus margin kiri otomatis */
-        width: 100%; /* Buat tombol memenuhi lebar */
+        margin-left: 0;
+        /* Hapus margin kiri otomatis */
+        width: 100%;
+        /* Buat tombol memenuhi lebar */
         margin-top: 8px;
     }
 }
@@ -460,21 +524,26 @@ body {
 /* Mobile (di bawah 768px) */
 @media (max-width: 768px) {
     .eval-card {
-        flex-direction: column; /* Tumpuk kolom meta dan konten utama */
+        flex-direction: column;
+        /* Tumpuk kolom meta dan konten utama */
         gap: 16px;
     }
 
     .card-meta {
-        flex: 1; /* Hapus lebar tetap */
+        flex: 1;
+        /* Hapus lebar tetap */
     }
 
     .card-main-content {
-        flex-direction: column; /* Tumpuk semua item di konten utama */
-        align-items: stretch; /* Buat semua item memenuhi lebar */
+        flex-direction: column;
+        /* Tumpuk semua item di konten utama */
+        align-items: stretch;
+        /* Buat semua item memenuhi lebar */
     }
 
     .project-details {
-        flex-direction: column; /* Tumpuk detail item (lokasi, anggaran) */
+        flex-direction: column;
+        /* Tumpuk detail item (lokasi, anggaran) */
         gap: 12px;
     }
 }

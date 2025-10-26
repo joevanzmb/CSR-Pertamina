@@ -45,6 +45,12 @@ body {
     padding-right: 10px;
 }
 
+.sidebar .logo a {
+    display: inline-block;
+    /* Menghilangkan dekorasi default link */
+    text-decoration: none;
+}
+
 .sidebar .logo img {
     width: 200px;
     height: auto;
@@ -114,6 +120,23 @@ body {
     height: 40px;
     border-radius: 50%;
     object-fit: cover;
+}
+
+.user-avatar-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-500);
+    flex-shrink: 0;
+}
+
+.user-avatar-icon svg {
+    width: 24px;
+    height: 24px;
 }
 
 .user-profile-sidebar .user-details p {
@@ -310,6 +333,14 @@ header {
     gap: 20px;
     margin-top: 20px;
 }
+
+.stats .card-link {
+    text-decoration: none;
+    /* Menghilangkan garis bawah dari link */
+    color: inherit;
+    /* Mewarisi warna teks dari parent */
+}
+
 
 .card-icon {
     border-radius: 8px;
@@ -641,11 +672,15 @@ header {
 }
 
 .eval-badge.marked {
-    background-color: #e0effa; /* Biru sangat terang */
-    color: #146eb2; /* Biru cerah */
+    background-color: #e0effa;
+    /* Biru sangat terang */
+    color: #146eb2;
+    /* Biru cerah */
 }
 
 .eval-badge.unmarked {
-    background-color: #f3f4f6; /* Abu-abu terang */
-    color: #4b5563; /* Abu-abu gelap (hitam) */
+    background-color: #f3f4f6;
+    /* Abu-abu terang */
+    color: #4b5563;
+    /* Abu-abu gelap (hitam) */
 }

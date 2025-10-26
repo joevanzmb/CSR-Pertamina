@@ -32,13 +32,13 @@
             {% endif %}
             <form class="login-form" method="post">
                 {% csrf_token %}
-                <input type="text" id="email" name="email" placeholder="Email" required value="admin">
-                <input type="password" id="password" name="password" placeholder="Password" required value="admin">
+                <input type="text" id="email" name="email" placeholder="Email" required autocomplete="off">
+                <input type="password" id="password" name="password" placeholder="Password" required autocomplete="off">
                 <button type="submit">Masuk</button>
             </form>
             <div class="login-footer">
                 <a href="#" class="forgot-password">Lupa password?</a>
-                <span>Gunakan: <b>admin</b> / <b>admin</b></span>
+                
             </div>
         </div>
     </div>

@@ -35,6 +35,9 @@
     </div>
 </header>
 
+<!-- CSRF Token global agar bisa diakses oleh JavaScript -->
+<input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+
 <!-- Search & Filter -->
 <div class="search-filter separated">
     <div class="left-controls">
@@ -46,12 +49,15 @@
             </span>
             <input type="text" placeholder="Cari kegiatan..." class="search-input">
         </div>
-        <button id="addKegiatanBtn" class="btn-tambah-kegiatan">Tambah Kegiatan +</button>
+        {% if user.is_authenticated and user.role == 'CSR' %}
+            <button id="addKegiatanBtn" class="btn-tambah-kegiatan">Tambah Kegiatan +</button>
+        {% endif %}
     </div>
     <div class="filter-group">
         <select class="filter-status">
             <option value="">Filter Status</option>
             <option value="completed">Completed</option>
+            <option value="approved_by_spv">Approved by SPV</option>
             <option value="pending">Pending</option>
             <option value="in_progress">In Progress</option>
         </select>
@@ -63,6 +69,14 @@
             <option value="ekonomi">Pengembangan Ekonomi</option>
             <option value="sosial">Sosial & Bencana</option>
         </select>
+        {% if user.role == 'HEAD' %}
+        <select class="filter-team">
+            <option value="">Filter Tim</option>
+            {% for value, display in team_choices %}
+            <option value="{{ value }}">{{ display }}</option>
+            {% endfor %}
+        </select>
+        {% endif %}
     </div>
 </div>
 
@@ -72,7 +86,7 @@
         {% for kegiatan in kegiatan_list %}
         <div class="kegiatan-item" 
              data-pk="{{ kegiatan.pk }}" data-status="{{ kegiatan.status }}" 
-             data-program="{{ kegiatan.kategori }}">
+             data-program="{{ kegiatan.kategori }}" data-team="{{ kegiatan.karyawan.first.team }}">
             <div class="kegiatan-thumbnail">
                 {% with gambar_utama=kegiatan.gambar_utama %}
                 {% if gambar_utama %}
@@ -289,63 +303,5 @@
 
 {% block extra_js %}
     <script src="{% static 'js/kegiatan/scripts.js' %}"></script>
-    <script>
-        // Script untuk preview gambar di modal tambah
-        document.getElementById('gallery_images').addEventListener('change', function(event) {
-            const previewContainer = document.getElementById('image-previews');
-            const choiceContainer = document.getElementById('gambar-utama-choice-container');
-            previewContainer.innerHTML = '';
-
-            const files = event.target.files;
-            if (files.length > 0) {
-                choiceContainer.style.display = 'block';
-                Array.from(files).forEach((file, index) => {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        const item = document.createElement('div');
-                        item.className = 'gallery-item';
-                        item.innerHTML = `
-                            <img src="${e.target.result}" alt="preview">
-                            <label class="delete-checkbox-label">
-                                <input type="radio" name="gambar_utama_choice" value="${index}" ${index === 0 ? 'checked' : ''}> Jadikan Utama
-                            </label>
-                        `;
-                        previewContainer.appendChild(item);
-                    }
-                    reader.readAsDataURL(file);
-                });
-            } else {
-                choiceContainer.style.display = 'none';
-            }
-        });
-
-        // Script untuk preview gambar baru di modal edit
-        document.getElementById('gallery_images_new').addEventListener('change', function(event) {
-            const previewContainer = document.getElementById('new-image-previews');
-            const choiceContainer = document.getElementById('new-image-previews-container');
-            previewContainer.innerHTML = '';
-
-            const files = event.target.files;
-            if (files.length > 0) {
-                choiceContainer.style.display = 'block';
-                Array.from(files).forEach((file, index) => {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        const item = document.createElement('div');
-                        item.className = 'gallery-item';
-                        item.innerHTML = `
-                            <img src="${e.target.result}" alt="preview">
-                            <label class="delete-checkbox-label">
-                                <input type="radio" name="gambar_utama_choice_new" value="${index}"> Jadikan Utama
-                            </label>
-                        `;
-                        previewContainer.appendChild(item);
-                    }
-                    reader.readAsDataURL(file);
-                });
-            } else {
-                choiceContainer.style.display = 'none';
-            }
-        });
-    </script>
+    
 {% endblock %}

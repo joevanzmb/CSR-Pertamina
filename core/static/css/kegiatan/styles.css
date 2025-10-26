@@ -76,8 +76,9 @@ header {
     background-color: #fff;
     padding: 24px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
+
 .user-info {
     display: flex;
     align-items: center;
@@ -265,10 +266,12 @@ header {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     transition: all 0.2s ease-in-out;
     display: grid;
-    grid-template-columns: auto 2.5fr 1fr; /* Kolom untuk gambar, info utama, info samping */
+    grid-template-columns: auto 2.5fr 1fr;
+    /* Kolom untuk gambar, info utama, info samping */
     gap: 28px;
     display: flex;
-    align-items: stretch; /* Membuat semua section memiliki tinggi yang sama */
+    align-items: stretch;
+    /* Membuat semua section memiliki tinggi yang sama */
     gap: 24px;
     padding: 24px;
     cursor: pointer;
@@ -298,20 +301,25 @@ header {
 }
 
 .kegiatan-thumbnail {
-    flex: 0 0 80px; /* Ukuran diperbesar */
+    flex: 0 0 80px;
+    /* Ukuran diperbesar */
     width: 80px;
     height: 80px;
-    flex: 0 0 120px; /* Lebar gambar */
+    flex: 0 0 120px;
+    /* Lebar gambar */
     width: 120px;
-    border-radius: 10px; /* Dibuat sedikit lebih bulat */
+    border-radius: 10px;
+    /* Dibuat sedikit lebih bulat */
     overflow: hidden;
-    align-self: center; /* Posisikan thumbnail di tengah secara vertikal */
+    align-self: center;
+    /* Posisikan thumbnail di tengah secara vertikal */
 }
 
 .kegiatan-thumbnail img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Memastikan gambar mengisi area tanpa distorsi */
+    object-fit: cover;
+    /* Memastikan gambar mengisi area tanpa distorsi */
 }
 
 .thumbnail-placeholder {
@@ -325,14 +333,16 @@ header {
 }
 
 .thumbnail-placeholder svg {
-    width: 32px; /* Ikon placeholder juga diperbesar */
+    width: 32px;
+    /* Ikon placeholder juga diperbesar */
     height: 32px;
     width: 40px;
     height: 40px;
 }
 
 .kegiatan-main-info {
-    flex: 2.5; /* Memberi ruang lebih untuk info utama */
+    flex: 2.5;
+    /* Memberi ruang lebih untuk info utama */
     display: flex;
     flex-direction: column;
 }
@@ -351,6 +361,9 @@ header {
     margin: 0;
     color: #111827;
     line-height: 1.4;
+    /* Mencegah teks panjang keluar dari container */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 .status-badge {
@@ -358,7 +371,8 @@ header {
     border-radius: 12px;
     font-size: 12px;
     font-weight: 500;
-    flex-shrink: 0; /* Mencegah badge menyusut */
+    flex-shrink: 0;
+    /* Mencegah badge menyusut */
     white-space: nowrap;
 }
 
@@ -368,10 +382,23 @@ header {
     border: 1px solid #b7e4c7;
 }
 
+.status-badge.approved_by_spv {
+    background-color: #e0f2fe;
+    /* light-blue-100 */
+    color: #0284c7;
+    /* light-blue-600 */
+    border: 1px solid #bae6fd;
+    /* light-blue-200 */
+}
+
+
 .status-badge.in-progress {
-    background-color: #ffedd5; /* Orange light */
-    color: #c84a1f; /* Orange dark */
-    color: #9a3412; /* Orange dark */
+    background-color: #ffedd5;
+    /* Orange light */
+    color: #c84a1f;
+    /* Orange dark */
+    color: #9a3412;
+    /* Orange dark */
     border: none;
 }
 
@@ -396,13 +423,15 @@ header {
     display: inline-block;
     width: fit-content;
     margin-bottom: 12px;
-    margin-bottom: 10px; 
+    margin-bottom: 10px;
 }
 
 .program-tag svg {
-    width: 14px; /* Ukuran ikon disesuaikan */
+    width: 14px;
+    /* Ukuran ikon disesuaikan */
     height: 14px;
-    color: #4b5563; /* Warna dibuat lebih gelap (hitam) */
+    color: #4b5563;
+    /* Warna dibuat lebih gelap (hitam) */
 }
 
 .project-desc-short {
@@ -416,13 +445,16 @@ header {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: auto; /* Mendorong grup ini ke bawah */
+    margin-top: auto;
+    /* Mendorong grup ini ke bawah */
     padding-top: 8px;
 }
 
 .kegiatan-side-info {
-    flex: 1; /* Memberi ruang untuk info samping */
-    background-color: rgba(0, 0, 0, 0.05); /* Abu-abu gelap transparan */
+    flex: 1;
+    /* Memberi ruang untuk info samping */
+    background-color: rgba(0, 0, 0, 0.05);
+    /* Abu-abu gelap transparan */
     background-color: #f9fafb;
     border-left: 1px solid #f3f4f6;
     padding-left: 24px;
@@ -445,7 +477,8 @@ header {
 .side-info-item svg {
     width: 18px;
     height: 18px;
-    color: #4b5563; /* Warna dibuat lebih gelap (hitam) */
+    color: #4b5563;
+    /* Warna dibuat lebih gelap (hitam) */
     color: #9ca3af;
 }
 
@@ -506,9 +539,12 @@ header {
 
 .detail-image-container {
     width: 100%;
-    padding-top: 60%; /* Aspect ratio sedikit lebih lebar */
-    padding-top: 50%; /* Aspect ratio dibuat lebih kecil/lebar */
-    padding-top: 60%; /* Ukuran gambar diperbesar kembali */
+    padding-top: 60%;
+    /* Aspect ratio sedikit lebih lebar */
+    padding-top: 50%;
+    /* Aspect ratio dibuat lebih kecil/lebar */
+    padding-top: 60%;
+    /* Ukuran gambar diperbesar kembali */
     position: relative;
     border-radius: 8px;
     overflow: hidden;
@@ -522,38 +558,51 @@ header {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.95; /* Memberikan efek sedikit transparan */
+    opacity: 0.95;
+    /* Memberikan efek sedikit transparan */
 }
 
 .detail-content h2 {
     font-size: 22px;
-    margin-top: 15px; /* Sedikit ruang di atas judul */
-    margin-bottom: 12px; /* Jarak antara judul dan status badge */
-    margin-bottom: 16px; /* Jarak antara judul dan status badge */
+    margin-top: 15px;
+    /* Sedikit ruang di atas judul */
+    margin-bottom: 12px;
+    /* Jarak antara judul dan status badge */
+    margin-bottom: 16px;
+    /* Jarak antara judul dan status badge */
+    /* Mencegah judul yang sangat panjang merusak layout */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 .detail-content .status-badge {
-    margin-bottom: 24px; /* Jarak lebih besar setelah status badge */
+    margin-bottom: 24px;
+    /* Jarak lebih besar setelah status badge */
 }
 
 .detail-content .detail-section {
-    margin-bottom: 24px; /* Menyeragamkan jarak antar seksi */
+    margin-bottom: 24px;
+    /* Menyeragamkan jarak antar seksi */
 }
 
 .detail-content .detail-section h4 {
-    font-size: 20px; /* Ukuran diubah di sini */
+    font-size: 20px;
+    /* Ukuran diubah di sini */
     color: #555;
-    font-weight: 600; /* Membuat sub-judul sedikit lebih tebal */
+    font-weight: 600;
+    /* Membuat sub-judul sedikit lebih tebal */
     border-bottom: 1px solid #eee;
     padding-bottom: 6px;
-    margin-bottom: 12px; /* Jarak lebih besar setelah sub-judul */
+    margin-bottom: 12px;
+    /* Jarak lebih besar setelah sub-judul */
 }
 
 .detail-content .detail-section p {
     font-size: 15px;
     line-height: 1.6;
     margin: 0;
-    text-align: justify; /* Membuat teks rata kanan-kiri */
+    text-align: justify;
+    /* Membuat teks rata kanan-kiri */
 }
 
 .detail-list {
@@ -578,13 +627,20 @@ header {
 
 .detail-label {
     font-size: 14px;
-    color: #6c757d; /* Abu-abu */
+    color: #6c757d;
+    /* Abu-abu */
 }
 
 .detail-value {
     font-size: 14px;
     font-weight: 500;
-    color: #343a40; /* Hitam lembut */
+    color: #343a40;
+    /* Hitam lembut */
+    /* Menangani teks panjang di sisi kanan */
+    word-break: break-word;
+    text-align: right;
+    flex: 1;
+    min-width: 0;
 }
 
 .detail-actions {
@@ -609,7 +665,8 @@ header {
     text-decoration: none;
     transition: all 0.3s ease;
     color: white;
-    flex: 1; /* Membuat kedua tombol memiliki lebar yang sama */
+    flex: 1;
+    /* Membuat kedua tombol memiliki lebar yang sama */
 }
 
 .action-btn svg {
@@ -623,11 +680,13 @@ header {
 }
 
 .edit-btn-trigger {
-    background: linear-gradient(to right, #005BAC, #003C5B); /* Gradasi Biru */
+    background: linear-gradient(to right, #005BAC, #003C5B);
+    /* Gradasi Biru */
 }
 
 .delete-btn {
-    background: linear-gradient(to right, #e53935, #b71c1c); /* Gradasi Merah */
+    background: linear-gradient(to right, #e53935, #b71c1c);
+    /* Gradasi Merah */
 }
 
 .detail-content .hasil-kegiatan,
@@ -677,27 +736,40 @@ header {
 
 /* Styling untuk Kotak Hasil Evaluasi */
 .evaluation-result-box {
-    background-color: #eef2ff; /* Warna biru muda (blue-50) */
-    border: 1px solid #dbeafe; /* Warna biru lebih muda (blue-100) */
-    background-color: #e0f2fe; /* Warna biru langit yang lebih cerah */
-    border: 1px solid #bae6fd; /* Border yang serasi */
+    background-color: #eef2ff;
+    /* Warna biru muda (blue-50) */
+    border: 1px solid #dbeafe;
+    /* Warna biru lebih muda (blue-100) */
+    background-color: #e0f2fe;
+    /* Warna biru langit yang lebih cerah */
+    border: 1px solid #bae6fd;
+    /* Border yang serasi */
     border-radius: 8px;
-    padding: 0; /* Hapus padding agar konten bisa menempel */
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.1); /* Efek 'menyala' yang halus */
-    overflow: hidden; /* Pastikan konten di dalam tetap di dalam border-radius */
+    padding: 0;
+    /* Hapus padding agar konten bisa menempel */
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+    /* Efek 'menyala' yang halus */
+    overflow: hidden;
+    /* Pastikan konten di dalam tetap di dalam border-radius */
 }
 
 .evaluation-result-box h4 {
-    color: #3258d2; /* Warna biru tua (blue-800) */
-    font-weight: 700; /* Membuat judul lebih tebal */
-    padding: 12px 16px; /* Beri padding di dalam judul */
-    margin: 0; /* Hapus margin agar judul menempel */}
+    color: #3258d2;
+    /* Warna biru tua (blue-800) */
+    font-weight: 700;
+    /* Membuat judul lebih tebal */
+    padding: 12px 16px;
+    /* Beri padding di dalam judul */
+    margin: 0;
+    /* Hapus margin agar judul menempel */
+}
 
 .evaluation-content {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 16px; /* Beri padding pada konten di bawah judul */
+    padding: 16px;
+    /* Beri padding pada konten di bawah judul */
 }
 
 .evaluation-score {
@@ -706,21 +778,26 @@ header {
 
 .evaluation-score .stars {
     font-size: 28px;
-    font-size: 35px; /* Ukuran bintang diperbesar */
-    color: #f59e0b; /* Warna kuning untuk bintang */
+    font-size: 35px;
+    /* Ukuran bintang diperbesar */
+    color: #f59e0b;
+    /* Warna kuning untuk bintang */
     letter-spacing: 2px;
 }
 
 .evaluation-score span {
     font-size: 13px;
-    color: #4338ca; /* Warna indigo */
+    color: #4338ca;
+    /* Warna indigo */
     font-weight: 500;
 }
 
 .evaluation-notes {
     font-style: italic;
-    color: #475569; /* Warna abu-abu (slate-600) */
-    font-size: 15px; /* Ukuran font diperbesar */
+    color: #475569;
+    /* Warna abu-abu (slate-600) */
+    font-size: 15px;
+    /* Ukuran font diperbesar */
 }
 
 /* Button styling for 'Tambah Kegiatan +' */
@@ -742,7 +819,8 @@ header {
 
 /* Modal styling */
 .modal {
-    display: none; /* Hidden by default */
+    display: none;
+    /* Hidden by default */
     position: fixed;
     z-index: 1;
     left: 0;
@@ -787,12 +865,14 @@ header {
 .modal-form {
     display: flex;
     flex-direction: column;
-    gap: 12px; /* Jarak antar form-group */
+    gap: 12px;
+    /* Jarak antar form-group */
 }
 
 .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* 2 kolom */
+    grid-template-columns: 1fr 1fr;
+    /* 2 kolom */
     gap: 12px;
 }
 
@@ -806,17 +886,22 @@ form input,
 form select,
 form textarea {
     width: 100%;
-    padding: 10px 12px; /* Padding seragam */
-    margin: 0; /* Margin diatur oleh form-group */
+    padding: 10px 12px;
+    /* Padding seragam */
+    margin: 0;
+    /* Margin diatur oleh form-group */
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 14px;
-    box-sizing: border-box; /* Penting agar padding tidak menambah lebar */
-    height: 40px; /* Tinggi seragam */
+    box-sizing: border-box;
+    /* Penting agar padding tidak menambah lebar */
+    height: 40px;
+    /* Tinggi seragam */
 }
 
 form textarea {
-    height: 100px; /* Area deskripsi lebih besar */
+    height: 100px;
+    /* Area deskripsi lebih besar */
     resize: vertical;
 }
 
@@ -824,7 +909,8 @@ form button {
     background: linear-gradient(to right, #005BAC, #003C5B);
     color: #fff;
     border: none;
-    padding: 12px 0; /* Padding vertikal */
+    padding: 12px 0;
+    /* Padding vertikal */
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
@@ -843,7 +929,8 @@ form label {
     font-size: 13px;
     font-weight: 500;
     color: #333;
-    margin-bottom: 6px; /* Jarak antara label dan input */
+    margin-bottom: 6px;
+    /* Jarak antara label dan input */
 }
 
 .form-actions {
@@ -888,7 +975,7 @@ form label {
     position: absolute;
     bottom: 4px;
     left: 4px;
-    background-color: rgba(0,0,0,0.6);
+    background-color: rgba(0, 0, 0, 0.6);
     color: white;
     padding: 2px 6px;
     border-radius: 4px;
@@ -902,7 +989,9 @@ form label {
         padding: 15px;
     }
 
-    form input, form select, form textarea {
+    form input,
+    form select,
+    form textarea {
         font-size: 12px;
     }
 
@@ -920,19 +1009,24 @@ form label {
     }
 
     .kegiatan-container.split-view-active .kegiatan-list {
-        flex: 1; /* Kembali ke lebar penuh */
+        flex: 1;
+        /* Kembali ke lebar penuh */
     }
 
     .kegiatan-container.split-view-active .kegiatan-detail-panel {
-        flex: 1; /* Lebar penuh */
-        position: relative; /* Hapus sticky position */
+        flex: 1;
+        /* Lebar penuh */
+        position: relative;
+        /* Hapus sticky position */
         top: 0;
-        height: auto; /* Tinggi otomatis */
+        height: auto;
+        /* Tinggi otomatis */
         margin-top: 16px;
     }
 
     .close-panel-btn {
-        display: none; /* Sembunyikan tombol close karena panel tidak lagi di samping */
+        display: none;
+        /* Sembunyikan tombol close karena panel tidak lagi di samping */
     }
 }
 
@@ -944,7 +1038,8 @@ form label {
         gap: 16px;
     }
 
-    .left-controls, .filter-group {
+    .left-controls,
+    .filter-group {
         flex-direction: column;
         align-items: stretch;
     }
@@ -975,7 +1070,8 @@ form label {
 /* Mobile (di bawah 576px) */
 @media (max-width: 576px) {
     .form-grid {
-        grid-template-columns: 1fr; /* 1 kolom untuk form di modal */
+        grid-template-columns: 1fr;
+        /* 1 kolom untuk form di modal */
     }
 
     .detail-list li {
@@ -984,9 +1080,10 @@ form label {
         gap: 4px;
     }
 }
-    gap: 12px;
+
+/* gap: 12px;
     margin-top: 20px;
-}
+} */
 
 .cancel-btn {
     background-color: #f1f3f5;
@@ -1023,7 +1120,7 @@ form label {
     position: absolute;
     bottom: 4px;
     left: 4px;
-    background-color: rgba(0,0,0,0.6);
+    background-color: rgba(0, 0, 0, 0.6);
     color: white;
     padding: 2px 6px;
     border-radius: 4px;
@@ -1044,7 +1141,8 @@ form label {
 }
 
 .dokumen-item {
-    order: 2; /* Pindahkan nama file ke kanan */
+    order: 2;
+    /* Pindahkan nama file ke kanan */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1053,25 +1151,27 @@ form label {
     border-radius: 4px;
     border: 1px solid #eee;
     font-size: 13px;
-    flex-direction: row-reverse; /* Balik urutan elemen */
+    flex-direction: row-reverse;
+    /* Balik urutan elemen */
 }
 
-.dokumen-item span {
+.dokumen-item .dokumen-name {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-right: 10px;
 }
 
 .delete-dokumen-btn {
-    order: 1; /* Pindahkan tombol hapus ke kiri */
+    order: 1;
+    /* Pindahkan tombol hapus ke kiri */
     cursor: pointer;
     color: #e74c3c;
     font-weight: bold;
     font-size: 18px;
     padding: 0 5px;
     border-radius: 50%;
-    margin-right: 8px; /* Beri jarak antara tombol hapus dan nama file */
+    margin-right: 8px;
+    /* Beri jarak antara tombol hapus dan nama file */
 }
 
 .dokumen-item .dokumen-name {
@@ -1079,12 +1179,14 @@ form label {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    margin-right: 10px;
 }
 
 .gallery-item-controls {
     display: flex;
     align-items: center;
-    margin-left: auto; /* Mendorong kontrol ke kanan */
+    margin-left: auto;
+    /* Mendorong kontrol ke kanan */
     padding-left: 10px;
 }
 
@@ -1096,13 +1198,16 @@ form label {
     cursor: pointer;
     color: #333;
 }
+
 /* Responsive modal */
 @media (max-width: 600px) {
     .modal-content {
         padding: 15px;
     }
 
-    form input, form select, form textarea {
+    form input,
+    form select,
+    form textarea {
         font-size: 12px;
     }
 

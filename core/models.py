@@ -1,6 +1,12 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 
+TEAM_CHOICES = [
+    ('A', 'Tim A'),
+    ('B', 'Tim B'),
+    ('C', 'Tim C'),
+    # Anda bisa menambahkan tim lain di sini di masa depan
+]
 
 class User(AbstractUser):
     ROLE_CHOICES = [
@@ -10,6 +16,7 @@ class User(AbstractUser):
         ('ADMIN', 'Admin'),
     ]
     role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='CSR')
+    team = models.CharField(max_length=10, choices=TEAM_CHOICES, blank=True, null=True)
 
     # Relasi Supervisor -> CSR Staff
     supervisor = models.ForeignKey(

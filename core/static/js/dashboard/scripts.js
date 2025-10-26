@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
         data: {
             datasets: [{
                 label: 'Distribusi',
-                backgroundColor: ['#2EA2EF', '#A6B43D', '#C78878', '#F59E0B'],
+                backgroundColor: ['#2EA2EF', '#A6B43D', '#C78878', '#F59E0B', '#8B5CF6'],
             }]
         },
         options: { responsive: true, maintainAspectRatio: false }
@@ -49,7 +49,25 @@ document.addEventListener('DOMContentLoaded', function () {
     // Konfigurasi untuk Chart 3: Trend Anggaran (Bar Chart)
     const trendAnggaranConfig = {
         type: 'bar',
-        data: { datasets: [{ label: 'Anggaran (Juta Rp)', backgroundColor: '#ABC337' }] },
+        data: {
+            datasets: [{
+                label: 'Anggaran (Juta Rp)',
+                backgroundColor: function (context) {
+                    const chart = context.chart;
+                    const { ctx, chartArea } = chart;
+
+                    if (!chartArea) {
+                        // Gradien belum bisa dibuat jika area chart belum terdefinisi
+                        return null;
+                    }
+                    // Membuat gradasi linear vertikal (dari bawah ke atas)
+                    const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                    gradient.addColorStop(0, 'rgba(171, 195, 55, 0.6)'); // Warna awal (lebih transparan di bawah)
+                    gradient.addColorStop(1, 'rgba(0, 114, 188, 0.9)');   // Warna akhir (lebih pekat di atas)
+                    return gradient;
+                }
+            }]
+        },
         options: { responsive: true, maintainAspectRatio: false }
     };
 

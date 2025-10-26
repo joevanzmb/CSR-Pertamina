@@ -21,7 +21,8 @@ p.subtitle {
 
 .top-bar {
     display: flex;
-    justify-content: space-between; /* left-controls di kiri, view-switcher di kanan */
+    justify-content: space-between;
+    /* left-controls di kiri, view-switcher di kanan */
     align-items: center;
     margin-bottom: 20px;
     gap: 16px;
@@ -30,14 +31,18 @@ p.subtitle {
 .left-controls {
     display: flex;
     align-items: center;
-    gap: 40px; /* Menambah jarak antara search dan filter */
-    flex: 1; /* Mengambil ruang yang tersedia */
+    gap: 40px;
+    /* Menambah jarak antara search dan filter */
+    flex: 1;
+    /* Mengambil ruang yang tersedia */
 }
 
 .search-box {
-    flex: 1; /* Membuat search box fleksibel */
+    flex: 1;
+    /* Membuat search box fleksibel */
     width: 100%;
-    max-width: 500px; /* Batasi lebar maksimum search box */
+    max-width: 500px;
+    /* Batasi lebar maksimum search box */
     /* Beri lebar minimum */
 }
 
@@ -61,7 +66,8 @@ p.subtitle {
 }
 
 .filter-box .custom-select-wrapper .custom-select-trigger {
-    background-color: #fff; /* Menyamakan background dengan input search */
+    background-color: #fff;
+    /* Menyamakan background dengan input search */
 }
 
 /* Style untuk View Switcher */
@@ -109,12 +115,17 @@ p.subtitle {
     border-radius: 8px;
     padding: 16px;
     position: relative;
-    display: flex; /* Menggunakan flexbox */
-    flex-direction: column; /* Arah kolom */
-    justify-content: flex-start; /* Konten mulai dari atas */
-    align-items: center; /* Konten di tengah secara horizontal */
+    display: flex;
+    /* Menggunakan flexbox */
+    flex-direction: column;
+    /* Arah kolom */
+    justify-content: flex-start;
+    /* Konten mulai dari atas */
+    align-items: center;
+    /* Konten di tengah secara horizontal */
     transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-    min-height: 220px; /* Memberi tinggi minimum agar kartu seragam */
+    min-height: 220px;
+    /* Memberi tinggi minimum agar kartu seragam */
     /* Transisi untuk hover */
 }
 
@@ -135,6 +146,13 @@ p.subtitle {
     font-size: 16px;
 }
 
+.card .doc-name {
+    margin: 0 0 8px;
+    font-size: 16px;
+    word-break: break-word;
+    /* Memastikan nama file panjang tidak overflow */
+}
+
 .card p {
     margin: 2px 0;
     font-size: 14px;
@@ -150,10 +168,12 @@ p.subtitle {
 }
 
 .card .download-btn,
-.card .view-btn {    
+.card .view-btn {
     position: absolute;
-    top: 12px; /* Pindahkan ke atas */
-    right: 12px; /* Pindahkan ke kanan */
+    top: 12px;
+    /* Pindahkan ke atas */
+    right: 12px;
+    /* Pindahkan ke kanan */
     background: #f0f2f5;
     /* Hapus background */
     border: none;
@@ -174,7 +194,7 @@ p.subtitle {
 }
 
 .card .download-btn:hover,
-.card .view-btn:hover {    
+.card .view-btn:hover {
     background-color: #f0f0f0;
     /* Beri background abu-abu saat di-hover */
 }
@@ -194,7 +214,8 @@ p.subtitle {
     align-items: center;
     justify-content: flex-start;
     padding: 12px;
-    min-height: auto; /* Kembalikan tinggi otomatis untuk list view */
+    min-height: auto;
+    /* Kembalikan tinggi otomatis untuk list view */
 }
 
 .document-grid.list-view .card .icon {
@@ -204,7 +225,8 @@ p.subtitle {
 
 .document-grid.list-view .card .icon svg,
 .document-grid.list-view .card .icon ion-icon {
-    width: 36px; /* Kembalikan ukuran ikon untuk list view */
+    width: 36px;
+    /* Kembalikan ukuran ikon untuk list view */
     height: 36px;
 }
 
@@ -258,8 +280,9 @@ p.subtitle {
 }
 
 .document-grid:not(.list-view) .card .icon svg,
-.document-grid:not(.list-view) .card .icon ion-icon {    
-    width: 64px; /* Ukuran ikon diperbesar */
+.document-grid:not(.list-view) .card .icon ion-icon {
+    width: 64px;
+    /* Ukuran ikon diperbesar */
     height: 64px;
     margin-top: 16px;
     margin-bottom: 16px;
@@ -275,15 +298,18 @@ p.subtitle {
 
 .document-grid:not(.list-view) .card .doc-type,
 .document-grid:not(.list-view) .card .doc-program {
-    display: block; /* Pastikan teks ini terlihat */
+    display: block;
+    /* Pastikan teks ini terlihat */
 }
 
 .document-grid:not(.list-view) .card .download-btn {
     position: absolute;
 }
+
 .document-grid:not(.list-view) .card .doc-program,
 .document-grid:not(.list-view) .card .doc-type {
-    font-weight: 600; /* Membuat teks lebih tebal */
+    font-weight: 600;
+    /* Membuat teks lebih tebal */
 }
 
 .document-grid:not(.list-view) .card .doc-program {
@@ -355,7 +381,8 @@ p.subtitle {
     }
 
     .document-grid.list-view .card h3 {
-        flex-basis: 100%; /* Judul mengambil baris penuh */
+        flex-basis: 100%;
+        /* Judul mengambil baris penuh */
         margin-bottom: 8px;
     }
 }

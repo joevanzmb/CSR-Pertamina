@@ -116,12 +116,19 @@
 
 .user-name {
     font-weight: 500;
+    word-break: break-word;
+    /* Menangani nama yang sangat panjang */
 }
 
 .user-email {
     color: #6c757d;
     font-size: 0.9rem;
+    /* Mencegah email panjang keluar dari container */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
 
 .role {
     font-weight: bold;
@@ -141,12 +148,12 @@
     color: white;
 }
 
-.head-csr {
+.head {
     background-color: rgba(33, 150, 243, 0.8);
     color: white;
 }
 
-.supervisor {
+.sup {
     background-color: rgba(156, 39, 176, 0.8);
     color: white;
 }

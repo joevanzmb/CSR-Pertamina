@@ -17,12 +17,14 @@
     {# Blok untuk CSS spesifik per halaman #}
     {% block extra_head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="{% block body_class %}{% endblock %}" data-user-role="{{ user.role }}" data-user-id="{{ user.id }}">
     <div class="wrapper">
         <!-- Sidebar Global (akan disembunyikan di mobile) -->
         <aside class="sidebar">
             <div class="logo">
-                <img src="{% static 'asset/logo-pertamina.png' %}" alt="Pertamina">
+                <a href="{% url 'core:dashboard' %}">
+                    <img src="{% static 'asset/logo-pertamina.png' %}" alt="Pertamina">
+                </a>
             </div>
             <nav>
                 <h4>MAIN MENU</h4>
@@ -42,13 +44,16 @@
 
             <div class="sidebar-footer">
                 <div class="user-profile-sidebar">
-                    <img src="https://i.pravatar.cc/150?u=johndoe" alt="User Avatar">
+                    <div class="user-avatar-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd" /></svg>
+                    </div>
                     <div class="user-details">
-                        <p>John Doe</p>
-                        <span>Administrator</span>
+                        {# Menampilkan nama lengkap, jika tidak ada, tampilkan username #}
+                        <p>{{ user.get_full_name|default:user.username }}</p>
+                        <span>{{ user.get_role_display }}</span>
                     </div>
                 </div>
-                <a href="#" class="logout-btn">
+                <a href="{% url 'core:logout' %}" class="logout-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0-3-3m0 0-3 3m3-3V12" /></svg>
                     Logout
                 </a>

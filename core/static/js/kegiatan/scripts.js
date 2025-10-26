@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const searchInput = document.querySelector('.search-input');
     const filterStatus = document.querySelector('.filter-status');
     const filterProgram = document.querySelector('.filter-program');
+    const filterTeam = document.querySelector('.filter-team'); // Tambahkan selector untuk filter tim
     const kegiatanItems = document.querySelectorAll('.kegiatan-item');
 
     // Elemen untuk Split View Detail (pastikan ID ini ada di HTML Anda)
@@ -27,6 +28,9 @@ document.addEventListener("DOMContentLoaded", function () {
     searchInput.addEventListener('input', filterList);
     filterStatus.addEventListener('change', filterList);
     filterProgram.addEventListener('change', filterList);
+    if (filterTeam) { // Tambahkan event listener hanya jika elemennya ada
+        filterTeam.addEventListener('change', filterList);
+    }
 
     kegiatanItems.forEach(item => {
         const status = item.getAttribute('data-status');
@@ -59,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             // Tambahkan kelas aktif ke item yang diklik
             item.classList.add('active-item');
-            
+
             const pk = item.dataset.pk;
             try {
                 const response = await fetch(`/app/kegiatan/${pk}/detail/`);
@@ -72,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 // Buat daftar dokumen
                 let dokumenHTML = '';
                 if (data.dokumen && data.dokumen.length > 0) {
-                    dokumenHTML = data.dokumen.map(doc => 
+                    dokumenHTML = data.dokumen.map(doc =>
                         `<li>
                             <a href="${doc.url}" target="_blank" class="detail-value">${doc.name}</a>
                             <span class="detail-label">Dokumen</span>
@@ -143,6 +147,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             <li><span class="detail-label">Lokasi</span><span class="detail-value">${data.lokasi}</span></li>
                             <li><span class="detail-label">Program</span><span class="detail-value">${data.kategori}</span></li>
                             <li><span class="detail-label">Anggaran</span><span class="detail-value">${data.anggaran}</span></li>
+                            <li><span class="detail-label">Tim</span><span class="detail-value">${data.team_display}</span></li>
                         </ul>
                     </div>
 
@@ -151,19 +156,64 @@ document.addEventListener("DOMContentLoaded", function () {
                         <ul class="detail-list">${dokumenHTML}</ul>
                     </div>
 
-                    <div class="detail-actions">
-                        <button data-pk="${data.pk}" class="action-btn edit-btn-trigger">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
-                            Edit
-                        </button>
-                        <form action="/app/kegiatan/${data.pk}/delete/" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus kegiatan ini?');">
-                            <input type="hidden" name="csrfmiddlewaretoken" value="${document.querySelector('[name=csrfmiddlewaretoken]').value}">
-                            <button type="submit" class="action-btn delete-btn">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg>
-                                Hapus
-                            </button>
-                        </form>
-                    </div>
+                    ${(() => {
+                        // Ambil role user dari template (perlu ditambahkan di base.html)
+                        const userRole = document.body.dataset.userRole;
+                        const isOwner = document.body.dataset.userId == data.karyawan_id;
+
+                        let actionsHTML = '';
+                        // Tombol Edit: Hanya untuk Admin atau Pemilik CSR jika status 'pending'
+                        if (userRole === 'ADMIN' || (userRole === 'CSR' && isOwner && data.status_class === 'pending')) {
+                            actionsHTML += `
+                                <button data-pk="${data.pk}" class="action-btn edit-btn-trigger">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
+                                    Edit
+                                </button>`;
+                        }
+                        // Tombol Approve SPV: Hanya untuk Supervisor jika status 'pending'
+                        if (userRole === 'SUP' && data.status_class === 'pending') {
+                            actionsHTML += `
+                                <form action="/app/kegiatan/${data.pk}/update-status/" method="POST" class="action-form status-update-form">
+                                    <input type="hidden" name="csrfmiddlewaretoken" value="${document.querySelector('[name=csrfmiddlewaretoken]').value}">
+                                    <input type="hidden" name="new_status" value="approved_by_spv">
+                                    <button type="submit" class="action-btn" style="background: #0ea5e9;">Approve (SPV)</button>
+                                </form>`;
+                        }
+                        // Tombol Approve Head: Hanya untuk Head CSR jika status 'approved_by_spv'
+                        if (userRole === 'HEAD' && data.status_class === 'approved_by_spv') {
+                            actionsHTML += `
+                                <form action="/app/kegiatan/${data.pk}/update-status/" method="POST" class="action-form status-update-form">
+                                    <input type="hidden" name="csrfmiddlewaretoken" value="${document.querySelector('[name=csrfmiddlewaretoken]').value}">
+                                    <input type="hidden" name="new_status" value="in_progress">
+                                    <button type="submit" class="action-btn" style="background: #16a34a;">Approve (Head)</button>
+                                </form>`;
+                        }
+                        // Tombol Tandai Selesai: Untuk Pemilik CSR atau Supervisor tim jika status 'in_progress'
+                        const isTeamSupervisor = (userRole === 'SUP' && data.karyawan_id && document.querySelector(`.kegiatan-item[data-pk="${data.pk}"]`));
+                        if ((userRole === 'CSR' && isOwner && data.status_class === 'in_progress') || (isTeamSupervisor && data.status_class === 'in_progress')) {
+                            actionsHTML += `
+                                <form action="/app/kegiatan/${data.pk}/update-status/" method="POST" class="action-form status-update-form">
+                                    <input type="hidden" name="csrfmiddlewaretoken" value="${document.querySelector('[name=csrfmiddlewaretoken]').value}">
+                                    <input type="hidden" name="new_status" value="completed">
+                                    <button type="submit" class="action-btn" style="background: #22c55e;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                                        Tandai Selesai
+                                    </button>
+                                </form>`;
+                        }
+                        // Tampilkan tombol Hapus hanya untuk Admin
+                        if (userRole === 'ADMIN') {
+                            actionsHTML += `
+                                <form action="/app/kegiatan/${data.pk}/delete/" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus kegiatan ini?');">
+                                    <input type="hidden" name="csrfmiddlewaretoken" value="${document.querySelector('[name=csrfmiddlewaretoken]').value}">
+                                    <button type="submit" class="action-btn delete-btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg>
+                                        Hapus
+                                    </button>
+                                </form>`;
+                        }
+                        return actionsHTML ? `<div class="detail-actions">${actionsHTML}</div>` : '';
+                    })()}
                 `;
 
                 detailContent.innerHTML = detailHTML;
@@ -186,7 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // --- Event Delegation untuk Tombol Aksi di Panel Detail ---
     // Listener ini dipasang di parent (detailContent) dan akan menangani klik
     // pada tombol edit yang dibuat secara dinamis.
-    detailContent.addEventListener('click', async function(event) {
+    detailContent.addEventListener('click', async function (event) {
         // Cek apakah yang diklik adalah tombol edit
         if (event.target.closest('.edit-btn-trigger')) {
             // Gunakan data yang sudah disimpan di currentActiveData
@@ -196,12 +246,67 @@ document.addEventListener("DOMContentLoaded", function () {
                 alert('Data kegiatan tidak ditemukan. Coba pilih kembali kegiatan.');
             }
         }
+
+        // Cek apakah yang diklik adalah form update status
+        if (event.target.closest('.status-update-form')) {
+            event.preventDefault(); // Mencegah submit form standar
+            const form = event.target.closest('.status-update-form');
+            const url = form.action;
+            const newStatus = form.querySelector('input[name="new_status"]').value;
+            const csrfToken = form.querySelector('input[name="csrfmiddlewaretoken"]').value;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: new URLSearchParams({ 'new_status': newStatus })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    // Tampilkan pesan sukses (opsional, bisa pakai toast notification)
+                    // alert(result.message);
+
+                    // Update UI secara dinamis
+                    // Temukan item kegiatan spesifik di daftar
+                    const kegiatanPk = form.action.split('/')[4]; // Ekstrak PK dari URL
+                    const activeItem = document.querySelector(`.kegiatan-item[data-pk="${kegiatanPk}"]`);
+
+                    // Update panel detail jika sedang menampilkan item ini
+                    if (currentActiveData && currentActiveData.pk == kegiatanPk) {
+                        // 1. Update status badge di panel detail
+                        currentActiveData.status_class = result.new_status_class;
+                        currentActiveData.status_display = result.new_status_display;
+                    }
+
+                    // 2. Update status badge di item list
+                    if (activeItem) {
+                        const listStatusBadge = activeItem.querySelector('.status-badge');
+                        listStatusBadge.textContent = result.new_status_display;
+                        listStatusBadge.className = `status-badge ${result.new_status_class}`;
+                        activeItem.dataset.status = result.new_status_class; // Update data-status
+
+                        // Re-fetch detail untuk memperbarui panel dan tombol aksi
+                        // Ini adalah cara paling andal untuk memastikan panel sepenuhnya up-to-date
+                        activeItem.click();
+                    }
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Gagal mengupdate status:', error);
+                alert('Terjadi kesalahan saat menghubungi server.');
+            }
+        }
     });
 
     // --- Logika untuk Modal Edit Kegiatan ---
     if (editKegiatanModal && closeEditModal) {
         // Tutup modal saat tombol 'x' diklik
-        closeEditModal.onclick = function() {
+        closeEditModal.onclick = function () {
             editKegiatanModal.style.display = "none";
         }
     }
@@ -210,18 +315,22 @@ document.addEventListener("DOMContentLoaded", function () {
         const searchTerm = searchInput.value.toLowerCase();
         const selectedStatus = filterStatus.value;
         const selectedProgram = filterProgram.value;
+        // Ambil nilai filter tim, jika ada. Jika tidak, default ke string kosong.
+        const selectedTeam = filterTeam ? filterTeam.value : '';
 
         kegiatanItems.forEach(item => {
             const title = item.querySelector('.project-title')?.textContent.toLowerCase() || '';
             const desc = item.querySelector('.project-desc')?.textContent.toLowerCase() || '';
             const status = item.getAttribute('data-status');
             const program = item.getAttribute('data-program');
+            const team = item.getAttribute('data-team');
 
             const matchesSearch = title.includes(searchTerm) || desc.includes(searchTerm);
             const matchesStatus = selectedStatus ? status === selectedStatus : true;
             const matchesProgram = selectedProgram ? program === selectedProgram : true;
+            const matchesTeam = selectedTeam ? team === selectedTeam : true;
 
-            item.style.display = (matchesSearch && matchesStatus && matchesProgram) ? '' : 'none';
+            item.style.display = (matchesSearch && matchesStatus && matchesProgram && matchesTeam) ? '' : 'none';
         });
     }
 
@@ -251,7 +360,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // Isi form di modal edit
         document.getElementById('edit-nama-kegiatan').value = data.nama_kegiatan;
         document.getElementById('edit-tanggal').value = formatTanggalToInput(data.tanggal);
-        document.getElementById('edit-lokasi').value = data.lokasi; 
+        document.getElementById('edit-lokasi').value = data.lokasi;
         document.getElementById('edit-kategori').value = data.kategori_value; // Menggunakan nilai asli dari model (e.g., 'pendidikan')
         document.getElementById('edit-deskripsi').value = data.deskripsi;
         document.getElementById('edit-anggaran').value = data.anggaran.replace(/[^0-9]/g, '');
@@ -276,7 +385,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 `;
 
                 // Event listener untuk tombol hapus
-                item.querySelector('.delete-dokumen-btn').onclick = function() {
+                item.querySelector('.delete-dokumen-btn').onclick = function () {
                     // Buat input hidden untuk menandai penghapusan
                     const hiddenInput = document.createElement('input');
                     hiddenInput.type = 'hidden';
@@ -300,7 +409,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const docItem = document.createElement('div');
                 docItem.className = 'dokumen-item';
                 docItem.dataset.docId = doc.id;
-                
+
                 const docName = document.createElement('span');
                 docName.textContent = doc.name;
                 docItem.appendChild(docName);
@@ -309,7 +418,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 deleteBtn.className = 'delete-dokumen-btn';
                 deleteBtn.innerHTML = '&times;';
                 deleteBtn.title = 'Hapus dokumen ini';
-                deleteBtn.onclick = function() {
+                deleteBtn.onclick = function () {
                     // Buat input hidden untuk menandai penghapusan
                     const hiddenInput = document.createElement('input');
                     hiddenInput.type = 'hidden';
@@ -337,18 +446,18 @@ document.addEventListener("DOMContentLoaded", function () {
     // --- Logika untuk Modal Tambah Kegiatan --- (pastikan elemen modal ada di HTML)
     if (addKegiatanBtn && addKegiatanModal && closeModal) {
         // Buka modal saat tombol 'Tambah Kegiatan' diklik
-        addKegiatanBtn.onclick = function() {
+        addKegiatanBtn.onclick = function () {
             addKegiatanModal.style.display = "block";
         }
 
         // Tutup modal saat tombol 'x' diklik
-        closeModal.onclick = function() {
+        closeModal.onclick = function () {
             addKegiatanModal.style.display = "none";
         }
     }
 
     // Event listener global untuk menutup modal saat klik di luar area konten
-    window.addEventListener('click', function(event) {
+    window.addEventListener('click', function (event) {
         if (event.target == addKegiatanModal) {
             addKegiatanModal.style.display = "none";
         }
@@ -356,6 +465,18 @@ document.addEventListener("DOMContentLoaded", function () {
             editKegiatanModal.style.display = "none";
         }
     });
+
+    // --- Logika untuk filter otomatis dari URL ---
+    // Fungsi ini akan berjalan saat halaman selesai dimuat
+    function applyUrlFilter() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const statusFromUrl = urlParams.get('status');
+        if (statusFromUrl && filterStatus) {
+            filterStatus.value = statusFromUrl; // Set nilai dropdown
+            filterList(); // Panggil fungsi filter
+        }
+    }
+    applyUrlFilter(); // Jalankan fungsi saat DOM siap
 });
 
 // --- Fungsi untuk Slider Galeri ---
@@ -370,12 +491,71 @@ function showSlides(n) {
     let slides = document.getElementsByClassName("slide");
     if (slides.length === 0) return;
 
-    if (n > slides.length) {slideIndex = 1}
-    if (n < 1) {slideIndex = slides.length}
+    if (n > slides.length) { slideIndex = 1 }
+    if (n < 1) { slideIndex = slides.length }
 
     for (i = 0; i < slides.length; i++) {
         slides[i].style.display = "none";
     }
 
-    slides[slideIndex-1].style.display = "block";
+    slides[slideIndex - 1].style.display = "block";
 }
+
+
+// Script untuk preview gambar di modal tambah
+document.getElementById('gallery_images').addEventListener('change', function (event) {
+    const previewContainer = document.getElementById('image-previews');
+    const choiceContainer = document.getElementById('gambar-utama-choice-container');
+    previewContainer.innerHTML = '';
+
+    const files = event.target.files;
+    if (files.length > 0) {
+        choiceContainer.style.display = 'block';
+        Array.from(files).forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+    <img src="${e.target.result}" alt="preview">
+        <label class="delete-checkbox-label">
+            <input type="radio" name="gambar_utama_choice" value="${index}" ${index === 0 ? 'checked' : ''}> Jadikan Utama
+        </label>
+        `;
+                previewContainer.appendChild(item);
+            }
+            reader.readAsDataURL(file);
+        });
+    } else {
+        choiceContainer.style.display = 'none';
+    }
+});
+
+// Script untuk preview gambar baru di modal edit
+document.getElementById('gallery_images_new').addEventListener('change', function (event) {
+    const previewContainer = document.getElementById('new-image-previews');
+    const choiceContainer = document.getElementById('new-image-previews-container');
+    previewContainer.innerHTML = '';
+
+    const files = event.target.files;
+    if (files.length > 0) {
+        choiceContainer.style.display = 'block';
+        Array.from(files).forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+        <img src="${e.target.result}" alt="preview">
+            <label class="delete-checkbox-label">
+                <input type="radio" name="gambar_utama_choice_new" value="${index}"> Jadikan Utama
+            </label>
+            `;
+                previewContainer.appendChild(item);
+            }
+            reader.readAsDataURL(file);
+        });
+    } else {
+        choiceContainer.style.display = 'none';
+    }
+});

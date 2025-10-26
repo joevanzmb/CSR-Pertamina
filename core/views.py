@@ -1,20 +1,32 @@
 # d:\kuliah\Gawe\ProjekCSR\myproject\core\views.py
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import ProgramCSR, DokumenCSR, FotoCSR, EvaluasiOutcome, User
-from django.shortcuts import render
+from .models import ProgramCSR, DokumenCSR, FotoCSR, EvaluasiOutcome, User, TEAM_CHOICES
 from django.http import JsonResponse
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.humanize.templatetags.humanize import intcomma
 from django.db.models import Count, Sum
 from django.db.models.functions import TruncMonth, TruncYear
+from django.contrib import messages
 import json
 from datetime import datetime
 
+@login_required
 def dashboard_view(request):
     """
     View untuk menampilkan halaman dashboard.
     """
-    kegiatan_list = ProgramCSR.objects.all()
+    user = request.user
+    kegiatan_list = ProgramCSR.objects.all() # Default untuk Admin & Head CSR
+
+    # Filter data berdasarkan role
+    if user.role == 'CSR':
+        # Hanya kegiatan yang dibuat oleh user ini
+        kegiatan_list = ProgramCSR.objects.filter(karyawan=user)
+    elif user.role == 'SUP': # Supervisor
+        # Filter kegiatan dari CSR Staff yang diawasi oleh supervisor ini
+        team_csr_users = user.team_members.all() # Mengambil semua CSR Staff yang supervisornya adalah user ini
+        kegiatan_list = ProgramCSR.objects.filter(karyawan__in=team_csr_users)
 
     # 1. Statistik untuk Kartu
     total_kegiatan = kegiatan_list.count()
@@ -62,6 +74,7 @@ def dashboard_view(request):
     }
     return render(request, 'core/dashboard.html', context)
 
+@login_required
 def list_kegiatan_view(request):
     """
     View untuk menampilkan halaman daftar kegiatan.
@@ -86,6 +99,7 @@ def list_kegiatan_view(request):
             status='pending'  # Status default saat kegiatan baru dibuat
         )
         new_program.save()
+        new_program.karyawan.add(request.user) # Tambahkan user yang membuat ke field karyawan
 
         # Simpan gambar galeri
         gambar_utama_index = request.POST.get('gambar_utama_choice')
@@ -101,8 +115,27 @@ def list_kegiatan_view(request):
         return redirect('core:list_kegiatan')
 
     # Jika metodenya GET, tampilkan daftar kegiatan
-    kegiatan_list = ProgramCSR.objects.order_by('-tanggal') # Urutkan berdasarkan tanggal terbaru
-    context = {'kegiatan_list': kegiatan_list}
+    user = request.user
+    kegiatan_list = ProgramCSR.objects.all() # Default untuk Admin & Head CSR
+
+    # Filter data berdasarkan role untuk halaman daftar kegiatan
+    if user.role == 'CSR':
+        # Hanya kegiatan yang dibuat oleh user ini
+        kegiatan_list = ProgramCSR.objects.filter(karyawan=user)
+    elif user.role == 'SUP': # Supervisor
+        # Supervisor melihat semua kegiatan dari timnya
+        team_csr_users = user.team_members.all()
+        kegiatan_list = ProgramCSR.objects.filter(karyawan__in=team_csr_users)
+    elif user.role == 'HEAD': # Head CSR
+        # Head CSR melihat semua kegiatan yang tidak lagi berstatus 'pending'.
+        kegiatan_list = ProgramCSR.objects.exclude(status='pending')
+
+    kegiatan_list = kegiatan_list.order_by('-tanggal')
+    context = {
+        'kegiatan_list': kegiatan_list,
+        # Kirim TEAM_CHOICES ke template untuk dropdown filter
+        'team_choices': TEAM_CHOICES 
+    }
     return render(request, 'core/listkegiatan.html', context)
 
 def login_view(request):
@@ -112,14 +145,29 @@ def login_view(request):
     if request.method == 'POST':
         email = request.POST.get('email')
         password = request.POST.get('password')
-        # Logika login statis
-        if email == 'admin' and password == 'admin':
-            # Jika berhasil, redirect ke dashboard
-            return redirect('core:dashboard')
+
+        # Coba cari user berdasarkan email
+        try:
+            user_by_email = User.objects.get(email=email)
+            # Autentikasi menggunakan username yang ditemukan dan password
+            user = authenticate(request, username=user_by_email.username, password=password)
+        except User.DoesNotExist:
+            user = None
+
+        if user is not None:
+            login(request, user)
+            return redirect('core:dashboard')  # Redirect ke dashboard setelah login berhasil
         else:
             # Jika gagal, kembali ke halaman login dengan pesan error
+            # Render ulang halaman login dengan pesan error
             return render(request, 'core/login.html', {'error': 'Email atau password salah.'})
+
     return render(request, 'core/login.html')
+
+@login_required
+def logout_view(request):
+    logout(request)
+    return redirect('core:login')
 
 from itertools import chain
 
@@ -139,15 +187,27 @@ def get_file_info(filename):
         
     return file_type, ext
 
+@login_required
 def docmanager_view(request):
     """
     View untuk menampilkan halaman document manager.
     """
+    user = request.user
+    
     # 1. Ambil semua dokumen dari model DokumenCSR
-    dokumen_list = DokumenCSR.objects.select_related('program').all()
+    dokumen_list = DokumenCSR.objects.select_related('program').prefetch_related('program__karyawan').all()
 
     # 2. Ambil semua gambar dari model FotoCSR
-    foto_list = FotoCSR.objects.select_related('program').all()
+    foto_list = FotoCSR.objects.select_related('program').prefetch_related('program__karyawan').all()
+
+    # Filter berdasarkan role
+    if user.role == 'CSR':
+        dokumen_list = dokumen_list.filter(program__karyawan=user)
+        foto_list = foto_list.filter(program__karyawan=user)
+    elif user.role == 'SUP': # Supervisor
+        team_csr_users = user.team_members.all()
+        dokumen_list = dokumen_list.filter(program__karyawan__in=team_csr_users)
+        foto_list = foto_list.filter(program__karyawan__in=team_csr_users)
 
     #    Kita ubah menjadi list of dictionaries agar seragam di template
     combined_list = []
@@ -181,10 +241,17 @@ def docmanager_view(request):
 
     context = {'all_documents': combined_list, 'unique_programs': unique_programs}
     return render(request, 'core/docmanager.html', context)
+
+@login_required
 def eval_outcome_view(request):
     """
     View untuk menampilkan halaman evaluasi outcome.
     """
+    # Hanya Head CSR dan Admin yang bisa mengakses halaman ini
+    if request.user.role not in ['HEAD', 'ADMIN']:
+        # Anda bisa redirect ke dashboard atau halaman 'access denied'
+        return redirect('core:dashboard')
+
     # Ambil hanya kegiatan yang sudah selesai untuk dievaluasi
     # Gunakan select_related untuk efisiensi query ke tabel evaluasi
     evaluations_list = ProgramCSR.objects.filter(
@@ -195,10 +262,15 @@ def eval_outcome_view(request):
     }
     return render(request, 'core/evaloutcome.html', context)
 
+@login_required
 def save_evaluasi_view(request):
     """
     View untuk menyimpan data evaluasi outcome.
     """
+    if request.user.role not in ['HEAD', 'ADMIN']:
+        messages.error(request, "Anda tidak memiliki izin untuk melakukan evaluasi.")
+        return redirect('core:eval_outcome')
+
     if request.method == 'POST':
         program_id = request.POST.get('program_id')
         skor = request.POST.get('rating')
@@ -218,10 +290,15 @@ def save_evaluasi_view(request):
         return redirect('core:eval_outcome')
     return redirect('core:eval_outcome')
 
+@login_required
 def delete_evaluasi_view(request, pk):
     """
     View untuk menghapus objek EvaluasiOutcome.
     """
+    if request.user.role not in ['HEAD', 'ADMIN']:
+        messages.error(request, "Anda tidak memiliki izin untuk menghapus evaluasi.")
+        return redirect('core:eval_outcome')
+
     # Pastikan hanya request POST yang diizinkan untuk menghapus
     if request.method == 'POST':
         evaluasi = get_object_or_404(EvaluasiOutcome, pk=pk)
@@ -236,19 +313,91 @@ def delete_evaluasi_view(request, pk):
 
     return redirect('core:eval_outcome')
 
+@login_required
 def manage_user_view(request):
     """
     View untuk menampilkan halaman manajemen pengguna.
     """
-    # Logika untuk mengambil data pengguna dari database bisa ditambahkan di sini.
-    context = {}
+    # Hanya Admin dan Head CSR yang bisa mengakses halaman ini
+    if request.user.role not in ['ADMIN', 'HEAD']:
+        return redirect('core:dashboard')
+
+    if request.method == 'POST':
+        # Ambil data dari form tambah pengguna
+        nama_lengkap = request.POST.get('nama')
+        email = request.POST.get('email')
+        role = request.POST.get('role')
+        team = request.POST.get('team') # Ambil data tim dari form
+        password = request.POST.get('password')
+
+        # Pisahkan nama depan dan belakang
+        nama_parts = nama_lengkap.split(' ', 1)
+        first_name = nama_parts[0]
+        last_name = nama_parts[1] if len(nama_parts) > 1 else ''
+
+        username = email.split('@')[0]
+
+        # Validasi keunikan username dan email
+        if User.objects.filter(username=username).exists():
+            messages.error(request, f"Username '{username}' sudah ada. Harap gunakan email lain atau username yang berbeda.")
+            return redirect('core:manage_user')
+        if User.objects.filter(email=email).exists():
+            messages.error(request, f"Email '{email}' sudah terdaftar.")
+            return redirect('core:manage_user')
+
+        new_user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+            first_name=first_name,
+            last_name=last_name,
+            role=role,
+        )
+
+        # Simpan tim jika role-nya adalah CSR atau Supervisor
+        if role in ['CSR', 'SUP'] and team:
+            new_user.team = team
+            new_user.save()
+
+        # Logika untuk menugaskan supervisor ke CSR Staff
+        if role == 'CSR' and request.POST.get('supervisor'):
+            supervisor_id = request.POST.get('supervisor')
+            if supervisor_id:
+                try:
+                    supervisor_obj = User.objects.get(pk=supervisor_id, role='SUP')
+                    new_user.supervisor = supervisor_obj
+                    new_user.save()
+                    messages.success(request, f"Pengguna '{new_user.username}' berhasil dibuat dan ditugaskan ke Supervisor '{supervisor_obj.username}'.")
+                except User.DoesNotExist:
+                    messages.warning(request, "Supervisor yang dipilih tidak valid atau tidak ditemukan. Pengguna CSR dibuat tanpa supervisor.")
+            else:
+                messages.warning(request, "Pengguna CSR dibuat tanpa supervisor. Harap tetapkan supervisor nanti.")
+        else:
+            messages.success(request, f"Pengguna '{new_user.username}' berhasil dibuat.")
+
+        return redirect('core:manage_user')
+
+    users = User.objects.all().order_by('first_name')
+    supervisors = User.objects.filter(role='SUP').order_by('first_name')
+    context = {'users': users, 'supervisors': supervisors, 'team_choices': TEAM_CHOICES}
     return render(request, 'core/manageuser.html', context)
 
+@login_required
 def export_data_view(request):
     """
     View untuk menampilkan halaman laporan dan ekspor data.
     """
-    kegiatan_list = ProgramCSR.objects.all()
+    user = request.user
+    kegiatan_list = ProgramCSR.objects.all() # Default untuk Admin & Head CSR
+
+    # Filter data berdasarkan role
+    if user.role == 'CSR':
+        # CSR Staff tidak punya akses ke halaman ini sesuai spesifikasi
+        return redirect('core:dashboard')
+    elif user.role == 'SUP': # Supervisor
+        # Filter kegiatan dari CSR Staff yang diawasi oleh supervisor ini
+        team_csr_users = user.team_members.all()
+        kegiatan_list = ProgramCSR.objects.filter(karyawan__in=team_csr_users)
 
     # 1. Statistik untuk Data Summary (mirip dengan dashboard)
     total_kegiatan = kegiatan_list.count()
@@ -272,11 +421,26 @@ def export_data_view(request):
     }
     return render(request, 'core/export.html', context)
 
+@login_required
 def edit_kegiatan_view(request, pk):
     """
     View untuk mengedit kegiatan yang sudah ada.
     """
     kegiatan = get_object_or_404(ProgramCSR, pk=pk)
+    user = request.user
+
+    # Pembatasan akses edit
+    # Admin bisa edit semua.
+    # CSR Staff hanya bisa edit miliknya jika status masih 'pending'.
+    can_edit = (
+        user.role == 'ADMIN' or
+        # Head CSR tidak lagi bisa edit, mereka hanya approve.
+        (user.role == 'CSR' and user in kegiatan.karyawan.all() and kegiatan.status == 'pending')
+    )
+    if not can_edit:
+        messages.error(request, "Anda tidak memiliki izin untuk mengedit kegiatan ini.")
+        return redirect('core:list_kegiatan')
+
     if request.method == 'POST':
         kegiatan.nama_kegiatan = request.POST.get('nama_kegiatan')
         kegiatan.tanggal = request.POST.get('tanggal')
@@ -333,12 +497,111 @@ def edit_kegiatan_view(request, pk):
     # Jika metodenya GET, kirim data galeri sebagai JSON untuk modal
     return JsonResponse({}) # Cukup kembalikan JSON kosong, karena tidak ada data dinamis yang perlu di-load
 
+@login_required
+def approve_kegiatan_view(request, pk):
+    """
+    View sederhana untuk Head CSR menyetujui kegiatan.
+    Hanya menangani GET request dari link.
+    """
+    # Pastikan hanya Head CSR yang bisa mengakses
+    if request.user.role != 'HEAD':
+        messages.error(request, "Anda tidak memiliki izin untuk melakukan aksi ini.")
+        return redirect('core:list_kegiatan')
+
+    kegiatan = get_object_or_404(ProgramCSR, pk=pk)
+
+    # Ubah status jika masih 'pending'
+    if kegiatan.status == 'pending':
+        kegiatan.status = 'in_progress'
+        kegiatan.save()
+        messages.success(request, f"Kegiatan '{kegiatan.nama_kegiatan}' telah disetujui.")
+    else:
+        messages.warning(request, f"Kegiatan '{kegiatan.nama_kegiatan}' tidak lagi dalam status pending.")
+
+    # Arahkan kembali ke halaman daftar kegiatan
+    return redirect('core:list_kegiatan')
+
+
+@login_required
+def update_kegiatan_status_view(request, pk):
+    """
+    View khusus untuk mengubah status kegiatan (Approve oleh Head, Complete oleh CSR).
+    """
+    if request.method != 'POST':
+        return redirect('core:list_kegiatan')
+
+    kegiatan = get_object_or_404(ProgramCSR.objects.prefetch_related('karyawan'), pk=pk)
+    user = request.user
+    new_status = request.POST.get('new_status')
+
+    # Logika persetujuan oleh Supervisor
+    if user.role == 'SUP' and kegiatan.status == 'pending' and new_status == 'approved_by_spv':
+        # Pastikan supervisor ini adalah atasan dari pembuat kegiatan
+        pembuat_kegiatan = kegiatan.karyawan.first()
+        if pembuat_kegiatan and pembuat_kegiatan.supervisor == user:
+            kegiatan.status = 'approved_by_spv'
+            kegiatan.save()
+            return JsonResponse({
+                'status': 'success',
+                'message': f"Kegiatan '{kegiatan.nama_kegiatan}' telah disetujui oleh Supervisor.",
+                'new_status_display': kegiatan.get_status_display(),
+                'new_status_class': kegiatan.status
+            })
+        else:
+            return JsonResponse({'status': 'error', 'message': 'Anda bukan supervisor dari tim yang mengerjakan kegiatan ini.'}, status=403)
+
+    # Logika persetujuan oleh Head CSR (dari approved_by_spv ke in_progress)
+    elif user.role == 'HEAD' and kegiatan.status == 'approved_by_spv' and new_status == 'in_progress':
+        kegiatan.status = 'in_progress'
+        kegiatan.save()
+        return JsonResponse({
+            'status': 'success',
+            'message': f"Kegiatan '{kegiatan.nama_kegiatan}' telah disetujui.",
+            'new_status_display': kegiatan.get_status_display(),
+            'new_status_class': kegiatan.status,
+        })
+    
+    # Logika penyelesaian oleh CSR Staff atau Supervisor
+    elif kegiatan.status == 'in_progress' and new_status == 'completed':
+        pembuat_kegiatan = kegiatan.karyawan.first()
+        can_complete = (
+            (user.role == 'CSR' and user in kegiatan.karyawan.all()) or
+            (user.role == 'SUP' and pembuat_kegiatan and pembuat_kegiatan.supervisor == user)
+        )
+        if not can_complete:
+            return JsonResponse({'status': 'error', 'message': 'Anda tidak memiliki izin untuk menyelesaikan kegiatan ini.'}, status=403)
+
+        kegiatan.status = 'completed'
+        kegiatan.save()
+        return JsonResponse({
+            'status': 'success',
+            'message': f"Kegiatan '{kegiatan.nama_kegiatan}' telah ditandai selesai.",
+            'new_status_display': kegiatan.get_status_display(),
+            'new_status_class': kegiatan.status
+        })
+
+    # Logika oleh Admin (bisa mengubah ke status apa pun)
+    elif user.role == 'ADMIN' and new_status in [s[0] for s in ProgramCSR.STATUS_CHOICES]:
+        kegiatan.status = new_status
+        kegiatan.save()
+        return JsonResponse({
+            'status': 'success',
+            'message': f"Status kegiatan '{kegiatan.nama_kegiatan}' diubah menjadi '{kegiatan.get_status_display()}'.",
+            'new_status_display': kegiatan.get_status_display(),
+            'new_status_class': kegiatan.status
+        })
+
+    else:
+        return JsonResponse({'status': 'error', 'message': 'Anda tidak memiliki izin untuk mengubah status ini.'}, status=403)
+
+
+@login_required
 def get_kegiatan_detail_json(request, pk):
     """
     Mengembalikan detail lengkap kegiatan dalam format JSON.
     """
     # Gunakan select_related untuk mengambil data evaluasi terkait dalam satu query
-    kegiatan = get_object_or_404(ProgramCSR.objects.select_related('evaluasi').prefetch_related('dokumen'), pk=pk)
+    kegiatan = get_object_or_404(ProgramCSR.objects.select_related('evaluasi').prefetch_related('dokumen', 'karyawan'), pk=pk)
     
     dokumen_list = [{'id': doc.id, 'name': os.path.basename(doc.file.name), 'url': doc.file.url} for doc in kegiatan.dokumen.all()]
     gallery_list = [{'id': img.id, 'url': img.image.url, 'name': os.path.basename(img.image.name), 'is_utama': img.is_utama} for img in kegiatan.foto.all()]
@@ -350,6 +613,12 @@ def get_kegiatan_detail_json(request, pk):
             'skor': kegiatan.evaluasi.skor,
             'catatan': kegiatan.evaluasi.catatan,
         }
+
+    # Ambil ID karyawan pertama yang terkait (untuk logika 'is_owner' di JS)
+    karyawan_id = kegiatan.karyawan.first().id if kegiatan.karyawan.exists() else None
+    # Ambil nama tim dari karyawan yang terkait
+    karyawan_obj = kegiatan.karyawan.first()
+    team_display = karyawan_obj.get_team_display() if karyawan_obj else 'N/A'
 
     data = {
         'pk': kegiatan.pk,
@@ -365,14 +634,24 @@ def get_kegiatan_detail_json(request, pk):
         'dokumen': dokumen_list,
         'gallery': gallery_list,
         'evaluasi': evaluasi_data, # Tambahkan data evaluasi ke JSON
+        'karyawan_id': karyawan_id,
+        'team_display': team_display, # Tambahkan nama tim ke JSON
     }
     return JsonResponse(data)
 
+@login_required
 def delete_kegiatan_view(request, pk):
     """
     View untuk menghapus kegiatan.
     """
     kegiatan = get_object_or_404(ProgramCSR, pk=pk)
+    user = request.user
+
+    # Hanya Admin yang bisa menghapus
+    if user.role != 'ADMIN':
+        messages.error(request, "Anda tidak memiliki izin untuk menghapus kegiatan.")
+        return redirect('core:list_kegiatan')
+
     if request.method == 'POST':
         kegiatan.delete()
         return redirect('core:list_kegiatan')

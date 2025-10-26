@@ -20,26 +20,30 @@
 
     <!-- Stats Cards -->
     <section class="stats">
-        <div class="card blue">
-            <div class="card-content">
-                <h3>Total Kegiatan</h3>
-                <p>{{ total_kegiatan }}</p>
-                <small>Tahun ini</small>
+        <a href="{% url 'core:list_kegiatan' %}" class="card-link">
+            <div class="card blue">
+                <div class="card-content">
+                    <h3>Total Kegiatan</h3>
+                    <p>{{ total_kegiatan }}</p>
+                    <small>Tahun ini</small>
+                </div>
+                <div class="card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                </div>
             </div>
-            <div class="card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </a>
+        <a href="{% url 'core:list_kegiatan' %}?status=completed" class="card-link">
+            <div class="card green">
+                <div class="card-content">
+                    <h3>Kegiatan Selesai</h3>
+                    <p>{{ kegiatan_selesai }}</p>
+                    <small>Tingkat penyelesaian: {{ tingkat_penyelesaian|floatformat:0 }}%</small>
+                </div>
+                <div class="card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                </div>
             </div>
-        </div>
-        <div class="card green">
-            <div class="card-content">
-                <h3>Kegiatan Selesai</h3>
-                <p>{{ kegiatan_selesai }}</p>
-                <small>Tingkat penyelesaian: {{ tingkat_penyelesaian|floatformat:0 }}%</small>
-            </div>
-            <div class="card-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-            </div>
-        </div>
+        </a>
         <div class="card yellow">
             <div class="card-content">
                 <h3>Total Anggaran</h3>

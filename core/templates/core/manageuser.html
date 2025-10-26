@@ -31,7 +31,8 @@
         <!-- Form Tambah User -->
         <div class="add-user-form">
             <h3>Tambah Pengguna Baru</h3>
-            <form class="horizontal-form">
+            <form class="horizontal-form" method="POST" action="{% url 'core:manage_user' %}">
+                {% csrf_token %}
                 <div class="form-row">
                     <div class="form-group">
                         <label for="nama">Nama Lengkap</label>
@@ -42,19 +43,63 @@
                         <input type="email" id="email" name="email" placeholder="contoh@pertamina.com" required>
                     </div>
                     <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Password default" required>
+                    </div>
+                    <div class="form-group">
                         <label for="role">Role</label>
-                        <select id="role" name="role" required>
+                        <select id="role" name="role" required onchange="toggleTeamAndSupervisorFields()">
                             <option value="">Pilih Role</option>
-                            <option value="CSR">CSR Staff</option>
-                            <option value="SUP">Supervisor</option>
-                            <option value="HEAD">Head CSR</option>
-                            <option value="ADMIN">Admin</option>
+                            <option value="CSR">CSR Staff</option> <!-- Sesuai dengan User model ('CSR') -->
+                            <option value="SUP">Supervisor</option> <!-- Sesuai dengan User model ('SUP') -->
+                            <option value="HEAD">Head CSR</option> <!-- Sesuai dengan User model ('HEAD') -->
+                            <option value="ADMIN">Admin</option> <!-- Sesuai dengan User model ('ADMIN') -->
+                        </select>
+                    </div>
+                    <!-- Dropdown untuk Tim, awalnya tersembunyi -->
+                    <div class="form-group" id="team-field" style="display: none;">
+                        <label for="team">Tim</label>
+                        <select id="team" name="team">
+                            <option value="">Pilih Tim</option>
+                            {% for value, display in team_choices %}
+                                <option value="{{ value }}">{{ display }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <!-- Dropdown untuk Supervisor, awalnya tersembunyi -->
+                    <div class="form-group" id="supervisor-field" style="display: none;">
+                        <label for="supervisor">Pilih Supervisor</label>
+                        <select id="supervisor" name="supervisor">
+                            <option value="">Pilih Supervisor (Opsional)</option>
+                            {% for sup in supervisors %}
+                                <option value="{{ sup.pk }}">{{ sup.get_full_name|default:sup.username }} (Tim {{ sup.team }})</option>
+                            {% endfor %}
                         </select>
                     </div>
                 </div>
                 <button type="submit">Tambah User</button>
             </form>
         </div>
+
+        <script>
+            function toggleTeamAndSupervisorFields() {
+                const roleSelect = document.getElementById('role');
+                const teamField = document.getElementById('team-field');
+                const supervisorField = document.getElementById('supervisor-field');
+                const selectedRole = roleSelect.value;
+
+                // Tampilkan field Tim jika role adalah CSR atau Supervisor
+                if (selectedRole === 'CSR' || selectedRole === 'SUP') {
+                    teamField.style.display = 'flex';
+                } else {
+                    teamField.style.display = 'none';
+                }
+
+                // Tampilkan field Supervisor hanya jika role adalah CSR
+                supervisorField.style.display = (selectedRole === 'CSR') ? 'flex' : 'none';
+            }
+            document.addEventListener('DOMContentLoaded', toggleTeamAndSupervisorFields);
+        </script>
 
         <!-- Daftar User -->
         <div class="user-list">
@@ -63,9 +108,12 @@
                 {% if users %}
                     {% for user in users %}
                     <div class="user-card">
-                        <p class="user-name">{{ user.nama }}</p>
+                        <p class="user-name">{{ user.get_full_name|default:user.username }}</p>
                         <p class="user-email">{{ user.email }}</p>
-                        <p class="role {{ user.role_code }}">{{ user.role }}</p>
+                        <p class="user-team">
+                            {% if user.team %}Tim {{ user.get_team_display }}{% else %}-{% endif %}
+                        </p>
+                        <p class="role {{ user.role|lower }}">{{ user.get_role_display }}</p>
                         <div class="user-actions">
                             <span class="edit" title="Edit User"><ion-icon name="create-outline"></ion-icon></span>
                             <span class="delete" title="Hapus User"><ion-icon name="trash-outline"></ion-icon></span>
