@@ -6,6 +6,10 @@ db.sqlite3
 venv/
 env/
 
+# Media files
+# File yang diunggah oleh pengguna (gambar, dokumen, dll.)
+media/
+
 # Python cache files
 # Dibuat otomatis oleh Python, tidak perlu di-push
 __pycache__/

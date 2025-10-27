@@ -52,8 +52,9 @@ class ProgramCSR(models.Model):
         ('unmarked', 'Unmarked'),
     ]
 
+    penanggung_jawab = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='penanggung_jawab_kegiatan')
     nama_kegiatan = models.CharField(max_length=255)
-    karyawan = models.ManyToManyField(User, related_name="programs", limit_choices_to={'role': 'CSR'})
+    karyawan = models.ManyToManyField(User, related_name="programs", blank=True, help_text="Semua staf yang terlibat, termasuk penanggung jawab.")
     tanggal = models.DateField()
     lokasi = models.CharField(max_length=200)
     kategori = models.CharField(max_length=50, choices=KATEGORI_CHOICES)

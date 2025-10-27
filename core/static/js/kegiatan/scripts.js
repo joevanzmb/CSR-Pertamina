@@ -113,6 +113,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     galleryHTML = ''; // Tidak ada gambar
                 }
 
+                // Buat daftar tim pelaksana
+                let staffHTML = '';
+                if (data.penanggung_jawab) {
+                    staffHTML += `<li>${data.penanggung_jawab.nama} <span class="pj-badge">Penanggung Jawab</span></li>`;
+                }
+                if (data.karyawan_list && data.karyawan_list.length > 0) {
+                    data.karyawan_list.forEach(staff => {
+                        // Hanya tampilkan jika bukan penanggung jawab (untuk menghindari duplikasi)
+                        if (!data.penanggung_jawab || staff.id !== data.penanggung_jawab.id) {
+                            staffHTML += `<li>${staff.nama}</li>`;
+                        }
+                    });
+                }
+                const timPelaksanaHTML = `
+                    <div class="detail-section staff-section">
+                        <h4>Tim Pelaksana</h4>
+                        <ul class="staff-list">${staffHTML}</ul>
+                    </div>
+                `;
+
                 // Buat konten HTML untuk panel detail
                 const detailHTML = `
                     ${galleryHTML}
@@ -140,6 +160,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         </div>
                     ` : ''}
 
+                    ${timPelaksanaHTML}
+
                     <div class="detail-section">
                         <h4>Detail Kegiatan</h4>
                         <ul class="detail-list">
@@ -159,7 +181,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     ${(() => {
                         // Ambil role user dari template (perlu ditambahkan di base.html)
                         const userRole = document.body.dataset.userRole;
-                        const isOwner = document.body.dataset.userId == data.karyawan_id;
+                        const isOwner = data.karyawan_ids.includes(parseInt(document.body.dataset.userId));
 
                         let actionsHTML = '';
                         // Tombol Edit: Hanya untuk Admin atau Pemilik CSR jika status 'pending'
@@ -189,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 </form>`;
                         }
                         // Tombol Tandai Selesai: Untuk Pemilik CSR atau Supervisor tim jika status 'in_progress'
-                        const isTeamSupervisor = (userRole === 'SUP' && data.karyawan_id && document.querySelector(`.kegiatan-item[data-pk="${data.pk}"]`));
+                        const isTeamSupervisor = (userRole === 'SUP' && data.karyawan_ids.length > 0 && document.querySelector(`.kegiatan-item[data-pk="${data.pk}"]`));
                         if ((userRole === 'CSR' && isOwner && data.status_class === 'in_progress') || (isTeamSupervisor && data.status_class === 'in_progress')) {
                             actionsHTML += `
                                 <form action="/app/kegiatan/${data.pk}/update-status/" method="POST" class="action-form status-update-form">
@@ -289,10 +311,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         listStatusBadge.className = `status-badge ${result.new_status_class}`;
                         activeItem.dataset.status = result.new_status_class; // Update data-status
 
-                        // Re-fetch detail untuk memperbarui panel dan tombol aksi
-                        // Ini adalah cara paling andal untuk memastikan panel sepenuhnya up-to-date
-                        activeItem.click();
                     }
+                    await fetchAndRenderDetails(kegiatanPk);
                 } else {
                     alert('Error: ' + result.message);
                 }
@@ -302,6 +322,22 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     });
+
+    // Fungsi terpisah untuk mengambil dan merender detail
+    async function fetchAndRenderDetails(pk) {
+        try {
+            const response = await fetch(`/app/kegiatan/${pk}/detail/`);
+            if (!response.ok) throw new Error('Gagal mengambil data detail terbaru.');
+            const data = await response.json();
+
+            // Panggil fungsi yang merender panel detail dengan data baru
+            renderDetailPanel(data);
+
+        } catch (error) {
+            console.error('Error re-fetching details:', error);
+            detailContent.innerHTML = `<p class="detail-placeholder">Gagal memuat ulang detail kegiatan.</p>`;
+        }
+    }
 
     // --- Logika untuk Modal Edit Kegiatan ---
     if (editKegiatanModal && closeEditModal) {
@@ -365,6 +401,10 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById('edit-deskripsi').value = data.deskripsi;
         document.getElementById('edit-anggaran').value = data.anggaran.replace(/[^0-9]/g, '');
         document.getElementById('edit-status').value = data.status_class;
+
+        // Setup staff selector untuk modal edit
+        setupStaffSelector('edit', data.karyawan_list || [], data.penanggung_jawab);
+        // Atur action form dan tampilkan modal
 
         // Tampilkan daftar gambar yang ada dengan opsi hapus dan set sebagai utama
         const galleryListContainer = document.getElementById('gallery-edit-list');
@@ -436,9 +476,6 @@ document.addEventListener("DOMContentLoaded", function () {
             dokumenListContainer.innerHTML = '<span class="no-dokumen-placeholder">Tidak ada dokumen terlampir.</span>';
         }
 
-
-
-        // Atur action form dan tampilkan modal
         editKegiatanForm.action = `/app/kegiatan/${data.pk}/edit/`;
         editKegiatanModal.style.display = 'block';
     }
@@ -446,6 +483,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // --- Logika untuk Modal Tambah Kegiatan --- (pastikan elemen modal ada di HTML)
     if (addKegiatanBtn && addKegiatanModal && closeModal) {
         // Buka modal saat tombol 'Tambah Kegiatan' diklik
+        const currentUser = { id: parseInt(document.body.dataset.userId), name: document.body.dataset.userName };
         addKegiatanBtn.onclick = function () {
             addKegiatanModal.style.display = "block";
         }
@@ -453,6 +491,10 @@ document.addEventListener("DOMContentLoaded", function () {
         // Tutup modal saat tombol 'x' diklik
         closeModal.onclick = function () {
             addKegiatanModal.style.display = "none";
+        }
+        addKegiatanBtn.onclick = function () {
+            setupStaffSelector('add', [currentUser], currentUser); // Otomatis tambahkan user saat ini sebagai PJ
+            addKegiatanModal.style.display = "block";
         }
     }
 
@@ -477,6 +519,147 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
     applyUrlFilter(); // Jalankan fungsi saat DOM siap
+
+    // Script untuk preview gambar di modal tambah
+    document.getElementById('gallery_images').addEventListener('change', function (event) {
+        const previewContainer = document.getElementById('image-previews');
+        const choiceContainer = document.getElementById('gambar-utama-choice-container');
+        previewContainer.innerHTML = '';
+
+        const files = event.target.files;
+        if (files.length > 0) {
+            choiceContainer.style.display = 'block';
+            Array.from(files).forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    item.innerHTML = `
+        <img src="${e.target.result}" alt="preview">
+            <label class="delete-checkbox-label">
+                <input type="radio" name="gambar_utama_choice" value="${index}" ${index === 0 ? 'checked' : ''}> Jadikan Utama
+            </label>
+            `;
+                    previewContainer.appendChild(item);
+                }
+                reader.readAsDataURL(file);
+            });
+        } else {
+            choiceContainer.style.display = 'none';
+        }
+    });
+
+    // Script untuk preview gambar baru di modal edit
+    document.getElementById('gallery_images_new').addEventListener('change', function (event) {
+        const previewContainer = document.getElementById('new-image-previews');
+        const choiceContainer = document.getElementById('new-image-previews-container');
+        previewContainer.innerHTML = '';
+
+        const files = event.target.files;
+        if (files.length > 0) {
+            choiceContainer.style.display = 'block';
+            Array.from(files).forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const item = document.createElement('div');
+                    item.className = 'gallery-item';
+                    item.innerHTML = `
+            <img src="${e.target.result}" alt="preview">
+                <label class="delete-checkbox-label">
+                    <input type="radio" name="gambar_utama_choice_new" value="${index}"> Jadikan Utama
+                </label>
+                `;
+                    previewContainer.appendChild(item);
+                }
+                reader.readAsDataURL(file);
+            });
+        } else {
+            choiceContainer.style.display = 'none';
+        }
+    });
+
+    // --- Logika untuk Staff Selector ---
+    function setupStaffSelector(mode, initialStaff = [], penanggungJawab = null) {
+        const searchInput = document.getElementById(mode === 'edit' ? 'edit-staff-search-input' : 'staff-search-input');
+        const searchResults = document.getElementById(mode === 'edit' ? 'edit-staff-search-results' : 'staff-search-results');
+        const selectedContainer = document.getElementById(mode === 'edit' ? 'edit-selected-staff-container' : 'selected-staff-container');
+        const form = searchInput.closest('form');
+
+        // Clear previous state
+        selectedContainer.innerHTML = '';
+        form.querySelectorAll('input[name="karyawan"]').forEach(input => input.remove());
+
+        let selectedStaffIds = new Set(initialStaff.map(s => s.id));
+
+        function renderSelected() {
+            selectedContainer.innerHTML = '';
+            // Hapus input hidden lama
+            form.querySelectorAll('input[name="karyawan"]').forEach(input => input.remove());
+
+            selectedStaffIds.forEach(staffId => {
+                const staff = allStaff.find(s => s.id === staffId) || initialStaff.find(s => s.id === staffId);
+                if (!staff) return;
+
+                const isPJ = penanggungJawab && staff.id === penanggungJawab.id;
+                const chip = document.createElement('div');
+                chip.className = `selected-item-chip ${isPJ ? 'is-pj' : ''}`;
+                chip.textContent = staff.name + (isPJ ? ' (PJ)' : '');
+
+                if (!isPJ) { // PJ tidak bisa dihapus
+                    const removeBtn = document.createElement('span');
+                    removeBtn.className = 'remove-staff-btn';
+                    removeBtn.innerHTML = '&times;';
+                    removeBtn.onclick = () => {
+                        selectedStaffIds.delete(staff.id);
+                        renderSelected();
+                    };
+                    chip.appendChild(removeBtn);
+                }
+
+                selectedContainer.appendChild(chip);
+
+                // Tambahkan input hidden untuk form submission
+                const hiddenInput = document.createElement('input');
+                hiddenInput.type = 'hidden';
+                hiddenInput.name = 'karyawan';
+                hiddenInput.value = staff.id;
+                form.appendChild(hiddenInput);
+            });
+        }
+
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            searchResults.innerHTML = '';
+            if (query.length < 1) {
+                searchResults.style.display = 'none';
+                return;
+            }
+
+            const filteredStaff = allStaff.filter(staff =>
+                staff.name.toLowerCase().includes(query) && !selectedStaffIds.has(staff.id)
+            );
+
+            if (filteredStaff.length > 0) {
+                filteredStaff.forEach(staff => {
+                    const div = document.createElement('div');
+                    div.textContent = staff.name;
+                    div.onclick = () => {
+                        selectedStaffIds.add(staff.id);
+                        searchInput.value = '';
+                        searchResults.style.display = 'none';
+                        renderSelected();
+                    };
+                    searchResults.appendChild(div);
+                });
+                searchResults.style.display = 'block';
+            } else {
+                searchResults.style.display = 'none';
+            }
+        });
+
+        // Render initial state
+        renderSelected();
+    }
 });
 
 // --- Fungsi untuk Slider Galeri ---
@@ -500,62 +683,3 @@ function showSlides(n) {
 
     slides[slideIndex - 1].style.display = "block";
 }
-
-
-// Script untuk preview gambar di modal tambah
-document.getElementById('gallery_images').addEventListener('change', function (event) {
-    const previewContainer = document.getElementById('image-previews');
-    const choiceContainer = document.getElementById('gambar-utama-choice-container');
-    previewContainer.innerHTML = '';
-
-    const files = event.target.files;
-    if (files.length > 0) {
-        choiceContainer.style.display = 'block';
-        Array.from(files).forEach((file, index) => {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const item = document.createElement('div');
-                item.className = 'gallery-item';
-                item.innerHTML = `
-    <img src="${e.target.result}" alt="preview">
-        <label class="delete-checkbox-label">
-            <input type="radio" name="gambar_utama_choice" value="${index}" ${index === 0 ? 'checked' : ''}> Jadikan Utama
-        </label>
-        `;
-                previewContainer.appendChild(item);
-            }
-            reader.readAsDataURL(file);
-        });
-    } else {
-        choiceContainer.style.display = 'none';
-    }
-});
-
-// Script untuk preview gambar baru di modal edit
-document.getElementById('gallery_images_new').addEventListener('change', function (event) {
-    const previewContainer = document.getElementById('new-image-previews');
-    const choiceContainer = document.getElementById('new-image-previews-container');
-    previewContainer.innerHTML = '';
-
-    const files = event.target.files;
-    if (files.length > 0) {
-        choiceContainer.style.display = 'block';
-        Array.from(files).forEach((file, index) => {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const item = document.createElement('div');
-                item.className = 'gallery-item';
-                item.innerHTML = `
-        <img src="${e.target.result}" alt="preview">
-            <label class="delete-checkbox-label">
-                <input type="radio" name="gambar_utama_choice_new" value="${index}"> Jadikan Utama
-            </label>
-            `;
-                previewContainer.appendChild(item);
-            }
-            reader.readAsDataURL(file);
-        });
-    } else {
-        choiceContainer.style.display = 'none';
-    }
-});

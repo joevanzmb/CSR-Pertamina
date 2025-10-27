@@ -643,6 +643,20 @@ header {
     min-width: 0;
 }
 
+.detail-content .staff-list li:last-child {
+    border-bottom: none;
+}
+
+.detail-content .staff-list .pj-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background-color: #fef3c7;
+    color: #92400e;
+    padding: 3px 8px;
+    border-radius: 12px;
+    min-width: 0;
+}
+
 .detail-actions {
     display: flex;
     gap: 12px;
@@ -903,6 +917,88 @@ form textarea {
     height: 100px;
     /* Area deskripsi lebih besar */
     resize: vertical;
+}
+
+/* --- Staff Selector Component --- */
+.staff-selector-container {
+    position: relative;
+}
+
+.search-results {
+    display: none;
+    /* Sembunyi by default */
+    position: absolute;
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-results div {
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.search-results div:hover {
+    background-color: #f0f7ff;
+}
+
+.selected-items-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    min-height: 40px;
+    background-color: #f9fafb;
+}
+
+.selected-item-chip {
+    display: flex;
+    align-items: center;
+    background-color: #eef2ff;
+    color: #4338ca;
+    padding: 4px 8px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.selected-item-chip.is-pj {
+    background-color: #fef9c3;
+    /* Kuning untuk PJ */
+    color: #854d0e;
+}
+
+.remove-staff-btn {
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #9333ea;
+}
+
+.remove-staff-btn:hover {
+    color: #7e22ce;
+}
+
+/* --- End of Staff Selector --- */
+
+/* Perbaikan untuk dropdown multi-pilih */
+form select[multiple] {
+    height: auto;
+    /* Hapus tinggi tetap */
+    min-height: 120px;
+    /* Beri tinggi minimal agar terlihat beberapa opsi */
+    padding: 10px;
+    /* Sesuaikan padding agar terlihat rapi */
 }
 
 form button {

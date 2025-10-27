@@ -88,9 +88,11 @@ def list_kegiatan_view(request):
         deskripsi = request.POST.get('deskripsi')
         anggaran = request.POST.get('anggaran')
 
+        karyawan_ids = request.POST.getlist('karyawan') # Ambil daftar ID karyawan
         # Buat objek ProgramCSR baru
         new_program = ProgramCSR(
             nama_kegiatan=nama,
+            penanggung_jawab=request.user, # Tetapkan user sebagai penanggung jawab
             tanggal=tanggal,
             lokasi=lokasi,
             kategori=kategori,
@@ -99,7 +101,13 @@ def list_kegiatan_view(request):
             status='pending'  # Status default saat kegiatan baru dibuat
         )
         new_program.save()
-        new_program.karyawan.add(request.user) # Tambahkan user yang membuat ke field karyawan
+
+        # Tambahkan user yang membuat ke daftar jika belum ada
+        if str(request.user.id) not in karyawan_ids:
+            karyawan_ids.append(str(request.user.id))
+
+        # Set karyawan yang terlibat dalam kegiatan
+        new_program.karyawan.set(karyawan_ids)
 
         # Simpan gambar galeri
         gambar_utama_index = request.POST.get('gambar_utama_choice')
@@ -116,25 +124,29 @@ def list_kegiatan_view(request):
 
     # Jika metodenya GET, tampilkan daftar kegiatan
     user = request.user
-    kegiatan_list = ProgramCSR.objects.all() # Default untuk Admin & Head CSR
+    kegiatan_list = ProgramCSR.objects.prefetch_related('foto', 'karyawan') # Default untuk Admin & Head CSR
 
     # Filter data berdasarkan role untuk halaman daftar kegiatan
     if user.role == 'CSR':
         # Hanya kegiatan yang dibuat oleh user ini
-        kegiatan_list = ProgramCSR.objects.filter(karyawan=user)
+        kegiatan_list = ProgramCSR.objects.filter(karyawan=user).prefetch_related('foto', 'karyawan')
     elif user.role == 'SUP': # Supervisor
         # Supervisor melihat semua kegiatan dari timnya
         team_csr_users = user.team_members.all()
-        kegiatan_list = ProgramCSR.objects.filter(karyawan__in=team_csr_users)
+        kegiatan_list = ProgramCSR.objects.filter(karyawan__in=team_csr_users).prefetch_related('foto', 'karyawan')
     elif user.role == 'HEAD': # Head CSR
         # Head CSR melihat semua kegiatan yang tidak lagi berstatus 'pending'.
         kegiatan_list = ProgramCSR.objects.exclude(status='pending')
+
+    # Ambil daftar semua user dengan role CSR untuk dropdown
+    csr_staff_list = User.objects.filter(role='CSR').order_by('first_name')
 
     kegiatan_list = kegiatan_list.order_by('-tanggal')
     context = {
         'kegiatan_list': kegiatan_list,
         # Kirim TEAM_CHOICES ke template untuk dropdown filter
-        'team_choices': TEAM_CHOICES 
+        'team_choices': TEAM_CHOICES,
+        'csr_staff_list': csr_staff_list, # Kirim daftar staf ke template
     }
     return render(request, 'core/listkegiatan.html', context)
 
@@ -450,6 +462,10 @@ def edit_kegiatan_view(request, pk):
         kegiatan.anggaran = request.POST.get('anggaran')
         kegiatan.status = request.POST.get('status')
 
+        # Update karyawan yang terlibat
+        karyawan_ids = request.POST.getlist('karyawan')
+        kegiatan.karyawan.set(karyawan_ids)
+
         # Logika untuk menghapus gambar yang ada
         gambar_to_delete_ids = request.POST.getlist('hapus_gambar')
         if gambar_to_delete_ids:
@@ -528,7 +544,11 @@ def update_kegiatan_status_view(request, pk):
     View khusus untuk mengubah status kegiatan (Approve oleh Head, Complete oleh CSR).
     """
     if request.method != 'POST':
-        return redirect('core:list_kegiatan')
+        # Jika bukan POST, kembalikan error JSON karena frontend mengharapkan JSON
+        return JsonResponse({
+            'status': 'error',
+            'message': 'Metode tidak diizinkan. Harap gunakan POST.'
+        }, status=405)
 
     kegiatan = get_object_or_404(ProgramCSR.objects.prefetch_related('karyawan'), pk=pk)
     user = request.user
@@ -537,8 +557,8 @@ def update_kegiatan_status_view(request, pk):
     # Logika persetujuan oleh Supervisor
     if user.role == 'SUP' and kegiatan.status == 'pending' and new_status == 'approved_by_spv':
         # Pastikan supervisor ini adalah atasan dari pembuat kegiatan
-        pembuat_kegiatan = kegiatan.karyawan.first()
-        if pembuat_kegiatan and pembuat_kegiatan.supervisor == user:
+        penanggung_jawab = kegiatan.penanggung_jawab
+        if penanggung_jawab and penanggung_jawab.supervisor == user:
             kegiatan.status = 'approved_by_spv'
             kegiatan.save()
             return JsonResponse({
@@ -563,10 +583,10 @@ def update_kegiatan_status_view(request, pk):
     
     # Logika penyelesaian oleh CSR Staff atau Supervisor
     elif kegiatan.status == 'in_progress' and new_status == 'completed':
-        pembuat_kegiatan = kegiatan.karyawan.first()
+        penanggung_jawab = kegiatan.penanggung_jawab
         can_complete = (
             (user.role == 'CSR' and user in kegiatan.karyawan.all()) or
-            (user.role == 'SUP' and pembuat_kegiatan and pembuat_kegiatan.supervisor == user)
+            (user.role == 'SUP' and penanggung_jawab and penanggung_jawab.supervisor == user)
         )
         if not can_complete:
             return JsonResponse({'status': 'error', 'message': 'Anda tidak memiliki izin untuk menyelesaikan kegiatan ini.'}, status=403)
@@ -614,9 +634,13 @@ def get_kegiatan_detail_json(request, pk):
             'catatan': kegiatan.evaluasi.catatan,
         }
 
-    # Ambil ID karyawan pertama yang terkait (untuk logika 'is_owner' di JS)
-    karyawan_id = kegiatan.karyawan.first().id if kegiatan.karyawan.exists() else None
+    # Ambil semua ID karyawan yang terkait
+    karyawan_ids = list(kegiatan.karyawan.values_list('id', flat=True))
     # Ambil nama tim dari karyawan yang terkait
+    # Ambil daftar lengkap karyawan yang terlibat
+    karyawan_list = [{'id': k.id, 'nama': k.get_full_name() or k.username} for k in kegiatan.karyawan.all()]
+    penanggung_jawab_data = {'id': kegiatan.penanggung_jawab.id, 'nama': kegiatan.penanggung_jawab.get_full_name() or kegiatan.penanggung_jawab.username} if kegiatan.penanggung_jawab else None
+
     karyawan_obj = kegiatan.karyawan.first()
     team_display = karyawan_obj.get_team_display() if karyawan_obj else 'N/A'
 
@@ -634,7 +658,9 @@ def get_kegiatan_detail_json(request, pk):
         'dokumen': dokumen_list,
         'gallery': gallery_list,
         'evaluasi': evaluasi_data, # Tambahkan data evaluasi ke JSON
-        'karyawan_id': karyawan_id,
+        'karyawan_ids': karyawan_ids, # Mengirim semua ID karyawan
+        'karyawan_list': karyawan_list,
+        'penanggung_jawab': penanggung_jawab_data,
         'team_display': team_display, # Tambahkan nama tim ke JSON
     }
     return JsonResponse(data)

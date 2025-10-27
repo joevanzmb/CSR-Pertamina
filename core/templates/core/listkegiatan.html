@@ -17,6 +17,10 @@
             transition: 0.6s ease; border-radius: 0 3px 3px 0; user-select: none; background-color: rgba(0,0,0,0.5);
         }
         .gallery-slider .next { right: 0; border-radius: 3px 0 0 3px; }
+        .staff-list { list-style: none; padding-left: 0; }
+        .staff-list li { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+        .staff-list .pj-badge { font-size: 10px; font-weight: 600; background-color: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 10px; }
+        .staff-list .staff-avatar { width: 24px; height: 24px; border-radius: 50%; background-color: #e0e0e0; display: inline-block; text-align: center; line-height: 24px; font-weight: bold; color: #555; }
     </style>
 {% endblock %}
 
@@ -202,6 +206,16 @@
                 <label for="anggaran">Anggaran (Rp)</label>
                 <input type="number" id="anggaran" name="anggaran" required>
             </div>
+            <div class="form-group full-width">
+                <label for="karyawan">Pilih Staf Terlibat</label>
+                <div class="staff-selector-container">
+                    <input type="text" id="staff-search-input" placeholder="Cari nama staf...">
+                    <div id="staff-search-results" class="search-results"></div>
+                    <div id="selected-staff-container" class="selected-items-container">
+                        <!-- Staf yang dipilih akan muncul di sini -->
+                    </div>
+                </div>
+            </div>
             <div class="form-group">
                 <label for="gallery_images">Galeri Gambar</label>
                 <input type="file" id="gallery_images" name="gallery_images" accept="image/*" multiple>
@@ -210,6 +224,10 @@
             <div class="form-group full-width" id="gambar-utama-choice-container" style="display: none;">
                 <label>Pilih Gambar Utama</label>
                 <div id="image-previews" class="gallery-edit-container"></div>
+            </div>
+            <div class="form-group full-width">
+                <label for="dokumen">Lampirkan Dokumen</label>
+                <input type="file" id="dokumen" name="dokumen" multiple>
             </div>
             <button type="submit" class="save-btn">Simpan Kegiatan</button>
         </form>
@@ -269,6 +287,16 @@
                 {# Placeholder untuk menjaga layout grid #}
             </div>
             <div class="form-group full-width">
+                <label for="edit-karyawan">Pilih Staf Terlibat</label>
+                <div class="staff-selector-container">
+                    <input type="text" id="edit-staff-search-input" placeholder="Cari nama staf...">
+                    <div id="edit-staff-search-results" class="search-results"></div>
+                    <div id="edit-selected-staff-container" class="selected-items-container">
+                        <!-- Staf yang dipilih akan muncul di sini -->
+                    </div>
+                </div>
+            </div>
+            <div class="form-group full-width">
                 <label>Galeri Gambar</label>
                 <div id="gallery-edit-list" class="gallery-edit-container">
                     <!-- Akan diisi oleh JavaScript -->
@@ -293,8 +321,6 @@
                 <label for="dokumen-baru">Tambah Dokumen Baru</label>
                 <input type="file" id="dokumen-baru" name="dokumen_baru" multiple>
             </div>
-
-
             <button type="submit" class="save-btn">Simpan Perubahan</button>
         </form>
     </div>
@@ -302,6 +328,12 @@
 {% endblock %}
 
 {% block extra_js %}
+    <script>
+        // Mengirim daftar staf dari Django ke JavaScript
+        const allStaff = [
+            {% for staff in csr_staff_list %}{ id: {{ staff.pk }}, name: "{{ staff.get_full_name|default:staff.username }}" },{% endfor %}
+        ];
+    </script>
     <script src="{% static 'js/kegiatan/scripts.js' %}"></script>
     
 {% endblock %}
