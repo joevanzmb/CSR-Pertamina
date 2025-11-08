@@ -5,10 +5,9 @@
 {% block title %}Evaluasi Outcome - CSR Manager{% endblock %}
 
 {% block extra_head %}
-    <link rel="stylesheet" href="{% static 'css/evaloutcome/styles.css' %}">
-    {# Icon library #}
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<link rel="stylesheet" href="{% static 'css/evaloutcome/styles.css' %}">
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 {% endblock %}
 
 {% block content %}
@@ -29,7 +28,6 @@
         {% for eval in evaluations %}
         <div class="card-wrapper">
             <div class="eval-card">
-                <!-- Kolom Kiri: Meta Info -->
                 <div class="card-meta">
                     <div class="meta-top-row">
                         <div class="meta-item">
@@ -46,22 +44,24 @@
                             <span class="program-label">{{ eval.get_kategori_display }}</span>
                         </div>
                     </div>
+
                     <div class="outcome-rating">
                         <span class="rating-label">Outcome Rating</span>
-                        {% if eval.evaluasi and eval.evaluasi.skor %}
+                        {% if eval.evaluasi.exists %}
+                            {% for e in eval.evaluasi.all %}
                             <div class="rating-display">
                                 <div class="star-rating">
-                                    {% for i in "12345" %}{% if forloop.counter <= eval.evaluasi.skor %}★{% else %}☆{% endif %}{% endfor %}
+                                    {% for i in "12345" %}{% if forloop.counter <= e.skor %}★{% else %}☆{% endif %}{% endfor %}
                                 </div>
-                                <span class="rating-text">Rating Given : {{ eval.evaluasi.skor }}/5 star</span>
+                                <span class="rating-text">{{ e.evaluator.role }}: {{ e.skor }}/5 star</span>
                             </div>
+                            {% endfor %}
                         {% else %}
                             <div class="star-rating not-rated">Belum dinilai</div>
                         {% endif %}
                     </div>
                 </div>
 
-                <!-- Kolom Kanan: Konten Utama -->
                 <div class="card-main-content">
                     <div class="project-info">
                         <p class="card-date">{{ eval.tanggal|date:"d M Y" }}</p>
@@ -84,40 +84,32 @@
                         </div>
                     </div>
 
-                    {% comment %} Tombol evaluasi / detail {% endcomment %}
-                    {% if eval.evaluasi %}
-                        <!-- Sudah dievaluasi -->
-                        <button class="eval-card-button" onclick="toggleDrawer(this)" data-has-evaluation="true">
-                            Lihat Detail
-                        </button>
-                    {% elif request.user.role in 'ADMIN HEAD SUP CSR' %}
-                        <!-- Belum dievaluasi, user punya izin -->
+                    {% if request.user.role == 'HEAD' and not eval.has_evaluated %}
                         <button class="eval-card-button" onclick="toggleDrawer(this)" data-has-evaluation="false">
                             Evaluasi
                         </button>
                     {% else %}
-                        <!-- Tidak punya izin -->
-                        <button class="eval-card-button disabled" disabled>
+                        <button class="eval-card-button" onclick="toggleDrawer(this)" data-has-evaluation="staff">
                             Lihat Detail
                         </button>
                     {% endif %}
                 </div>
             </div>
-            <!-- Drawer Evaluasi (tersembunyi) -->
+
             <div class="evaluation-drawer">
-                <!-- Bagian untuk Menampilkan Evaluasi yang Sudah Ada -->
-                <div class="evaluation-display" {% if not eval.evaluasi %}style="display: none;"{% endif %}>
+                {% for e in eval.evaluasi.all %}
+                <div class="evaluation-display">
                     <div class="card-meta" style="background-color: transparent; padding: 0;">
-                        <h4>Catatan Evaluator</h4>
+                        <h4>Catatan Evaluator ({{ e.evaluator.role }})</h4>
                         <hr class="eval-separator">
-                        <p style="font-size: 0.9rem; color: #495057;">{{ eval.evaluasi.catatan|default:"Belum ada catatan." }}</p>
-                        {% if eval.evaluasi %}
+                        <p style="font-size: 0.9rem; color: #495057;">{{ e.catatan|default:"Belum ada catatan." }}</p>
                         <div class="evaluator-info">
-                            <span>Dievaluasi oleh <strong>{{ eval.evaluasi.evaluator.username|default:'N/A' }}</strong> pada {{ eval.evaluasi.created_at|date:"d M Y, H:i" }}</span>
+                            <span>Dievaluasi oleh <strong>{{ e.evaluator.username|default:'N/A' }}</strong> pada {{ e.created_at|date:"d M Y, H:i" }}</span>
                         </div>
+                        {% if request.user.role in 'HEAD' %}
                         <div class="evaluation-actions">
                             <button type="button" class="edit-evaluation-btn" onclick="toggleEditMode(this)">Edit Evaluasi</button>
-                            <form action="{% url 'core:delete_evaluasi' eval.evaluasi.pk %}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus evaluasi ini?');">
+                            <form action="{% url 'core:delete_evaluasi' e.pk %}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus evaluasi ini?');">
                                 {% csrf_token %}
                                 <button type="submit" class="delete-evaluation-btn">Hapus Evaluasi</button>
                             </form>
@@ -125,26 +117,27 @@
                         {% endif %}
                     </div>
                 </div>
+                {% endfor %}
 
-                <!-- Bagian Form untuk Memberi/Mengedit Evaluasi -->
-                <div class="evaluation-form" {% if eval.evaluasi %}style="display: none;"{% endif %}>
+                {% if request.user.role == 'HEAD' and not eval.has_evaluated %}
+                <div class="evaluation-form">
                     <form action="{% url 'core:save_evaluasi' %}" method="POST">
                         {% csrf_token %}
                         <input type="hidden" name="program_id" value="{{ eval.pk }}">
-                        <h4>Berikan Penilaian Anda !</h4>
+                        <h4>Berikan Penilaian Anda!</h4>
                         <div class="star-input">
-                            <input type="radio" id="star5-{{eval.pk}}" name="rating" value="5" {% if eval.evaluasi.skor == 5 %}checked{% endif %} /><label for="star5-{{eval.pk}}">★</label>
-                            <input type="radio" id="star4-{{eval.pk}}" name="rating" value="4" {% if eval.evaluasi.skor == 4 %}checked{% endif %} /><label for="star4-{{eval.pk}}">★</label>
-                            <input type="radio" id="star3-{{eval.pk}}" name="rating" value="3" {% if eval.evaluasi.skor == 3 %}checked{% endif %} /><label for="star3-{{eval.pk}}">★</label>
-                            <input type="radio" id="star2-{{eval.pk}}" name="rating" value="2" {% if eval.evaluasi.skor == 2 %}checked{% endif %} /><label for="star2-{{eval.pk}}">★</label>
-                            <input type="radio" id="star1-{{eval.pk}}" name="rating" value="1" {% if eval.evaluasi.skor == 1 %}checked{% endif %} /><label for="star1-{{eval.pk}}">★</label>
+                            {% for i in "54321" %}
+                                <input type="radio" id="star{{i}}-{{eval.pk}}" name="rating" value="{{i}}" />
+                                <label for="star{{i}}-{{eval.pk}}">★</label>
+                            {% endfor %}
                         </div>
                         <div class="comment-section">
-                            <textarea name="catatan" placeholder="Tambahkan komentar atau catatan evaluasi...">{{ eval.evaluasi.catatan|default:'' }}</textarea>
+                            <textarea name="catatan" placeholder="Tambahkan komentar atau catatan evaluasi..."></textarea>
                             <button type="submit" class="submit-evaluation-btn">Kirim Evaluasi</button>
                         </div>
                     </form>
                 </div>
+                {% endif %}
             </div>
         </div>
         {% endfor %}
@@ -153,7 +146,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/evaloutcome/scripts.js' %}">
-    
-</script>
+<script src="{% static 'js/evaloutcome/scripts.js' %}"></script>
 {% endblock %}

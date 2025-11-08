@@ -57,21 +57,12 @@
                             <option value="ADMIN">Admin</option>
                         </select>
                     </div>
-                    <div class="form-group" id="team-field-add" style="display: none;">
+                    <div class="form-group">
                         <label for="team">Tim</label>
-                        <select id="team" name="team">
-                            <option value="">Pilih Tim</option>
-                            {% for value, display in team_choices %}
-                                <option value="{{ value }}">{{ display }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="form-group" id="supervisor-field-add" style="display: none;">
-                        <label for="supervisor">Pilih Supervisor</label>
-                        <select id="supervisor" name="supervisor">
-                            <option value="">Pilih Supervisor (Opsional)</option>
-                            {% for sup in supervisors %}
-                                <option value="{{ sup.pk }}">{{ sup.get_full_name|default:sup.username }} (Tim {{ sup.team }})</option>
+                        <select id="team" name="team" class="form-control">
+                            <option value="">-- Pilih Tim --</option>
+                            {% for team in teams %}
+                                <option value="{{ team.id }}">{{ team.name }}</option>
                             {% endfor %}
                         </select>
                     </div>
@@ -116,22 +107,47 @@
                 <tbody>
                     {% for user in users %}
                     <tr>
+                        <!-- Nomor urut -->
                         <td>{{ forloop.counter }}</td>
+                    
+                        <!-- Username -->
                         <td>{{ user.username }}</td>
+                    
+                        <!-- Nama lengkap -->
                         <td>{{ user.get_full_name|default:"-" }}</td>
+                    
+                        <!-- Email -->
                         <td>{{ user.email }}</td>
+                    
+                        <!-- Tim -->
                         <td>{% if user.team %}{{ user.get_team_display }}{% else %}-{% endif %}</td>
+                    
+                        <!-- Role -->
                         <td><span class="role {{ user.role|lower }}">{{ user.get_role_display }}</span></td>
-                        <td>{% if user.role == "CSR" and user.supervisor %}{{ user.supervisor.get_full_name|default:user.supervisor.username }}{% else %}-{% endif %}</td>
+                    
+                        <!-- Supervisor (hanya untuk CSR, tampilkan full name atau username) -->
+                        <td>
+                            {% if user.role == "CSR" and user.supervisor %}
+                                {{ user.supervisor.get_full_name|default:user.supervisor.username }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    
+                        <!-- Aksi: Edit & Delete -->
                         <td>
                             {% if request.user.role in "HEAD ADMIN" or user == request.user %}
                                 <!-- Tombol Edit trigger modal -->
-                                <button type="button" class="edit btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editUserModal{{ user.id }}" title="Edit User">
+                                <button type="button" class="edit btn btn-sm btn-outline-primary"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#editUserModal{{ user.id }}"
+                                        title="Edit User">
                                     <ion-icon name="create-outline"></ion-icon>
                                 </button>
-
+                    
                                 {% if request.user.role in "HEAD ADMIN" and user != request.user %}
-                                    <form method="POST" style="display:inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus user ini?');">
+                                    <form method="POST" style="display:inline;" 
+                                          onsubmit="return confirm('Apakah Anda yakin ingin menghapus user ini?');">
                                         {% csrf_token %}
                                         <input type="hidden" name="action" value="delete">
                                         <input type="hidden" name="user_id" value="{{ user.id }}">
@@ -142,7 +158,7 @@
                                 {% endif %}
                             {% endif %}
                         </td>
-                    </tr>
+                    </tr>                    
                     {% endfor %}
                 </tbody>
             </table>

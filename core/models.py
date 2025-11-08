@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.utils import timezone
 
 TEAM_CHOICES = [
     ('A', 'Tim A'),
@@ -108,20 +109,15 @@ class Notifikasi(models.Model):
     def __str__(self):
         return f"Notif untuk {self.penerima.username}: {self.pesan[:30]}"
 
+from django.utils import timezone
 
 class EvaluasiOutcome(models.Model):
-    program = models.OneToOneField(ProgramCSR, on_delete=models.CASCADE, related_name="evaluasi")
-    evaluator = models.ForeignKey(
-        User,
-        on_delete=models.SET_NULL,
-        null=True,
-        limit_choices_to={'role': 'HEAD'}
-    )
-    catatan = models.TextField()
-    skor = models.IntegerField(default=0) 
-    created_at = models.DateTimeField(auto_now_add=True)
+    program = models.ForeignKey(ProgramCSR, on_delete=models.CASCADE, related_name='evaluasi')
+    evaluator = models.ForeignKey(User, on_delete=models.CASCADE)
+    skor = models.IntegerField()
+    catatan = models.TextField(blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
 
-    def __str__(self):
-        if self.evaluator:
-            return f"Evaluasi {self.program.id} oleh {self.evaluator.username}"
-        return f"Evaluasi {self.program.id}"
+    class Meta:
+        unique_together = ('program', 'evaluator')
+
