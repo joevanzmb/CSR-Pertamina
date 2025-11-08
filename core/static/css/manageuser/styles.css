@@ -1,24 +1,23 @@
+/* --- Grid Utama --- */
 .manage-user-page .dashboard-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
-    /* Memberi jarak antara header dan konten */
-    /* padding: 20px; Dihapus karena padding sudah ada di .main-content */
 }
 
-/* Wrapper untuk form dan list */
+/* Wrapper form & list */
 .manage-user-page .user-management-content {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    /* Mengurangi jarak antara form dan list */
 }
 
+/* --- Form Tambah User --- */
 .manage-user-page .add-user-form,
 .manage-user-page .user-list {
     background-color: white;
     border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     padding: 20px;
 }
 
@@ -26,19 +25,18 @@
 .manage-user-page .user-list h3 {
     font-size: 1.5rem;
     color: #333;
+    margin-bottom: 15px;
 }
 
 .manage-user-page .horizontal-form {
     display: flex;
     align-items: flex-end;
-    /* Menyejajarkan item di bagian bawah */
     gap: 15px;
 }
 
 .manage-user-page .form-row {
     display: flex;
     flex: 1;
-    /* Membuat baris form mengambil sisa ruang */
     gap: 15px;
 }
 
@@ -46,14 +44,12 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    /* Setiap grup form akan memiliki lebar yang sama */
 }
 
 .manage-user-page .add-user-form label {
     font-size: 1rem;
     margin-bottom: 5px;
     display: block;
-    /* Pastikan label adalah block-level element */
 }
 
 .manage-user-page .add-user-form input,
@@ -63,192 +59,85 @@
     border: 1px solid #ccc;
     border-radius: 5px;
     box-sizing: border-box;
-    /* Penting agar padding tidak menambah lebar */
     height: 40px;
-    /* Menyamakan tinggi input dan select */
 }
 
 .manage-user-page .add-user-form button {
     background: linear-gradient(to right, #2EA2EF, #146EB2);
-    /* Gradasi biru */
     color: white;
     border: none;
     padding: 0 20px;
-    /* Padding horizontal */
     border-radius: 6px;
     cursor: pointer;
     height: 40px;
-    /* Menyamakan tinggi dengan input */
     flex-shrink: 0;
-    /* Mencegah tombol menyusut */
     transition: all 0.3s ease;
 }
 
 .manage-user-page .add-user-form button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 91, 172, 0.4);
+    box-shadow: 0 4px 15px rgba(0,91,172,0.4);
 }
 
-/* --- User List Styling --- */
-.user-card {
-    display: grid;
-    grid-template-columns: 2fr 3fr 1fr 1fr;
-    /* Kolom untuk Nama, Email, Role, Aksi */
-    align-items: center;
-    gap: 15px;
-    padding: 15px;
-    border-radius: 8px;
+/* --- Tabel Daftar User --- */
+.user-list table.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.user-list table.user-table th, 
+.user-list table.user-table td {
+    padding: 12px 15px;
+    text-align: left;
     border: 1px solid #e9ecef;
-    margin-bottom: 10px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    vertical-align: middle;
 }
 
-.user-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
-    border-color: #2EA2EF;
-}
-
-.user-card p {
-    margin: 0;
+.user-list table.user-table th {
+    background-color: #f5f5f5;
+    font-weight: 600;
     color: #333;
 }
 
-.user-name {
-    font-weight: 500;
-    word-break: break-word;
-    /* Menangani nama yang sangat panjang */
+.user-list table.user-table tbody tr:hover {
+    background-color: rgba(46,162,239,0.1);
 }
 
-.user-email {
-    color: #6c757d;
-    font-size: 0.9rem;
-    /* Mencegah email panjang keluar dari container */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-
+/* Role badge */
 .role {
     font-weight: bold;
-    padding: 3px 12px;
-    /* Padding disesuaikan */
-    border-radius: 15px;
-    /* Membuat lebih bulat */
+    padding: 4px 12px;
+    border-radius: 12px;
     font-size: 0.75rem;
-    /* Ukuran font lebih kecil */
-    text-align: center;
     text-transform: uppercase;
+    display: inline-block;
+    text-align: center;
 }
 
-/* Warna dengan transparansi menggunakan RGBA */
-.admin {
-    background-color: rgba(244, 67, 54, 0.8);
-    color: white;
-}
+/* Warna role */
+.admin { background-color: rgba(244,67,54,0.8); color: #fff; }
+.head  { background-color: rgba(33,150,243,0.8); color: #fff; }
+.sup   { background-color: rgba(156,39,176,0.8); color: #fff; }
+.csr   { background-color: rgba(76,175,80,0.8); color: #fff; }
 
-.head {
-    background-color: rgba(33, 150, 243, 0.8);
-    color: white;
-}
-
-.sup {
-    background-color: rgba(156, 39, 176, 0.8);
-    color: white;
-}
-
-.csr {
-    background-color: rgba(76, 175, 80, 0.8);
-    color: white;
-}
-
-.user-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 15px;
-}
-
-.edit,
-.delete {
+.edit, .delete {
+    border: none;
+    background: none;
     cursor: pointer;
     font-size: 1.1rem;
     color: #888;
     transition: color 0.2s ease;
 }
 
-.edit:hover {
-    color: #007BFF;
-}
+.edit:hover { color: #007BFF; }
+.delete:hover { color: #dc3545; }
 
-.delete:hover {
-    color: #dc3545;
-}
 
-/* --- Responsive Design --- */
-
-@media (max-width: 992px) {
-
-    .manage-user-page .horizontal-form,
-    .manage-user-page .form-row {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .manage-user-page .add-user-form button {
-        width: 100%;
-        margin-top: 10px;
-    }
-
-    .user-card {
-        grid-template-columns: 1fr 1fr;
-        /* 2 kolom: info dan aksi */
-        grid-template-areas:
-            "info role"
-            "info actions";
-        gap: 10px;
-    }
-
-    .user-card .user-info-group {
-        grid-area: info;
-    }
-
-    .user-info-group {
-        grid-area: info;
-    }
-
-    .role {
-        grid-area: role;
-        justify-self: end;
-    }
-
-    .user-actions {
-        grid-area: actions;
-    }
-}
-
-@media (max-width: 576px) {
-    .user-card {
-        grid-template-columns: 1fr;
-        /* 1 kolom penuh */
-        grid-template-areas:
-            "info"
-            "role"
-            "actions";
-        text-align: center;
-    }
-
-    .role,
-    .user-actions {
-        justify-self: center;
-    }
-}
-
-/* Konten header */
+/* --- Header --- */
 .header-content {
     position: relative;
     z-index: 10;
-    /* di atas semua layer */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -259,11 +148,10 @@
 .header-content h2,
 .header-content p {
     font-family: 'Inter', sans-serif;
-    /* Menyeragamkan font header */
     margin: 0;
 }
 
-
+/* --- User Profile di Header --- */
 .user-profile {
     display: flex;
     align-items: center;
@@ -293,3 +181,65 @@
     font-size: 12px;
     opacity: 0.8;
 }
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .manage-user-page .horizontal-form,
+    .manage-user-page .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .manage-user-page .add-user-form button {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .user-list table.user-table,
+    .user-list table.user-table thead,
+    .user-list table.user-table tbody,
+    .user-list table.user-table th,
+    .user-list table.user-table td,
+    .user-list table.user-table tr {
+        display: block;
+    }
+
+    .user-list table.user-table thead tr {
+        display: none;
+    }
+
+    .user-list table.user-table tr {
+        margin-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+        padding: 10px 0;
+    }
+
+    .user-list table.user-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+
+    .user-list table.user-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        width: calc(50% - 30px);
+        text-align: left;
+        font-weight: 600;
+        color: #555;
+    }
+
+    .add-user-form .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .add-user-form button {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+

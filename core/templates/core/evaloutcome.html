@@ -83,9 +83,24 @@
                             <p>Rp {{ eval.anggaran|floatformat:0|intcomma }}</p>
                         </div>
                     </div>
-                    <button class="eval-card-button" onclick="toggleDrawer(this)" data-has-evaluation="{{ eval.evaluasi.skor|yesno:'true,false' }}">
-                        {% if eval.evaluasi %}Lihat Evaluasi{% else %}Evaluasi{% endif %}
-                    </button>
+
+                    {% comment %} Tombol evaluasi / detail {% endcomment %}
+                    {% if eval.evaluasi %}
+                        <!-- Sudah dievaluasi -->
+                        <button class="eval-card-button" onclick="toggleDrawer(this)" data-has-evaluation="true">
+                            Lihat Detail
+                        </button>
+                    {% elif request.user.role in 'ADMIN HEAD SUP CSR' %}
+                        <!-- Belum dievaluasi, user punya izin -->
+                        <button class="eval-card-button" onclick="toggleDrawer(this)" data-has-evaluation="false">
+                            Evaluasi
+                        </button>
+                    {% else %}
+                        <!-- Tidak punya izin -->
+                        <button class="eval-card-button disabled" disabled>
+                            Lihat Detail
+                        </button>
+                    {% endif %}
                 </div>
             </div>
             <!-- Drawer Evaluasi (tersembunyi) -->

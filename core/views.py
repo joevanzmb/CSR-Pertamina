@@ -254,145 +254,245 @@ def docmanager_view(request):
     context = {'all_documents': combined_list, 'unique_programs': unique_programs}
     return render(request, 'core/docmanager.html', context)
 
-@login_required
-def eval_outcome_view(request):
-    """
-    View untuk menampilkan halaman evaluasi outcome.
-    """
-    # Hanya Head CSR dan Admin yang bisa mengakses halaman ini
-    if request.user.role not in ['HEAD', 'ADMIN']:
-        # Anda bisa redirect ke dashboard atau halaman 'access denied'
-        return redirect('core:dashboard')
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from .models import ProgramCSR, EvaluasiOutcome
 
-    # Ambil hanya kegiatan yang sudah selesai untuk dievaluasi
-    # Gunakan select_related untuk efisiensi query ke tabel evaluasi
-    evaluations_list = ProgramCSR.objects.filter(
-        status__in=['completed', 'in_progress']
-    ).select_related('evaluasi').order_by('-tanggal')
+@login_required
+def evaluasi_outcome_view(request):
+    """
+    View untuk menampilkan daftar evaluasi outcome.
+    Head/Admin bisa lihat semua, Staff/SPV hanya lihat kegiatan mereka.
+    """
+    user = request.user
+
+    if user.role in ['HEAD', 'ADMIN']:
+        evaluations = ProgramCSR.objects.all().order_by('-tanggal')
+    else:
+        evaluations = ProgramCSR.objects.filter(karyawan=user).order_by('-tanggal')
+
     context = {
-        'evaluations': evaluations_list
+        'evaluations': evaluations
     }
     return render(request, 'core/evaloutcome.html', context)
 
+
+
 @login_required
 def save_evaluasi_view(request):
-    """
-    View untuk menyimpan data evaluasi outcome.
-    """
-    if request.user.role not in ['HEAD', 'ADMIN']:
-        messages.error(request, "Anda tidak memiliki izin untuk melakukan evaluasi.")
-        return redirect('core:eval_outcome')
-
     if request.method == 'POST':
         program_id = request.POST.get('program_id')
         skor = request.POST.get('rating')
-        catatan = request.POST.get('catatan')
-        program = get_object_or_404(ProgramCSR, pk=program_id)
+        catatan = request.POST.get('catatan', '')
 
-        # Buat atau update evaluasi
-        EvaluasiOutcome.objects.update_or_create(
+        program = get_object_or_404(ProgramCSR, pk=program_id)
+        user = request.user
+
+        # Periksa izin: HEAD, ADMIN, atau SUP yang membawahi tim
+        can_evaluate = False
+        if user.role in ['HEAD', 'ADMIN']:
+            can_evaluate = True
+        elif user.role == 'SUP':
+            # SUP hanya bisa evaluasi jika dia supervisor dari penanggung jawab kegiatan
+            penanggung_jawab = program.penanggung_jawab
+            if penanggung_jawab and penanggung_jawab.supervisor == user:
+                can_evaluate = True
+
+        if not can_evaluate:
+            messages.error(request, "Anda tidak memiliki izin untuk melakukan evaluasi.")
+            return redirect('core:eval_outcome')
+
+        # Validasi skor
+        try:
+            skor = int(skor)
+            if skor < 1 or skor > 5:
+                raise ValueError
+        except (ValueError, TypeError):
+            messages.error(request, "Skor evaluasi harus berupa angka 1–5.")
+            return redirect('core:eval_outcome')
+
+        # Buat/update evaluasi
+        evaluasi, created = EvaluasiOutcome.objects.update_or_create(
             program=program,
-            defaults={'skor': skor, 'catatan': catatan}
+            defaults={
+                'skor': skor,
+                'catatan': catatan,
+                'evaluator': user
+            }
         )
 
         # Tandai program sebagai sudah dievaluasi
         program.evaluation_status = 'marked'
         program.save()
 
+        messages.success(request, "Evaluasi berhasil disimpan.")
         return redirect('core:eval_outcome')
-    return redirect('core:eval_outcome')
+
+
 
 @login_required
 def delete_evaluasi_view(request, pk):
     """
     View untuk menghapus objek EvaluasiOutcome.
+    Hanya Head/Admin yang bisa menghapus.
     """
     if request.user.role not in ['HEAD', 'ADMIN']:
         messages.error(request, "Anda tidak memiliki izin untuk menghapus evaluasi.")
         return redirect('core:eval_outcome')
 
-    # Pastikan hanya request POST yang diizinkan untuk menghapus
     if request.method == 'POST':
         evaluasi = get_object_or_404(EvaluasiOutcome, pk=pk)
         program = evaluasi.program
 
-        # Hapus evaluasi
         evaluasi.delete()
 
         # Update status program kembali menjadi 'unmarked'
         program.evaluation_status = 'unmarked'
         program.save()
 
+        messages.success(request, "Evaluasi berhasil dihapus.")
+
     return redirect('core:eval_outcome')
+
 
 @login_required
 def manage_user_view(request):
     """
-    View untuk menampilkan halaman manajemen pengguna.
+    View untuk manajemen pengguna.
+    - HEAD & ADMIN: lihat semua user, tambah, edit, hapus.
+    - SPV & STAFF: lihat dan edit akun sendiri.
     """
-    # Hanya Admin dan Head CSR yang bisa mengakses halaman ini
-    if request.user.role not in ['ADMIN', 'HEAD']:
-        return redirect('core:dashboard')
+    user = request.user
 
+    # Ambil semua user sesuai role
+    if user.role in ['HEAD', 'ADMIN']:
+        users = User.objects.all().order_by('first_name')
+    else:  # SPV / STAFF
+        users = User.objects.filter(id=user.id)
+
+    supervisors = User.objects.filter(role='SUP').order_by('first_name')
+    
     if request.method == 'POST':
-        # Ambil data dari form tambah pengguna
-        nama_lengkap = request.POST.get('nama')
-        email = request.POST.get('email')
-        role = request.POST.get('role')
-        team = request.POST.get('team') # Ambil data tim dari form
-        password = request.POST.get('password')
+        action = request.POST.get('action')  # "add", "edit", "delete"
 
-        # Pisahkan nama depan dan belakang
-        nama_parts = nama_lengkap.split(' ', 1)
-        first_name = nama_parts[0]
-        last_name = nama_parts[1] if len(nama_parts) > 1 else ''
+        if action == 'add':
+            # Hanya HEAD & ADMIN yang bisa tambah user
+            if user.role not in ['HEAD', 'ADMIN']:
+                messages.error(request, "Anda tidak memiliki izin untuk menambah user.")
+                return redirect('core:manage_user')
 
-        username = email.split('@')[0]
+            nama_lengkap = request.POST.get('nama') or edit_user.get_full_name() or edit_user.username
+            email = request.POST.get('email')
+            role = request.POST.get('role')
+            team = request.POST.get('team')  # Untuk CSR/SUP
+            password = request.POST.get('password')
 
-        # Validasi keunikan username dan email
-        if User.objects.filter(username=username).exists():
-            messages.error(request, f"Username '{username}' sudah ada. Harap gunakan email lain atau username yang berbeda.")
-            return redirect('core:manage_user')
-        if User.objects.filter(email=email).exists():
-            messages.error(request, f"Email '{email}' sudah terdaftar.")
-            return redirect('core:manage_user')
+            nama_parts = nama_lengkap.split(' ', 1)
+            first_name = nama_parts[0]
+            last_name = nama_parts[1] if len(nama_parts) > 1 else ''
+            username = email.split('@')[0]
 
-        new_user = User.objects.create_user(
-            username=username,
-            email=email,
-            password=password,
-            first_name=first_name,
-            last_name=last_name,
-            role=role,
-        )
+            # Validasi unik
+            if User.objects.filter(username=username).exists():
+                messages.error(request, f"Username '{username}' sudah ada.")
+                return redirect('core:manage_user')
+            if User.objects.filter(email=email).exists():
+                messages.error(request, f"Email '{email}' sudah terdaftar.")
+                return redirect('core:manage_user')
 
-        # Simpan tim jika role-nya adalah CSR atau Supervisor
-        if role in ['CSR', 'SUP'] and team:
-            new_user.team = team
-            new_user.save()
+            new_user = User.objects.create_user(
+                username=username,
+                email=email,
+                password=password,
+                first_name=first_name,
+                last_name=last_name,
+                role=role
+            )
 
-        # Logika untuk menugaskan supervisor ke CSR Staff
-        if role == 'CSR' and request.POST.get('supervisor'):
-            supervisor_id = request.POST.get('supervisor')
-            if supervisor_id:
+            if role in ['CSR', 'SUP'] and team:
+                new_user.team = team
+                new_user.save()
+
+            if role == 'CSR' and request.POST.get('supervisor'):
+                supervisor_id = request.POST.get('supervisor')
                 try:
                     supervisor_obj = User.objects.get(pk=supervisor_id, role='SUP')
                     new_user.supervisor = supervisor_obj
                     new_user.save()
-                    messages.success(request, f"Pengguna '{new_user.username}' berhasil dibuat dan ditugaskan ke Supervisor '{supervisor_obj.username}'.")
                 except User.DoesNotExist:
-                    messages.warning(request, "Supervisor yang dipilih tidak valid atau tidak ditemukan. Pengguna CSR dibuat tanpa supervisor.")
-            else:
-                messages.warning(request, "Pengguna CSR dibuat tanpa supervisor. Harap tetapkan supervisor nanti.")
-        else:
-            messages.success(request, f"Pengguna '{new_user.username}' berhasil dibuat.")
+                    messages.warning(request, "Supervisor tidak valid. User dibuat tanpa supervisor.")
 
-        return redirect('core:manage_user')
+            messages.success(request, f"User '{new_user.username}' berhasil ditambahkan.")
+            return redirect('core:manage_user')
 
-    users = User.objects.all().order_by('first_name')
-    supervisors = User.objects.filter(role='SUP').order_by('first_name')
-    context = {'users': users, 'supervisors': supervisors, 'team_choices': TEAM_CHOICES}
+        elif action == 'edit':
+            # Ambil user yang akan diedit
+            edit_user_id = request.POST.get('user_id')
+            edit_user = get_object_or_404(User, pk=edit_user_id)
+
+            # SPV/STAFF hanya bisa edit akun sendiri
+            if user.role not in ['HEAD', 'ADMIN'] and edit_user != user:
+                messages.error(request, "Anda hanya bisa mengedit akun sendiri.")
+                return redirect('core:manage_user')
+
+            # Ambil data dari form
+            nama_lengkap = request.POST.get('nama')
+            email = request.POST.get('email')
+            password = request.POST.get('password', None)
+            team = request.POST.get('team')
+            role = request.POST.get('role') if user.role in ['HEAD', 'ADMIN'] else edit_user.role
+
+            nama_parts = nama_lengkap.split(' ', 1)
+            edit_user.first_name = nama_parts[0]
+            edit_user.last_name = nama_parts[1] if len(nama_parts) > 1 else ''
+
+            # Validasi email jika diubah
+            if edit_user.email != email and User.objects.filter(email=email).exists():
+                messages.error(request, f"Email '{email}' sudah terdaftar.")
+                return redirect('core:manage_user')
+            edit_user.email = email
+
+            # Update username sesuai email (opsional)
+            edit_user.username = email.split('@')[0]
+
+            if password:
+                edit_user.set_password(password)
+
+            # Update team & role hanya untuk HEAD/ADMIN
+            if user.role in ['HEAD', 'ADMIN']:
+                if role in ['CSR', 'SUP']:
+                    edit_user.team = team
+                edit_user.role = role
+
+            edit_user.save()
+            messages.success(request, f"User '{edit_user.username}' berhasil diperbarui.")
+            return redirect('core:manage_user')
+
+        elif action == 'delete':
+            # Hanya HEAD & ADMIN yang bisa hapus
+            if user.role not in ['HEAD', 'ADMIN']:
+                messages.error(request, "Anda tidak memiliki izin untuk menghapus user.")
+                return redirect('core:manage_user')
+
+            delete_user_id = request.POST.get('user_id')
+            delete_user = get_object_or_404(User, pk=delete_user_id)
+
+            if delete_user == user:
+                messages.error(request, "Anda tidak bisa menghapus akun sendiri.")
+                return redirect('core:manage_user')
+
+            delete_user.delete()
+            messages.success(request, "User berhasil dihapus.")
+            return redirect('core:manage_user')
+
+    context = {
+        'users': users,
+        'supervisors': supervisors,
+        'team_choices': TEAM_CHOICES
+    }
     return render(request, 'core/manageuser.html', context)
+
 
 @login_required
 def export_data_view(request):

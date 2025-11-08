@@ -4,10 +4,10 @@
 {% block title %}Manajemen User - CSR Manager{% endblock %}
 
 {% block extra_head %}
-    <link rel="stylesheet" href="{% static 'css/manageuser/styles.css' %}">
-    {# Icon library untuk tombol edit/delete #}
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<link rel="stylesheet" href="{% static 'css/manageuser/styles.css' %}">
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 {% endblock %}
 
 {% block body_class %}manage-user-page{% endblock %}
@@ -23,16 +23,17 @@
                 <h2>Manajemen Pengguna</h2>
                 <p class="subtitle">Tambah, ubah, dan kelola akun pengguna sistem.</p>
             </div>
-            <
         </div>
     </header>
 
     <div class="user-management-content">
         <!-- Form Tambah User -->
+        {% if request.user.role == "HEAD" or request.user.role == "ADMIN" %}
         <div class="add-user-form">
             <h3>Tambah Pengguna Baru</h3>
             <form class="horizontal-form" method="POST" action="{% url 'core:manage_user' %}">
                 {% csrf_token %}
+                <input type="hidden" name="action" value="add">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="nama">Nama Lengkap</label>
@@ -48,16 +49,15 @@
                     </div>
                     <div class="form-group">
                         <label for="role">Role</label>
-                        <select id="role" name="role" required onchange="toggleTeamAndSupervisorFields()">
+                        <select id="role" name="role" required onchange="toggleTeamAndSupervisorFields('add')">
                             <option value="">Pilih Role</option>
-                            <option value="CSR">CSR Staff</option> <!-- Sesuai dengan User model ('CSR') -->
-                            <option value="SUP">Supervisor</option> <!-- Sesuai dengan User model ('SUP') -->
-                            <option value="HEAD">Head CSR</option> <!-- Sesuai dengan User model ('HEAD') -->
-                            <option value="ADMIN">Admin</option> <!-- Sesuai dengan User model ('ADMIN') -->
+                            <option value="CSR">CSR Staff</option>
+                            <option value="SUP">Supervisor</option>
+                            <option value="HEAD">Head CSR</option>
+                            <option value="ADMIN">Admin</option>
                         </select>
                     </div>
-                    <!-- Dropdown untuk Tim, awalnya tersembunyi -->
-                    <div class="form-group" id="team-field" style="display: none;">
+                    <div class="form-group" id="team-field-add" style="display: none;">
                         <label for="team">Tim</label>
                         <select id="team" name="team">
                             <option value="">Pilih Tim</option>
@@ -66,8 +66,7 @@
                             {% endfor %}
                         </select>
                     </div>
-                    <!-- Dropdown untuk Supervisor, awalnya tersembunyi -->
-                    <div class="form-group" id="supervisor-field" style="display: none;">
+                    <div class="form-group" id="supervisor-field-add" style="display: none;">
                         <label for="supervisor">Pilih Supervisor</label>
                         <select id="supervisor" name="supervisor">
                             <option value="">Pilih Supervisor (Opsional)</option>
@@ -77,54 +76,175 @@
                         </select>
                     </div>
                 </div>
-                <button type="submit">Tambah User</button>
+                <button type="submit" class="btn btn-primary mt-2">Tambah User</button>
             </form>
         </div>
+        {% endif %}
 
         <script>
-            function toggleTeamAndSupervisorFields() {
-                const roleSelect = document.getElementById('role');
-                const teamField = document.getElementById('team-field');
-                const supervisorField = document.getElementById('supervisor-field');
-                const selectedRole = roleSelect.value;
+        function toggleTeamAndSupervisorFields(prefix) {
+            const roleSelect = document.getElementById('role' + (prefix ? '-' + prefix : ''));
+            const teamField = document.getElementById('team-field' + (prefix ? '-' + prefix : ''));
+            const supervisorField = document.getElementById('supervisor-field' + (prefix ? '-' + prefix : ''));
+            const selectedRole = roleSelect.value;
 
-                // Tampilkan field Tim jika role adalah CSR atau Supervisor
-                if (selectedRole === 'CSR' || selectedRole === 'SUP') {
-                    teamField.style.display = 'flex';
-                } else {
-                    teamField.style.display = 'none';
-                }
-
-                // Tampilkan field Supervisor hanya jika role adalah CSR
-                supervisorField.style.display = (selectedRole === 'CSR') ? 'flex' : 'none';
-            }
-            document.addEventListener('DOMContentLoaded', toggleTeamAndSupervisorFields);
+            if(teamField) teamField.style.display = (selectedRole === 'CSR' || selectedRole === 'SUP') ? 'flex' : 'none';
+            if(supervisorField) supervisorField.style.display = (selectedRole === 'CSR') ? 'flex' : 'none';
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleTeamAndSupervisorFields('add');
+        });
         </script>
 
         <!-- Daftar User -->
         <div class="user-list">
             <h3>Daftar Pengguna Aktif</h3>
-            <div class="user-list-container">
-                {% if users %}
+            {% if users %}
+            <table class="user-table table table-striped">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Username</th>
+                        <th>Nama Lengkap</th>
+                        <th>Email</th>
+                        <th>Tim</th>
+                        <th>Role</th>
+                        <th>Supervisor</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
                     {% for user in users %}
-                    <div class="user-card">
-                        <p class="user-name">{{ user.get_full_name|default:user.username }}</p>
-                        <p class="user-email">{{ user.email }}</p>
-                        <p class="user-team">
-                            {% if user.team %}Tim {{ user.get_team_display }}{% else %}-{% endif %}
-                        </p>
-                        <p class="role {{ user.role|lower }}">{{ user.get_role_display }}</p>
-                        <div class="user-actions">
-                            <span class="edit" title="Edit User"><ion-icon name="create-outline"></ion-icon></span>
-                            <span class="delete" title="Hapus User"><ion-icon name="trash-outline"></ion-icon></span>
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.get_full_name|default:"-" }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{% if user.team %}{{ user.get_team_display }}{% else %}-{% endif %}</td>
+                        <td><span class="role {{ user.role|lower }}">{{ user.get_role_display }}</span></td>
+                        <td>{% if user.role == "CSR" and user.supervisor %}{{ user.supervisor.get_full_name|default:user.supervisor.username }}{% else %}-{% endif %}</td>
+                        <td>
+                            {% if request.user.role in "HEAD ADMIN" or user == request.user %}
+                                <!-- Tombol Edit trigger modal -->
+                                <button type="button" class="edit btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editUserModal{{ user.id }}" title="Edit User">
+                                    <ion-icon name="create-outline"></ion-icon>
+                                </button>
+
+                                {% if request.user.role in "HEAD ADMIN" and user != request.user %}
+                                    <form method="POST" style="display:inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus user ini?');">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="user_id" value="{{ user.id }}">
+                                        <button type="submit" class="delete btn btn-sm btn-outline-danger" title="Hapus User">
+                                            <ion-icon name="trash-outline"></ion-icon>
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- MODAL EDIT USER -->
+            {% for user in users %}
+            <div class="modal fade" id="editUserModal{{ user.id }}" tabindex="-1" aria-labelledby="editUserLabel{{ user.id }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                <form method="POST" action="{% url 'core:manage_user' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="edit">
+                    <input type="hidden" name="user_id" value="{{ user.id }}">
+
+                    <div class="modal-header">
+                    <h5 class="modal-title" id="editUserLabel{{ user.id }}">Edit User: {{ user.username }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="nama{{ user.id }}" class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="nama{{ user.id }}" name="nama" value="{{ user.get_full_name|default:user.username }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email{{ user.id }}" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email{{ user.id }}" name="email" value="{{ user.email }}" required>
+                        </div>
+
+                        {% if request.user.role in "HEAD ADMIN" %}
+                        <div class="mb-3">
+                            <label for="role{{ user.id }}" class="form-label">Role</label>
+                            <select class="form-select role-select" id="role{{ user.id }}" name="role" onchange="toggleTeamSupervisorModal({{ user.id }})">
+                                <option value="CSR" {% if user.role == 'CSR' %}selected{% endif %}>CSR</option>
+                                <option value="SUP" {% if user.role == 'SUP' %}selected{% endif %}>SUP</option>
+                                <option value="HEAD" {% if user.role == 'HEAD' %}selected{% endif %}>HEAD</option>
+                                <option value="ADMIN" {% if user.role == 'ADMIN' %}selected{% endif %}>ADMIN</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="team-field-{{ user.id }}">
+                            <label for="team{{ user.id }}" class="form-label">Tim</label>
+                            <select class="form-select" id="team{{ user.id }}" name="team">
+                                {% for value, display in team_choices %}
+                                    <option value="{{ value }}" {% if user.team == value %}selected{% endif %}>{{ display }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        {% endif %}
+
+                        {% if user.role == "CSR" %}
+                        <div class="mb-3" id="supervisor-field-{{ user.id }}">
+                            <label for="supervisor{{ user.id }}" class="form-label">Supervisor</label>
+                            <select class="form-select" id="supervisor{{ user.id }}" name="supervisor">
+                                <option value="">- Pilih Supervisor -</option>
+                                {% for sup in supervisors %}
+                                    <option value="{{ sup.id }}" {% if user.supervisor and user.supervisor.id == sup.id %}selected{% endif %}>{{ sup.get_full_name|default:sup.username }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="password{{ user.id }}" class="form-label">Password (kosongkan jika tidak diubah)</label>
+                            <input type="password" class="form-control" id="password{{ user.id }}" name="password">
                         </div>
                     </div>
-                    {% endfor %}
-                {% else %}
-                    <p>Tidak ada pengguna untuk ditampilkan.</p>
-                {% endif %}
+
+                    <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    </div>
+                </form>
+                </div>
             </div>
+            </div>
+            {% endfor %}
+
+            <script>
+            function toggleTeamSupervisorModal(userId) {
+                const roleSelect = document.getElementById('role' + userId);
+                const teamField = document.getElementById('team-field-' + userId);
+                const supervisorField = document.getElementById('supervisor-field-' + userId);
+                const selectedRole = roleSelect.value;
+
+                if(teamField) teamField.style.display = (selectedRole === 'CSR' || selectedRole === 'SUP') ? 'block' : 'none';
+                if(supervisorField) supervisorField.style.display = (selectedRole === 'CSR') ? 'block' : 'none';
+            }
+            document.addEventListener('DOMContentLoaded', function() {
+                {% for user in users %}
+                    toggleTeamSupervisorModal({{ user.id }});
+                {% endfor %}
+            });
+            </script>
+
+            {% else %}
+                <p>Tidak ada pengguna untuk ditampilkan.</p>
+            {% endif %}
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 {% endblock %}

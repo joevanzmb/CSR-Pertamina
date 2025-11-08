@@ -1,8 +1,7 @@
 # Framework
 django~=4.2.0
-
 # Untuk handling gambar (ImageField)
-Pillow~=10.1.0
+Pillow==12.0.0
 
 # Database driver (contoh untuk PostgreSQL)
 psycopg2-binary~=2.9.9
