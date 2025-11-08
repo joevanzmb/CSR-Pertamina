@@ -10,6 +10,8 @@ from django.db.models.functions import TruncMonth, TruncYear
 from django.contrib import messages
 import json
 from datetime import datetime
+from django.views.decorators.http import require_POST, require_GET
+from django.utils import timezone
 
 @login_required
 def dashboard_view(request):
@@ -144,7 +146,7 @@ def list_kegiatan_view(request):
     kegiatan_list = kegiatan_list.order_by('-tanggal')
     context = {
         'kegiatan_list': kegiatan_list,
-        # Kirim TEAM_CHOICES ke template untuk dropdown filter
+        # Kirim TEAM_CHOICES ke template untuk dropdown
         'team_choices': TEAM_CHOICES,
         'csr_staff_list': csr_staff_list, # Kirim daftar staf ke template
     }
@@ -252,6 +254,15 @@ def docmanager_view(request):
     unique_programs = ProgramCSR.objects.order_by('nama_kegiatan').values_list('nama_kegiatan', flat=True).distinct()
 
     context = {'all_documents': combined_list, 'unique_programs': unique_programs}
+    # 5. Ambil daftar tahun unik untuk filter
+    unique_year_dates = ProgramCSR.objects.dates('tanggal', 'year', order='DESC')
+    unique_years = [d.year for d in unique_year_dates]
+
+    context = {
+        'all_documents': combined_list, 
+        'unique_programs': unique_programs,
+        'unique_years': unique_years
+    }
     return render(request, 'core/docmanager.html', context)
 
 from django.shortcuts import render, get_object_or_404, redirect
@@ -664,8 +675,7 @@ def update_kegiatan_status_view(request, pk):
             return JsonResponse({
                 'status': 'success',
                 'message': f"Kegiatan '{kegiatan.nama_kegiatan}' telah disetujui oleh Supervisor.",
-                'new_status_display': kegiatan.get_status_display(),
-                'new_status_class': kegiatan.status
+                'kegiatan_data': _get_kegiatan_details_dict(kegiatan)
             })
         else:
             return JsonResponse({'status': 'error', 'message': 'Anda bukan supervisor dari tim yang mengerjakan kegiatan ini.'}, status=403)
@@ -676,9 +686,8 @@ def update_kegiatan_status_view(request, pk):
         kegiatan.save()
         return JsonResponse({
             'status': 'success',
-            'message': f"Kegiatan '{kegiatan.nama_kegiatan}' telah disetujui.",
-            'new_status_display': kegiatan.get_status_display(),
-            'new_status_class': kegiatan.status,
+            'message': f"Kegiatan '{kegiatan.nama_kegiatan}' telah disetujui dan sekarang sedang berjalan.",
+            'kegiatan_data': _get_kegiatan_details_dict(kegiatan)
         })
     
     # Logika penyelesaian oleh CSR Staff atau Supervisor
@@ -696,8 +705,7 @@ def update_kegiatan_status_view(request, pk):
         return JsonResponse({
             'status': 'success',
             'message': f"Kegiatan '{kegiatan.nama_kegiatan}' telah ditandai selesai.",
-            'new_status_display': kegiatan.get_status_display(),
-            'new_status_class': kegiatan.status
+            'kegiatan_data': _get_kegiatan_details_dict(kegiatan)
         })
 
     # Logika oleh Admin (bisa mengubah ke status apa pun)
@@ -707,13 +715,50 @@ def update_kegiatan_status_view(request, pk):
         return JsonResponse({
             'status': 'success',
             'message': f"Status kegiatan '{kegiatan.nama_kegiatan}' diubah menjadi '{kegiatan.get_status_display()}'.",
-            'new_status_display': kegiatan.get_status_display(),
-            'new_status_class': kegiatan.status
+            'kegiatan_data': _get_kegiatan_details_dict(kegiatan)
         })
 
     else:
         return JsonResponse({'status': 'error', 'message': 'Anda tidak memiliki izin untuk mengubah status ini.'}, status=403)
 
+def _get_kegiatan_details_dict(kegiatan):
+    """
+    Helper function to serialize kegiatan details into a dictionary.
+    This avoids code duplication between get_kegiatan_detail_json and update_kegiatan_status_view.
+    """
+    dokumen_list = [{'id': doc.id, 'name': os.path.basename(doc.file.name), 'url': doc.file.url} for doc in kegiatan.dokumen.all()]
+    gallery_list = [{'id': img.id, 'url': img.image.url, 'name': os.path.basename(img.image.name), 'is_utama': img.is_utama} for img in kegiatan.foto.all()]
+
+    evaluasi_data = None
+    if hasattr(kegiatan, 'evaluasi'):
+        evaluasi_data = {
+            'skor': kegiatan.evaluasi.skor,
+            'catatan': kegiatan.evaluasi.catatan,
+        }
+
+    karyawan_ids = list(kegiatan.karyawan.values_list('id', flat=True))
+    karyawan_list = [{'id': k.id, 'nama': k.get_full_name() or k.username} for k in kegiatan.karyawan.all()]
+    penanggung_jawab_data = {'id': kegiatan.penanggung_jawab.id, 'nama': kegiatan.penanggung_jawab.get_full_name() or kegiatan.penanggung_jawab.username} if kegiatan.penanggung_jawab else None
+    team_display = kegiatan.karyawan.first().get_team_display() if kegiatan.karyawan.exists() else 'N/A'
+
+    return {
+        'pk': kegiatan.pk,
+        'nama_kegiatan': kegiatan.nama_kegiatan,
+        'status_class': kegiatan.status,
+        'status_display': kegiatan.get_status_display(),
+        'kategori_display': kegiatan.get_kategori_display(),
+        'deskripsi': kegiatan.deskripsi,
+        'tanggal': kegiatan.tanggal.strftime('%d %b %Y'),
+        'lokasi': kegiatan.lokasi,
+        'anggaran': f"Rp {intcomma(int(kegiatan.anggaran))}",
+        'dokumen': dokumen_list,
+        'gallery': gallery_list,
+        'evaluasi': evaluasi_data,
+        'karyawan_ids': karyawan_ids,
+        'karyawan_list': karyawan_list,
+        'penanggung_jawab': penanggung_jawab_data,
+        'team_display': team_display,
+    }
 
 @login_required
 def get_kegiatan_detail_json(request, pk):
@@ -722,47 +767,9 @@ def get_kegiatan_detail_json(request, pk):
     """
     # Gunakan select_related untuk mengambil data evaluasi terkait dalam satu query
     kegiatan = get_object_or_404(ProgramCSR.objects.select_related('evaluasi').prefetch_related('dokumen', 'karyawan'), pk=pk)
-    
-    dokumen_list = [{'id': doc.id, 'name': os.path.basename(doc.file.name), 'url': doc.file.url} for doc in kegiatan.dokumen.all()]
-    gallery_list = [{'id': img.id, 'url': img.image.url, 'name': os.path.basename(img.image.name), 'is_utama': img.is_utama} for img in kegiatan.foto.all()]
-
-    # Siapkan data evaluasi jika ada
-    evaluasi_data = None
-    if hasattr(kegiatan, 'evaluasi'):
-        evaluasi_data = {
-            'skor': kegiatan.evaluasi.skor,
-            'catatan': kegiatan.evaluasi.catatan,
-        }
-
-    # Ambil semua ID karyawan yang terkait
-    karyawan_ids = list(kegiatan.karyawan.values_list('id', flat=True))
-    # Ambil nama tim dari karyawan yang terkait
-    # Ambil daftar lengkap karyawan yang terlibat
-    karyawan_list = [{'id': k.id, 'nama': k.get_full_name() or k.username} for k in kegiatan.karyawan.all()]
-    penanggung_jawab_data = {'id': kegiatan.penanggung_jawab.id, 'nama': kegiatan.penanggung_jawab.get_full_name() or kegiatan.penanggung_jawab.username} if kegiatan.penanggung_jawab else None
-
-    karyawan_obj = kegiatan.karyawan.first()
-    team_display = karyawan_obj.get_team_display() if karyawan_obj else 'N/A'
-
-    data = {
-        'pk': kegiatan.pk,
-        'nama_kegiatan': kegiatan.nama_kegiatan,
-        'status_class': kegiatan.status,
-        'status_display': kegiatan.get_status_display(),
-        'kategori': kegiatan.get_kategori_display(),
-        'kategori_value': kegiatan.kategori, # Menambahkan nilai asli untuk form
-        'deskripsi': kegiatan.deskripsi,
-        'tanggal': kegiatan.tanggal.strftime('%d %b %Y'),
-        'lokasi': kegiatan.lokasi,
-        'anggaran': f"Rp {intcomma(int(kegiatan.anggaran))}",
-        'dokumen': dokumen_list,
-        'gallery': gallery_list,
-        'evaluasi': evaluasi_data, # Tambahkan data evaluasi ke JSON
-        'karyawan_ids': karyawan_ids, # Mengirim semua ID karyawan
-        'karyawan_list': karyawan_list,
-        'penanggung_jawab': penanggung_jawab_data,
-        'team_display': team_display, # Tambahkan nama tim ke JSON
-    }
+    data = _get_kegiatan_details_dict(kegiatan)
+    # Tambahkan data spesifik untuk form edit
+    data['kategori_value'] = kegiatan.kategori
     return JsonResponse(data)
 
 @login_required
@@ -785,3 +792,48 @@ def delete_kegiatan_view(request, pk):
     # Jika diakses via GET, bisa tampilkan halaman konfirmasi (opsional)
     # Untuk saat ini, kita asumsikan hanya POST yang diizinkan.
     return redirect('core:list_kegiatan')
+
+@login_required
+@require_POST
+def approve_activity(request, pk):
+    try:
+        activity = get_object_or_404(Activity, pk=pk)
+
+        # TODO: lakukan pengecekan izin sesuai role (supervisor/head/admin)
+        # contoh:
+        # if not request.user.has_perm('activities.can_approve'):
+        #     return JsonResponse({'success': False, 'error': 'Permission denied'}, status=403)
+
+        # set status sesuai logika role atau endpoint terpisah
+        activity.status = 'approved'  # sesuaikan value dengan model Anda
+        activity.approved_by = request.user
+        activity.approved_at = timezone.now()
+        activity.save()
+
+        data = {
+            'id': activity.id,
+            'title': activity.title,
+            'status': activity.get_status_display() if hasattr(activity, 'get_status_display') else activity.status,
+            'approved_by': activity.approved_by.get_full_name() if activity.approved_by else '',
+            'approved_at': activity.approved_at.isoformat() if getattr(activity, 'approved_at', None) else '',
+            # tambahkan field lain yg perlu di-update di UI
+        }
+        return JsonResponse({'success': True, 'activity': data})
+    except Exception as exc:
+        return JsonResponse({'success': False, 'error': str(exc)}, status=400)
+
+
+@login_required
+@require_GET
+def activity_detail_json(request, pk):
+    activity = get_object_or_404(Activity, pk=pk)
+    data = {
+        'id': activity.id,
+        'title': activity.title,
+        'description': activity.description if hasattr(activity, 'description') else '',
+        'status': activity.get_status_display() if hasattr(activity, 'get_status_display') else activity.status,
+        'approved_by': activity.approved_by.get_full_name() if activity.approved_by else '',
+        'approved_at': activity.approved_at.isoformat() if getattr(activity, 'approved_at', None) else '',
+        # tambahkan field yang detail panel butuhkan
+    }
+    return JsonResponse({'success': True, 'activity': data})

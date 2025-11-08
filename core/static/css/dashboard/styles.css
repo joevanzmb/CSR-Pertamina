@@ -27,12 +27,14 @@ body {
 
 .sidebar {
     width: 200px;
+    width: 240px;
     position: fixed;
     top: 0;
     left: 0;
     height: 100vh;
     display: flex;
     flex-direction: column;
+    box-sizing: border-box; /* Pastikan padding termasuk dalam width */
     background: #ffffff;
     padding: 20px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);

@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - CSR Management System</title>
     <link rel="icon" href="{% static 'asset/logo1.png' %}" type="image/png">
-    <link rel="stylesheet" href="{% static 'css/login/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login/styles.css' %}">
 </head>
-<body>
+<body class="login-page">
     <div class="login-container">
         <!-- Sisi Kiri: Konten Informasi -->
         <div class="login-info">
@@ -33,14 +33,42 @@
             <form class="login-form" method="post">
                 {% csrf_token %}
                 <input type="text" id="email" name="email" placeholder="Email" required autocomplete="off">
-                <input type="password" id="password" name="password" placeholder="Password" required autocomplete="off">
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Password" required autocomplete="off" class="password-input">
+                    <button type="button" id="togglePassword" class="toggle-password" title="Tampilkan/Sembunyikan password" style="color: #888;">
+                        <svg id="eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+                            <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                        </svg>
+                        <svg id="eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display: none;">
+                            <path d="m10.79 12.912-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7.029 7.029 0 0 0 2.79-.588zM5.21 3.088A7.028 7.028 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474L5.21 3.089z"/>
+                            <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829l-2.83-2.829zm4.95.708-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829zm3.171 6-12-12 .708-.708 12 12-.708.708z"/>
+                        </svg>
+                    </button>
+                </div>
                 <button type="submit">Masuk</button>
             </form>
             <div class="login-footer">
                 <a href="#" class="forgot-password">Lupa password?</a>
-                
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.getElementById('togglePassword');
+            const password = document.getElementById('password');
+            const eyeOpen = document.getElementById('eye-open');
+            const eyeClosed = document.getElementById('eye-closed');
+
+            togglePassword.addEventListener('click', function () {
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+
+                eyeOpen.style.display = type === 'password' ? 'block' : 'none';
+                eyeClosed.style.display = type === 'password' ? 'none' : 'block';
+            });
+        });
+    </script>
 </body>
 </html>

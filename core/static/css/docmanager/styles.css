@@ -26,22 +26,24 @@ p.subtitle {
     align-items: center;
     margin-bottom: 20px;
     gap: 16px;
+
 }
 
 .left-controls {
     display: flex;
     align-items: center;
-    gap: 40px;
-    /* Menambah jarak antara search dan filter */
+    gap: 16px; /* Menyamakan jarak antar kontrol filter */
     flex: 1;
     /* Mengambil ruang yang tersedia */
 }
 
 .search-box {
+    gap: 16px;
+    display: flex;
     flex: 1;
     /* Membuat search box fleksibel */
-    width: 100%;
-    max-width: 500px;
+    /* width: 100%; */
+    /* max-width: 500px; */
     /* Batasi lebar maksimum search box */
     /* Beri lebar minimum */
 }
@@ -60,15 +62,22 @@ p.subtitle {
     min-width: 200px;
     /* Beri lebar minimum untuk filter */
 }
-
-.filter-box select {
-    cursor: pointer;
+.filter-box .custom-select-wrapper {
+    width: 100%;
 }
 
-.filter-box .custom-select-wrapper .custom-select-trigger {
-    background-color: #fff;
-    /* Menyamakan background dengan input search */
+/* Menyesuaikan tampilan trigger custom select agar mirip dengan input search */
+.custom-select-trigger {
+    background-color: #fff !important;
+    border: 1px solid #ddd !important;
+    border-radius: 6px !important;
+    padding: 10px !important;
+    font-size: 14px !important;
+    height: auto !important;
+    line-height: normal !important;
+    color: #333 !important;
 }
+
 
 /* Style untuk View Switcher */
 .view-switcher {
@@ -435,4 +444,78 @@ p.subtitle {
 .user-profile .user-details span {
     font-size: 12px;
     opacity: 0.8;
+}
+
+/* Dropdown style yang meniru tampilan pada gambar */
+.custom-select {
+    position: relative;
+    display: inline-block;
+    width: 220px;
+    font-family: inherit;
+    z-index: 60;
+}
+.custom-select .custom-select-trigger {
+    background: #fff;
+    border: 1px solid #e6e7ea;
+    box-shadow: 0 4px 18px rgba(9,30,66,0.06);
+    border-radius: 28px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    min-height: 40px;
+}
+.custom-select .trigger-label { color:#374151; font-weight:600; }
+.custom-select .trigger-icon {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:36px;height:36px;border-radius:50%;
+    background: linear-gradient(180deg,#ff6f9a,#ff4b84);
+    color:#fff; font-size:16px;
+}
+
+/* dropdown panel */
+.custom-select .custom-options {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 100%;
+    background:#fff;
+    border-radius:12px;
+    border:1px solid rgba(14,21,47,0.05);
+    box-shadow: 0 12px 40px rgba(9,30,66,0.08);
+    padding:8px;
+    opacity:0; visibility:hidden; transform:translateY(-6px);
+    transition: all .16s ease;
+}
+.custom-select.open .custom-options { opacity:1; visibility:visible; transform:translateY(0); }
+
+/* header line (optional) */
+.custom-options .opt-header {
+    padding:10px 12px; font-weight:700; color:#111827;
+    border-bottom:1px solid rgba(14,21,47,0.06); margin-bottom:6px;
+}
+
+/* item */
+.custom-option {
+    display:flex; align-items:center; gap:10px;
+    padding:8px 10px; border-radius:8px; cursor:pointer;
+    color:#374151; transition:background .12s, color .12s;
+}
+.custom-option:hover { background: rgba(14,21,47,0.04); color:#0b5ed7; }
+.custom-option.selected { background: rgba(11,94,215,0.06); color:#0b5ed7; font-weight:600; }
+.custom-option .opt-icon {
+    width:36px;height:36px;border-radius:8px;display:inline-flex;
+    align-items:center;justify-content:center;background:rgba(6,78,164,0.06);color:#0453a5;
+}
+
+/* keep original <select> visually hidden but usable for forms */
+.custom-select native-select-hidden {
+    display:none;
+}
+/* fallback small screens */
+@media (max-width:576px) {
+    .custom-select { width: 100%; }
+    .custom-options { left:0; right:0; width:auto; }
 }

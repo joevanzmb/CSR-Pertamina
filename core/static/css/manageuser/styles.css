@@ -134,54 +134,6 @@
 .delete:hover { color: #dc3545; }
 
 
-/* --- Header --- */
-.header-content {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 100%;
-    padding: 0 20px;
-}
-
-.header-content h2,
-.header-content p {
-    font-family: 'Inter', sans-serif;
-    margin: 0;
-}
-
-/* --- User Profile di Header --- */
-.user-profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-right: 55px;
-}
-
-.user-profile img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.user-profile .user-details {
-    text-align: right;
-    color: #fff;
-}
-
-.user-profile .user-details p {
-    margin: 0;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.user-profile .user-details span {
-    font-size: 12px;
-    opacity: 0.8;
-}
-
 /* --- Responsive --- */
 @media (max-width: 992px) {
     .manage-user-page .horizontal-form,
@@ -242,4 +194,3 @@
         margin-top: 10px;
     }
 }
-
