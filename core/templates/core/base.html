@@ -35,9 +35,7 @@
                     <li class="{% if request.resolver_match.url_name == 'list_kegiatan' %}active{% endif %}"><a href="{% url 'core:list_kegiatan' %}">Kegiatan CSR</a></li>
                     <li class="{% if request.resolver_match.url_name == 'eval_outcome' %}active{% endif %}"><a href="{% url 'core:eval_outcome' %}">Evaluasi Outcome</a></li>
                     <li class="{% if request.resolver_match.url_name == 'docmanager' %}active{% endif %}"><a href="{% url 'core:docmanager' %}">Document Manager</a></li>
-                </ul>
-                <h4>ADMIN PANEL</h4>
-                <ul>
+                    <li class="{% if request.resolver_match.url_name == 'export_data' %}active{% endif %}"><a href="{% url 'core:export_data' %}">Laporan & Ekspor</a></li>
                     <li class="{% if request.resolver_match.url_name == 'manage_user' %}active{% endif %}"><a href="{% url 'core:manage_user' %}">Manajemen User</a></li>
                 </ul>
             </nav>
