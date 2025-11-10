@@ -96,7 +96,7 @@
                 </div>
             </div>
 
-            <div class="evaluation-drawer">
+            <div class="evaluation-drawer"> {# Drawer starts here #}
                 {% for e in eval.evaluasi.all %}
                 <div class="evaluation-display">
                     <div class="card-meta" style="background-color: transparent; padding: 0;">
@@ -117,8 +117,29 @@
                         {% endif %}
                     </div>
                 </div>
+                <!-- Form for editing existing evaluation, paired with the display above -->
+                <div class="evaluation-form-edit" style="display: none;">
+                    <form action="{% url 'core:save_evaluasi' %}" method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="program_id" value="{{ eval.pk }}">
+                        <h4>Edit Penilaian Anda</h4>
+                        <div class="star-input">
+                            {% for i in "54321" %}
+                                <input type="radio" id="edit-star{{i}}-{{eval.pk}}" name="rating" value="{{i}}" {% if e.skor|stringformat:"s" == i %}checked{% endif %}/>
+                                <label for="edit-star{{i}}-{{eval.pk}}">★</label>
+                            {% endfor %}
+                        </div>
+                        <div class="comment-section">
+                            <textarea name="catatan" placeholder="Edit komentar atau catatan evaluasi...">{{ e.catatan }}</textarea>
+                            <div class="form-actions">
+                                <button type="button" class="cancel-edit-btn" onclick="toggleEditMode(this)">Batal</button>
+                                <button type="submit" class="submit-evaluation-btn">Simpan Perubahan</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
                 {% endfor %}
-
+                
                 {% if request.user.role == 'HEAD' and not eval.has_evaluated %}
                 <div class="evaluation-form">
                     <form action="{% url 'core:save_evaluasi' %}" method="POST">
@@ -138,7 +159,7 @@
                     </form>
                 </div>
                 {% endif %}
-            </div>
+            </div> {# Drawer ends here #}
         </div>
         {% endfor %}
     </div>

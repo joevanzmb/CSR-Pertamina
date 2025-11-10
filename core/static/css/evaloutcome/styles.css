@@ -435,6 +435,19 @@ body {
     resize: vertical;
     box-sizing: border-box;
 }
+.cancel-edit-btn {
+    background: linear-gradient(to right, rgba(171, 47, 47, 0.85), rgba(224, 132, 99, 0.85));
+    color: #fff;
+    border: 1px solid rgba(70, 136, 38, 0.5);
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: 500;
+    /* align-self: absolute right; */
+    /* Tombol di kanan */
+    transition: all 0.3s ease;
+}
 
 .submit-evaluation-btn {
     background: linear-gradient(to right, rgba(86, 171, 47, 0.85), rgba(168, 224, 99, 0.85));
@@ -445,7 +458,7 @@ body {
     cursor: pointer;
     margin-top: 12px;
     font-weight: 500;
-    align-self: flex-end;
+    /* align-self: absolute right; */
     /* Tombol di kanan */
     transition: all 0.3s ease;
 }
@@ -453,6 +466,13 @@ body {
 .submit-evaluation-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
 }
 
 .edit-evaluation-btn {
@@ -546,4 +566,5 @@ body {
         /* Tumpuk detail item (lokasi, anggaran) */
         gap: 12px;
     }
+    
 }

@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <ul class="detail-list">
                             <li><span class="detail-label">Tanggal</span><span class="detail-value">${data.tanggal}</span></li>
                             <li><span class="detail-label">Lokasi</span><span class="detail-value">${data.lokasi}</span></li>
-                            <li><span class="detail-label">Program</span><span class="detail-value">${data.kategori}</span></li>
+                            <li><span class="detail-label">Program</span><span class="detail-value">${data.kategori_display}</span></li>
                             <li><span class="detail-label">Anggaran</span><span class="detail-value">${data.anggaran}</span></li>
                             <li><span class="detail-label">Tim</span><span class="detail-value">${data.team_display}</span></li>
                         </ul>

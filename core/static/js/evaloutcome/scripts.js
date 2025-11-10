@@ -5,12 +5,34 @@ function toggleDrawer(button) {
 }
 
 function toggleEditMode(button) {
-    const drawer = button.closest('.evaluation-drawer');
-    const displaySection = drawer.querySelector('.evaluation-display');
-    const formSection = drawer.querySelector('.evaluation-form');
+    let displayEl;
+    let formEl;
 
-    if (displaySection && formSection) {
-        displaySection.style.display = 'none';
-        formSection.style.display = 'block';
+    // Determine if the clicked button is "Edit" or "Batal"
+    if (button.classList.contains('edit-evaluation-btn')) {
+        // Clicked "Edit Evaluasi" button
+        displayEl = button.closest('.evaluation-display');
+        formEl = displayEl.nextElementSibling; // Should be .evaluation-form-edit
+    } else if (button.classList.contains('cancel-edit-btn')) {
+        // Clicked "Batal" button
+        formEl = button.closest('.evaluation-form-edit');
+        displayEl = formEl.previousElementSibling; // Should be .evaluation-display
+    } else {
+        console.error("toggleEditMode: Button type not recognized.");
+        return;
+    }
+
+    if (displayEl && formEl) {
+        if (displayEl.style.display !== 'none') {
+            // Currently showing display, switch to form
+            displayEl.style.display = 'none';
+            formEl.style.display = 'block';
+        } else {
+            // Currently showing form, switch to display
+            displayEl.style.display = 'block';
+            formEl.style.display = 'none';
+        }
+    } else {
+        console.error("toggleEditMode: Could not find paired display/form elements.");
     }
 }
