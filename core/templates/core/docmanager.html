@@ -32,6 +32,7 @@
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="Cari dokumen berdasarkan nama atau program...">
             </div>
+            <button id="addDocBtn" class="btn-tambah-dokumen">Tambah Dokumen +</button>
             <div class="filter-box custom-select-wrapper">
                 <div class="custom-select">
                     <select id="programFilter" name="program_filter">
@@ -94,11 +95,15 @@
                     <a href="{{ doc.file.url }}" class="download-btn" download>
                         <ion-icon name="download-outline"></ion-icon>
                     </a>
+                    <form method="POST" action="{% url 'core:delete_document' item_type='document' pk=doc.pk %}" class="delete-form" onsubmit="return confirm('Apakah Anda yakin ingin menghapus file ini?');">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn" title="Hapus"><ion-icon name="trash-outline"></ion-icon></button>
+                    </form>
                 </div>
                 {% endwith %}
             {% elif item.type == 'image' %}
-                {% with program=item.instance %}
-                <div class="card" data-program-name="{{ program.nama_kegiatan }}" data-year="{{ item.date|date:'Y' }}">
+                {% with foto=item.instance %}
+                <div class="card" data-program-name="{{ foto.program.nama_kegiatan }}" data-year="{{ item.date|date:'Y' }}">
                     <div class="icon" style="color: #db58f8ff;">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="color: #f58750ff;">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
@@ -106,10 +111,14 @@
                     </div>
                     <h3 class="doc-name">{{ item.clean_name }}</h3>
                     <p class="doc-type">IMAGE ({{ item.extension }})</p>
-                    <p class="doc-program">dari kegiatan : {{ program.nama_kegiatan }}</p>
-                    <a href="{{ program.gambar_utama.url }}" class="download-btn" download>
+                    <p class="doc-program">dari kegiatan : {{ foto.program.nama_kegiatan }}</p>
+                    <a href="{{ foto.image.url }}" class="download-btn" download>
                         <ion-icon name="download-outline"></ion-icon>
                     </a>
+                    <form method="POST" action="{% url 'core:delete_document' item_type='image' pk=foto.pk %}" class="delete-form" onsubmit="return confirm('Apakah Anda yakin ingin menghapus file ini?');">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn" title="Hapus"><ion-icon name="trash-outline"></ion-icon></button>
+                    </form>
                 </div>
                 {% endwith %}
             {% endif %}
@@ -118,63 +127,38 @@
         {% endfor %}
     </div>
 </div>
+
+<!-- Modal Form for Adding New Document -->
+<div id="addDocModal" class="modal">
+    <div class="modal-content">
+        <button id="closeDocModal" class="close-btn">&times;</button>
+        <h3>Tambah Dokumen Baru</h3>
+        <form action="{% url 'core:docmanager' %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_document">
+            <div class="form-group full-width">
+                <label for="program-csr">Pilih Kegiatan Terkait</label>
+                <select id="program-csr" name="program_id" required>
+                    <option value="" disabled selected>-- Pilih Kegiatan --</option>
+                    {% for program in all_programs_for_modal %}
+                        <option value="{{ program.pk }}">{{ program.nama_kegiatan }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group full-width">
+                <label for="dokumen-baru">Pilih Dokumen (bisa lebih dari satu)</label>
+                <input type="file" id="dokumen-baru" name="dokumen_baru" multiple required>
+            </div>
+            <div class="form-group full-width">
+                <label for="gambar-baru">Pilih Gambar (bisa lebih dari satu)</label>
+                <input type="file" id="gambar-baru" name="gambar_baru" accept="image/*" multiple>
+            </div>
+            <button type="submit" class="save-btn">Simpan Dokumen</button>
+        </form>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const gridBtn = document.getElementById('grid-view-btn');
-    const listBtn = document.getElementById('list-view-btn');
-    const documentGrid = document.getElementById('document-grid');
-
-    const searchInput = document.getElementById('searchInput');
-    const programFilter = document.getElementById('programFilter');
-    const yearFilter = document.getElementById('yearFilter');
-
-    gridBtn.addEventListener('click', function () {
-        documentGrid.classList.remove('list-view');
-        gridBtn.classList.add('active');
-        listBtn.classList.remove('active');
-    });
-
-    listBtn.addEventListener('click', function () {
-        documentGrid.classList.add('list-view');
-        listBtn.classList.add('active');
-        gridBtn.classList.remove('active');
-    });
-
-    // Fungsi untuk memfilter dokumen
-    function filterDocuments() {
-        const searchTerm = searchInput.value.toLowerCase();
-        const selectedProgram = programFilter.value;
-        const selectedYear = yearFilter.value;
-        const cards = document.querySelectorAll('.document-grid .card');
-
-        cards.forEach(card => {
-            const fileName = card.querySelector('h3').textContent.toLowerCase();
-            const programName = card.dataset.programName.toLowerCase();
-            const fileYear = card.dataset.year;
-
-            const matchesSearch = fileName.includes(searchTerm) || programName.toLowerCase().includes(searchTerm);
-            const matchesProgram = selectedProgram ? programName === selectedProgram.toLowerCase() : true;
-            const matchesYear = selectedYear ? fileYear === selectedYear : true;
-
-            if (matchesSearch && matchesProgram && matchesYear) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    }
-    searchInput.addEventListener('input', filterDocuments);
-    programFilter.addEventListener('change', filterDocuments);
-    yearFilter.addEventListener('change', filterDocuments);
-
-    // Inisialisasi semua custom select di halaman ini
-    document.querySelectorAll('.custom-select-wrapper').forEach(wrapper => {
-        // Fungsi ini kemungkinan besar ada di custom-select.js
-        initializeCustomSelect(wrapper); 
-    });
-});
-</script>
+<script src="{% static 'js/docmanager/docmanager.js' %}"></script>
 {% endblock %}

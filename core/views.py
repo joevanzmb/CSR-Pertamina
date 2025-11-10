@@ -5,7 +5,7 @@ from django.http import JsonResponse
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.humanize.templatetags.humanize import intcomma
-from django.db.models import Count, Sum
+from django.db.models import Count, Sum, Avg
 from django.db.models.functions import TruncMonth, TruncYear
 from django.contrib import messages
 import json
@@ -208,6 +208,29 @@ def docmanager_view(request):
     """
     user = request.user
     
+    if request.method == 'POST' and request.POST.get('action') == 'add_document':
+        program_id = request.POST.get('program_id')
+        dokumen_files = request.FILES.getlist('dokumen_baru')
+        gambar_files = request.FILES.getlist('gambar_baru')
+
+        if not program_id:
+            messages.error(request, "Anda harus memilih kegiatan terkait.")
+            return redirect('core:docmanager')
+
+        program = get_object_or_404(ProgramCSR, pk=program_id)
+
+        # Simpan file dokumen yang diunggah
+        for file in dokumen_files:
+            DokumenCSR.objects.create(program=program, file=file)
+
+        # Simpan file gambar yang diunggah
+        for file in gambar_files:
+            FotoCSR.objects.create(program=program, image=file, is_utama=False)
+
+        messages.success(request, f"File berhasil ditambahkan ke kegiatan '{program.nama_kegiatan}'.")
+        return redirect('core:docmanager')
+
+
     # 1. Ambil semua dokumen dari model DokumenCSR
     dokumen_list = DokumenCSR.objects.select_related('program').prefetch_related('program__karyawan').all()
 
@@ -215,13 +238,16 @@ def docmanager_view(request):
     foto_list = FotoCSR.objects.select_related('program').prefetch_related('program__karyawan').all()
 
     # Filter berdasarkan role
+    all_programs_for_modal = ProgramCSR.objects.all().order_by('-tanggal')
     if user.role == 'CSR':
         dokumen_list = dokumen_list.filter(program__karyawan=user)
         foto_list = foto_list.filter(program__karyawan=user)
+        all_programs_for_modal = all_programs_for_modal.filter(karyawan=user)
     elif user.role == 'SUP': # Supervisor
         team_csr_users = user.team_members.all()
         dokumen_list = dokumen_list.filter(program__karyawan__in=team_csr_users)
         foto_list = foto_list.filter(program__karyawan__in=team_csr_users)
+        all_programs_for_modal = all_programs_for_modal.filter(karyawan__in=team_csr_users)
 
     #    Kita ubah menjadi list of dictionaries agar seragam di template
     combined_list = []
@@ -253,17 +279,46 @@ def docmanager_view(request):
     # 4. Ambil daftar unik nama kegiatan untuk filter
     unique_programs = ProgramCSR.objects.order_by('nama_kegiatan').values_list('nama_kegiatan', flat=True).distinct()
 
-    context = {'all_documents': combined_list, 'unique_programs': unique_programs}
     # 5. Ambil daftar tahun unik untuk filter
     unique_year_dates = ProgramCSR.objects.dates('tanggal', 'year', order='DESC')
     unique_years = [d.year for d in unique_year_dates]
 
     context = {
         'all_documents': combined_list, 
+        'all_programs_for_modal': all_programs_for_modal,
         'unique_programs': unique_programs,
         'unique_years': unique_years
     }
     return render(request, 'core/docmanager.html', context)
+
+@login_required
+@require_POST
+def delete_document_view(request, item_type, pk):
+    """
+    View untuk menghapus DokumenCSR atau FotoCSR.
+    """
+    user = request.user
+    try:
+        if item_type == 'document':
+            obj = get_object_or_404(DokumenCSR, pk=pk)
+            # Cek izin: hanya user terkait atau admin/head yang bisa hapus
+            if user not in obj.program.karyawan.all() and user.role not in ['ADMIN', 'HEAD', 'SUP']:
+                messages.error(request, "Anda tidak memiliki izin untuk menghapus file ini.")
+                return redirect('core:docmanager')
+            obj.file.delete(save=False) # Hapus file dari storage
+            obj.delete()
+        elif item_type == 'image':
+            obj = get_object_or_404(FotoCSR, pk=pk)
+            if user not in obj.program.karyawan.all() and user.role not in ['ADMIN', 'HEAD', 'SUP']:
+                messages.error(request, "Anda tidak memiliki izin untuk menghapus file ini.")
+                return redirect('core:docmanager')
+            obj.image.delete(save=False) # Hapus file dari storage
+            obj.delete()
+        messages.success(request, "File berhasil dihapus.")
+    except Exception as e:
+        messages.error(request, f"Terjadi kesalahan saat menghapus file: {e}")
+
+    return redirect('core:docmanager')
 
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
@@ -832,3 +887,106 @@ def activity_detail_json(request, pk):
         # tambahkan field yang detail panel butuhkan
     }
     return JsonResponse({'success': True, 'activity': data})
+
+# --- Views for PDF Export ---
+from decimal import Decimal
+from django.http import FileResponse, HttpResponseBadRequest
+from django.template.loader import render_to_string
+
+def _parse_date(value: str):
+    """Helper function to parse date string."""
+    return datetime.strptime(value, "%Y-%m-%d").date()
+
+def _report_title(code: str) -> str:
+    """Helper function to get report title from code."""
+    return {
+        "kegiatan": "Laporan Kegiatan",
+        "anggaran": "Laporan Anggaran",
+        "evaluasi": "Laporan Evaluasi",
+    }.get(code, "Laporan Kegiatan")
+
+@require_GET
+def categories_json(request):
+    """Provides category choices for the export dialog dropdown."""
+    # Mengambil choices dari model ProgramCSR
+    kategori_choices = ProgramCSR.KATEGORI_CHOICES
+    data = [
+        {"id": choice[0], "name": choice[1]}
+        for choice in kategori_choices
+    ]
+    return JsonResponse(data, safe=False)
+
+@require_GET
+def export_pdf(request):
+    """
+    Main endpoint to generate PDF reports.
+    Query: ?report=kegiatan|anggaran|evaluasi&start=YYYY-MM-DD&end=YYYY-MM-DD&category=<id?>
+    """
+    report = request.GET.get("report", "kegiatan").lower()
+    start  = request.GET.get("start")
+    end    = request.GET.get("end")
+    cat_id = request.GET.get("category")
+
+    if not start or not end:
+        return HttpResponseBadRequest("Parameter 'start' & 'end' wajib diisi (YYYY-MM-DD)")
+
+    start_date = _parse_date(start)
+    end_date   = _parse_date(end)
+
+    # Menggunakan model ProgramCSR yang sudah ada
+    qs = ProgramCSR.objects.filter(tanggal__gte=start_date, tanggal__lte=end_date)
+    
+    kategori_nama = "Semua Kategori"
+    if cat_id:
+        qs = qs.filter(kategori=cat_id)
+        kategori_nama = dict(ProgramCSR.KATEGORI_CHOICES).get(cat_id, cat_id)
+
+    summary = {}
+    table_headers = []
+    table_rows = []
+
+    if report == "kegiatan":
+        # Definisikan field yang akan diambil
+        fields_to_display = ["nama_kegiatan", "tanggal", "kategori", "anggaran_sum", "outcome_avg"]
+        # Buat header yang rapi dari nama field
+        table_headers = [field.replace('_', ' ').title() for field in fields_to_display]
+
+        summary = {
+            "total_kegiatan": qs.count(),
+            "total_anggaran": qs.aggregate(total=Sum("anggaran"))["total"] or Decimal(0),
+            "rata_outcome": qs.aggregate(avg=Avg("evaluasi__skor"))["avg"] or 0.0,
+        }
+        table_rows = qs.annotate(
+            anggaran_sum=Sum("anggaran"),
+            outcome_avg=Avg("evaluasi__skor")
+        ).values(*fields_to_display).order_by("tanggal")
+
+    # ... (logika untuk report 'anggaran' dan 'evaluasi' bisa ditambahkan di sini jika perlu) ...
+
+    context = {
+        "title": _report_title(report),
+        "report_code": report,
+        "start_date": start_date,
+        "end_date": end_date,
+        "kategori": kategori_nama,
+        "summary": summary,
+        "headers": table_headers,
+        "rows": table_rows,
+    }
+
+    # Render HTML to PDF using WeasyPrint
+    html = render_to_string("core/report1_pdf.html", context)
+    try:
+        from weasyprint import HTML, CSS
+        pdf_bytes = HTML(string=html, base_url=request.build_absolute_uri("/")).write_pdf(
+            stylesheets=[CSS(string="@page { size: A4; margin: 18mm; }")]
+        )
+        filename = f"{report}_{start_date.strftime('%Y%m%d')}_{end_date.strftime('%Y%m%d')}.pdf"
+        return FileResponse(
+            pdf_bytes, as_attachment=True, filename=filename, content_type="application/pdf"
+        )
+    except (ImportError, Exception) as e:
+        # Fallback to HTML for debugging if WeasyPrint is not installed or fails
+        return FileResponse(
+            html.encode("utf-8"), as_attachment=False, filename="preview.html", content_type="text/html; charset=utf-8"
+        )

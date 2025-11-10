@@ -208,6 +208,29 @@ p.subtitle {
     /* Beri background abu-abu saat di-hover */
 }
 
+.delete-form {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+.delete-btn {
+    background: #f0f2f5;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #e53935; /* Warna merah untuk ikon hapus */
+    transition: background-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    background-color: #e9ecef;
+}
+
 /* --- Style untuk List View --- */
 .document-grid.list-view {
     display: flex;
@@ -275,6 +298,12 @@ p.subtitle {
     margin-left: auto;
     /* Dorong tombol ke paling kanan */
 }
+.document-grid.list-view .delete-form {
+    position: static;
+    margin-left: auto; /* Mendorong form ke kanan */
+    order: 2; /* Urutan setelah info utama */
+}
+
 
 /* Sembunyikan tombol download di list view jika ada tombol view */
 .document-grid.list-view .card .view-btn~.download-btn {
@@ -313,6 +342,156 @@ p.subtitle {
 
 .document-grid:not(.list-view) .card .download-btn {
     position: absolute;
+}
+
+/* Tambah Dokumen Button Styles */
+.btn-tambah-dokumen {
+    background: linear-gradient(to right, #005BAC, #003C5B);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-tambah-dokumen:hover {
+    background: linear-gradient(to right, #004a8c, #002c43);
+    box-shadow: 0 4px 12px rgba(0, 91, 172, 0.2);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    padding: 4px;
+}
+
+.modal-body {
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="file"],
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group input[type="file"] {
+    padding: 8px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.modal-footer button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel {
+    background: #f0f0f0;
+    border: none;
+    color: #333;
+}
+
+.btn-submit {
+    background: linear-gradient(to right, #005BAC, #003C5B);
+    border: none;
+    color: #fff;
+}
+
+.btn-cancel:hover {
+    background: #e4e4e4;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(to right, #004a8c, #002c43);
+    box-shadow: 0 4px 12px rgba(0, 91, 172, 0.2);
+}
+
+/* Make modal responsive */
+@media (max-width: 576px) {
+    .modal-content {
+        margin: 20px;
+        padding: 16px;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+    }
+    
+    .modal-footer button {
+        width: 100%;
+    }
 }
 
 .document-grid:not(.list-view) .card .doc-program,
@@ -514,7 +693,7 @@ p.subtitle {
 .custom-select native-select-hidden {
     display:none;
 }
-/* fallback small screens */
+/* fallback small
 @media (max-width:576px) {
     .custom-select { width: 100%; }
     .custom-options { left:0; right:0; width:auto; }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 10pt;
+            color: #333;
+        }
+        h1 {
+            font-size: 18pt;
+            color: #005BAC;
+            margin-bottom: 0;
+            text-align: center;
+        }
+        .meta-info {
+            text-align: center;
+            font-size: 9pt;
+            color: #555;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 12px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        .summary-card {
+            text-align: center;
+        }
+        .summary-card .label {
+            font-size: 9pt;
+            color: #666;
+        }
+        .summary-card .value {
+            font-size: 14pt;
+            font-weight: 600;
+            color: #003C5B;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #005BAC;
+            color: white;
+            font-weight: 600;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <div class="meta-info">
+        Periode: {{ start_date|date:"d M Y" }} - {{ end_date|date:"d M Y" }} | Kategori: {{ kategori }}
+    </div>
+
+    <h2>Ringkasan</h2>
+    <div class="summary-grid">
+        {% for key, value in summary.items %}
+        <div class="summary-card">
+            <div class="value">{{ value }}</div>
+            <div class="label">{{ key|title }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>Detail Data</h2>
+    <table>
+        <thead>
+            <tr>
+                {% for header in headers %}
+                    <th>{{ header }}</th>
+                {% 
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                {% for key, val in row.items %}
+                    <td>{{ val }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -484,14 +484,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (addKegiatanBtn && addKegiatanModal && closeModal) {
         // Buka modal saat tombol 'Tambah Kegiatan' diklik
         const currentUser = { id: parseInt(document.body.dataset.userId), name: document.body.dataset.userName };
-        addKegiatanBtn.onclick = function () {
-            addKegiatanModal.style.display = "block";
-        }
-
         // Tutup modal saat tombol 'x' diklik
         closeModal.onclick = function () {
             addKegiatanModal.style.display = "none";
         }
+        // Menggabungkan logika untuk tombol "Tambah Kegiatan"
         addKegiatanBtn.onclick = function () {
             setupStaffSelector('add', [currentUser], currentUser); // Otomatis tambahkan user saat ini sebagai PJ
             addKegiatanModal.style.display = "block";
@@ -659,6 +656,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Render initial state
         renderSelected();
+    }
+
+    // Modal functionality
+    const addDocBtn = document.getElementById('addDocBtn');
+    const addDocModal = document.getElementById('addDocModal');
+    const closeDocModal = document.getElementById('closeDocModal');
+
+    if (addDocBtn && addDocModal && closeDocModal) {
+        addDocBtn.addEventListener('click', function() {
+            addDocModal.classList.add('active');
+        });
+
+        closeDocModal.addEventListener('click', function() {
+            addDocModal.classList.remove('active');
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === addDocModal) {
+                addDocModal.classList.remove('active');
+            }
+        });
     }
 });
 
